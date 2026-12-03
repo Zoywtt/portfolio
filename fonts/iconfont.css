@@ -1,0 +1,119 @@
+/*
+ * 姓名：张耀夫 | 学号：24001010903 | 时间：2026-11-30 | 大模型：DeepSeek-V4.1-Flash
+ * 功能：本地 iconfont 图标字体样式（图标来源：iconfont.cn 公共图标字体）
+ */
+
+@font-face {
+    font-family: "zyf_iconfont";
+    src: url("iconfont.eot");
+    src: url("iconfont.eot#iefix") format("embedded-opentype"),
+        url("iconfont.woff") format("woff"),
+        url("iconfont.ttf") format("truetype"),
+        url("iconfont.svg#iconfont") format("svg");
+}
+
+.zyf_iconfont {
+    font-family: "zyf_iconfont" !important;
+    font-style: normal;
+    font-size: 16px;
+    line-height: 1;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* 返回 */
+.zyf_icon_back::before {
+    content: "\e608";
+}
+
+/* 分享 */
+.zyf_icon_share::before {
+    content: "\e632";
+}
+
+/* 编辑 */
+.zyf_icon_edit::before {
+    content: "\e636";
+}
+
+/* 收藏 */
+.zyf_icon_star::before {
+    content: "\e638";
+}
+
+/* 上传 */
+.zyf_icon_upload::before {
+    content: "\e640";
+}
+
+/* 删除 */
+.zyf_icon_delete::before {
+    content: "\e643";
+}
+
+/* 下载 */
+.zyf_icon_download::before {
+    content: "\e644";
+}
+
+/* 搜索 */
+.zyf_icon_search::before {
+    content: "\e645";
+}
+
+/* 更多 */
+.zyf_icon_more::before {
+    content: "\e649";
+}
+
+/* 时间 */
+.zyf_icon_time::before {
+    content: "\e64d";
+}
+
+/* 用户 */
+.zyf_icon_user::before {
+    content: "\e637";
+}
+
+/* 点赞 */
+.zyf_icon_like::before {
+    content: "\e66b";
+}
+
+/* 说明 */
+.zyf_icon_info::before {
+    content: "\e600";
+}
+
+/* 关闭 */
+.zyf_icon_close::before {
+    content: "\e60c";
+}
+
+/* ===== 下载的 SVG 图标（mask-image，颜色跟随 currentColor） ===== */
+.zyf_icon_svg {
+    display: inline-block;
+    width: 1em;
+    height: 1em;
+    background-color: currentColor;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+    -webkit-mask-position: center;
+    mask-position: center;
+    -webkit-mask-size: contain;
+    mask-size: contain;
+    vertical-align: middle;
+}
+
+/* 首页 */
+.zyf_icon_home {
+    -webkit-mask-image: url("zyf_icon_home.svg");
+    mask-image: url("zyf_icon_home.svg");
+}
+
+/* 数据库 */
+.zyf_icon_database {
+    -webkit-mask-image: url("zyf_icon_database.svg");
+    mask-image: url("zyf_icon_database.svg");
+}

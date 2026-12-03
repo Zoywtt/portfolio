@@ -1,0 +1,168 @@
+/*
+ * 姓名：张耀夫 | 学号：24001010903 | 时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
+ * 功能：从 rgznpicture 复制并适配的 SVG 图标样式（统一 zyf_ 前缀，颜色跟随 currentColor）
+ */
+
+.zyf_icon_extra {
+    display: inline-block;
+    width: 1em;
+    height: 1em;
+    font-size: inherit;
+    line-height: 1;
+    vertical-align: middle;
+    background-color: currentColor;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+    -webkit-mask-position: center;
+    mask-position: center;
+    -webkit-mask-size: contain;
+    mask-size: contain;
+}
+/* 显示密码 */
+.zyf_icon_eye {
+    -webkit-mask-image: url("zyf_icon_eye.svg");
+    mask-image: url("zyf_icon_eye.svg");
+}
+/* 隐藏密码 */
+.zyf_icon_eye_off {
+    -webkit-mask-image: url("zyf_icon_eye_off.svg");
+    mask-image: url("zyf_icon_eye_off.svg");
+}
+/* 锁定 */
+.zyf_icon_lock {
+    -webkit-mask-image: url("zyf_icon_lock.svg");
+    mask-image: url("zyf_icon_lock.svg");
+}
+/* 服务器 */
+.zyf_icon_server {
+    -webkit-mask-image: url("zyf_icon_server.svg");
+    mask-image: url("zyf_icon_server.svg");
+}
+/* 勾选 */
+.zyf_icon_check {
+    -webkit-mask-image: url("zyf_icon_check.svg");
+    mask-image: url("zyf_icon_check.svg");
+}
+/* 错误 */
+.zyf_icon_error {
+    -webkit-mask-image: url("zyf_icon_error.svg");
+    mask-image: url("zyf_icon_error.svg");
+}
+/* 外链 */
+.zyf_icon_external {
+    -webkit-mask-image: url("zyf_icon_external.svg");
+    mask-image: url("zyf_icon_external.svg");
+}
+/* 太阳 */
+.zyf_icon_sun {
+    -webkit-mask-image: url("zyf_icon_sun.svg");
+    mask-image: url("zyf_icon_sun.svg");
+}
+/* 月亮 */
+.zyf_icon_moon {
+    -webkit-mask-image: url("zyf_icon_moon.svg");
+    mask-image: url("zyf_icon_moon.svg");
+}
+/* 智能家居 */
+.zyf_icon_house {
+    -webkit-mask-image: url("zyf_icon_house.svg");
+    mask-image: url("zyf_icon_house.svg");
+}
+/* 智能芯片 */
+.zyf_icon_chip {
+    -webkit-mask-image: url("zyf_icon_chip.svg");
+    mask-image: url("zyf_icon_chip.svg");
+}
+/* Wi-Fi */
+.zyf_icon_wifi {
+    -webkit-mask-image: url("zyf_icon_wifi.svg");
+    mask-image: url("zyf_icon_wifi.svg");
+}
+/* 空调 */
+.zyf_icon_ac {
+    -webkit-mask-image: url("zyf_icon_ac.svg");
+    mask-image: url("zyf_icon_ac.svg");
+}
+/* 摄像头 */
+.zyf_icon_camera {
+    -webkit-mask-image: url("zyf_icon_camera.svg");
+    mask-image: url("zyf_icon_camera.svg");
+}
+/* 音响 */
+.zyf_icon_speaker {
+    -webkit-mask-image: url("zyf_icon_speaker.svg");
+    mask-image: url("zyf_icon_speaker.svg");
+}
+/* 手机 */
+.zyf_icon_phone {
+    -webkit-mask-image: url("zyf_icon_phone.svg");
+    mask-image: url("zyf_icon_phone.svg");
+}
+/* 电能 */
+.zyf_icon_energy {
+    -webkit-mask-image: url("zyf_icon_energy.svg");
+    mask-image: url("zyf_icon_energy.svg");
+}
+/* 自动化 */
+.zyf_icon_automation {
+    -webkit-mask-image: url("zyf_icon_automation.svg");
+    mask-image: url("zyf_icon_automation.svg");
+}
+/* 温度 */
+.zyf_icon_temperature {
+    -webkit-mask-image: url("zyf_icon_temperature.svg");
+    mask-image: url("zyf_icon_temperature.svg");
+}
+/* 湿度 */
+.zyf_icon_humidity {
+    -webkit-mask-image: url("zyf_icon_humidity.svg");
+    mask-image: url("zyf_icon_humidity.svg");
+}
+/* 燃气 */
+.zyf_icon_gas {
+    -webkit-mask-image: url("zyf_icon_gas.svg");
+    mask-image: url("zyf_icon_gas.svg");
+}
+/* 人体感应 */
+.zyf_icon_motion {
+    -webkit-mask-image: url("zyf_icon_motion.svg");
+    mask-image: url("zyf_icon_motion.svg");
+}
+/* 窗帘 */
+.zyf_icon_curtain {
+    -webkit-mask-image: url("zyf_icon_curtain.svg");
+    mask-image: url("zyf_icon_curtain.svg");
+}
+/* 云 */
+.zyf_icon_cloud {
+    -webkit-mask-image: url("zyf_icon_cloud.svg");
+    mask-image: url("zyf_icon_cloud.svg");
+}
+/* 路由器 */
+.zyf_icon_router {
+    -webkit-mask-image: url("zyf_icon_router.svg");
+    mask-image: url("zyf_icon_router.svg");
+}
+/* 今天 / 日历 */
+.zyf_icon_today {
+    -webkit-mask-image: url("zyf_icon_today.svg");
+    mask-image: url("zyf_icon_today.svg");
+}
+
+/* 游戏 / 手柄 */
+.zyf_icon_game {
+    -webkit-mask-image: url("zyf_icon_game.svg");
+    mask-image: url("zyf_icon_game.svg");
+}
+
+/* 应用 / 宫格 */
+.zyf_icon_app {
+    -webkit-mask-image: url("zyf_icon_app.svg");
+    mask-image: url("zyf_icon_app.svg");
+}
+
+/* 搜索（SVG 版） */
+.zyf_icon_search_alt {
+    -webkit-mask-image: url("zyf_icon_search_alt.svg");
+    mask-image: url("zyf_icon_search_alt.svg");
+}
