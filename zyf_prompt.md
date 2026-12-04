@@ -236,3 +236,39 @@
 > 继续
 
 ---
+
+## 2026-12-04 20:30:00
+
+- **使用模型**: DeepSeek-V4.1-Flash
+- **提示词内容**:
+
+> docx版本的呢
+
+---
+
+## 2026-12-04 20:36:00
+
+- **使用模型**: DeepSeek-V4.1-Flash
+- **提示词内容**:
+
+> 项目需求和实现部分还有红色字体，我之前填写过了
+
+---
+
+## 2026-12-04 20:45:00
+
+- **使用模型**: DeepSeek-V4.1-Flash
+- **提示词内容**:
+
+> 在gitee中将此项目上传到`https://gitee.com/Zhang_yao_fu/portfolio`中，并更新报告，GitHub上传到`https://github.com/Zoywtt/portfolio`并更新报告
+
+---
+
+## 2026-12-04 20:55:00
+
+- **使用模型**: DeepSeek-V4.1-Flash
+- **提示词内容**:
+
+> 报告中GitHub源码为什么在quanduan中，不应该在`https://github.com/Zoywtt/portfolio`中吗
+
+---
