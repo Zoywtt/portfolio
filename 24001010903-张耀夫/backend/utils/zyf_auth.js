@@ -107,10 +107,22 @@ function zyf_authenticate(zyf_req, zyf_res, zyf_next) {
     zyf_next();
 }
 
+/**
+ * 管理员权限中间件：必须在 zyf_authenticate 之后使用
+ */
+function zyf_requireAdmin(zyf_req, zyf_res, zyf_next) {
+    if (!zyf_req.zyf_user || zyf_req.zyf_user.role !== 'admin') {
+        zyf_res.status(403).json({ code: 403, msg: '需要管理员权限', data: null });
+        return;
+    }
+    zyf_next();
+}
+
 module.exports = {
     zyf_hashPassword,
     zyf_verifyPassword,
     zyf_signToken,
     zyf_verifyToken,
-    zyf_authenticate
+    zyf_authenticate,
+    zyf_requireAdmin
 };

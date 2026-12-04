@@ -630,3 +630,171 @@
 - 修改时间：2026-12-04 17:56:30
 
 ---
+
+# 后台管理接口（2026-12-04 追加）
+
+> 以下接口均需在请求头携带 `Authorization: Bearer <token>`，且账号角色必须为 `admin`；普通用户返回 HTTP 403。
+
+## GET /api/admin/dashboard
+
+- 接口路径：`/api/admin/dashboard`
+- HTTP 方法：`GET`
+- 请求参数：无
+- 响应示例：
+
+```json
+{
+  "code": 0,
+  "msg": "获取仪表盘数据成功",
+  "data": {
+    "stats": { "categories": 8, "users": 2008, "reviews": 20002, "usageRecords": 80000, "accounts": 8, "avgRating": 3.47 },
+    "categories": [{ "id": 1, "name": "智能照明", "times": 24740, "reviews": 3308, "avgRating": 3.24 }],
+    "monthly": [{ "month": 1, "reviews": 1663, "avgRating": 3.44 }],
+    "ratings": [{ "rating": 5, "count": 4000 }]
+  }
+}
+```
+
+- 修改时间：2026-12-04 19:10:00
+
+## GET /api/admin/categories
+
+- 接口路径：`/api/admin/categories?keyword=&page=1&pageSize=10`
+- HTTP 方法：`GET`
+- 请求参数：`keyword` 可选，匹配名称/编码/说明；`page` 默认 1；`pageSize` 默认 10，最大 50
+- 响应示例：
+
+```json
+{
+  "code": 0,
+  "msg": "获取品类管理列表成功",
+  "data": {
+    "total": 8,
+    "page": 1,
+    "pageSize": 10,
+    "list": [{ "id": 1, "code": "lighting", "name": "智能照明", "launchMonth": 1, "description": "照明控制", "times": 24740, "reviews": 3308, "avgRating": 3.24 }]
+  }
+}
+```
+
+- 修改时间：2026-12-04 19:10:00
+
+## POST /api/admin/categories
+
+- 接口路径：`/api/admin/categories`
+- HTTP 方法：`POST`
+- 请求参数（JSON）：`{ "code": "lighting", "name": "智能照明", "launchMonth": 1, "description": "照明控制" }`
+- 响应示例：`{ "code": 0, "msg": "品类新增成功", "data": { "id": 9 } }`
+- 修改时间：2026-12-04 19:10:00
+
+## PUT /api/admin/categories/:id
+
+- 接口路径：`/api/admin/categories/1`
+- HTTP 方法：`PUT`
+- 请求参数（JSON）：同新增品类
+- 响应示例：`{ "code": 0, "msg": "品类修改成功", "data": { "id": 1 } }`
+- 修改时间：2026-12-04 19:10:00
+
+## DELETE /api/admin/categories/:id
+
+- 接口路径：`/api/admin/categories/9`
+- HTTP 方法：`DELETE`
+- 请求参数：路径参数 `id`
+- 响应示例：`{ "code": 0, "msg": "品类及关联数据已删除", "data": { "id": 9, "reviews": 0, "usageRecords": 0 } }`
+- 说明：事务删除该品类下的评价与使用记录。
+- 修改时间：2026-12-04 19:10:00
+
+## GET /api/admin/reviews
+
+- 接口路径：`/api/admin/reviews?keyword=&rating=&categoryId=&page=1&pageSize=10`
+- HTTP 方法：`GET`
+- 请求参数：`keyword` 匹配内容/用户昵称/品类名；`rating` 1-5；`categoryId` 品类编号；分页参数同上
+- 响应示例：
+
+```json
+{
+  "code": 0,
+  "msg": "获取评价管理列表成功",
+  "data": {
+    "total": 20002,
+    "page": 1,
+    "pageSize": 10,
+    "list": [{ "id": 1, "userId": 2001, "user": "演示账号", "categoryId": 1, "category": "智能照明", "rating": 5, "reputation": 10, "date": "2026-12-04", "content": "联动顺畅" }]
+  }
+}
+```
+
+- 修改时间：2026-12-04 19:10:00
+
+## POST /api/admin/reviews
+
+- 接口路径：`/api/admin/reviews`
+- HTTP 方法：`POST`
+- 请求参数（JSON）：`{ "userId": 2001, "categoryId": 1, "rating": 5, "content": "后台新增评价", "date": "2026-12-04" }`
+- 响应示例：`{ "code": 0, "msg": "评价新增成功", "data": { "id": 20003 } }`
+- 修改时间：2026-12-04 19:10:00
+
+## PUT /api/admin/reviews/:id
+
+- 接口路径：`/api/admin/reviews/20003`
+- HTTP 方法：`PUT`
+- 请求参数（JSON）：同新增评价
+- 响应示例：`{ "code": 0, "msg": "评价修改成功", "data": { "id": 20003 } }`
+- 修改时间：2026-12-04 19:10:00
+
+## DELETE /api/admin/reviews/:id
+
+- 接口路径：`/api/admin/reviews/20003`
+- HTTP 方法：`DELETE`
+- 请求参数：路径参数 `id`
+- 响应示例：`{ "code": 0, "msg": "评价删除成功", "data": { "id": 20003 } }`
+- 修改时间：2026-12-04 19:10:00
+
+## GET /api/admin/users
+
+- 接口路径：`/api/admin/users?keyword=&page=1&pageSize=10`
+- HTTP 方法：`GET`
+- 请求参数：`keyword` 匹配昵称/城市/用户 ID；分页参数同上
+- 响应示例：
+
+```json
+{
+  "code": 0,
+  "msg": "获取用户管理列表成功",
+  "data": {
+    "total": 2008,
+    "page": 1,
+    "pageSize": 10,
+    "list": [{ "id": 2001, "nickname": "演示账号", "city": "杭州", "houseType": "三居室", "registerDate": "2026-01-01", "status": 1, "reviews": 2, "username": "demo", "role": "user" }]
+  }
+}
+```
+
+- 修改时间：2026-12-04 19:10:00
+
+## POST /api/admin/users
+
+- 接口路径：`/api/admin/users`
+- HTTP 方法：`POST`
+- 请求参数（JSON）：`{ "nickname": "后台新增用户", "city": "杭州", "houseType": "三居室", "registerDate": "2026-12-04", "status": 1 }`
+- 响应示例：`{ "code": 0, "msg": "用户新增成功", "data": { "id": 2009 } }`
+- 修改时间：2026-12-04 19:10:00
+
+## PUT /api/admin/users/:id
+
+- 接口路径：`/api/admin/users/2009`
+- HTTP 方法：`PUT`
+- 请求参数（JSON）：同新增用户
+- 响应示例：`{ "code": 0, "msg": "用户修改成功", "data": { "id": 2009 } }`
+- 修改时间：2026-12-04 19:10:00
+
+## DELETE /api/admin/users/:id
+
+- 接口路径：`/api/admin/users/2009`
+- HTTP 方法：`DELETE`
+- 请求参数：路径参数 `id`
+- 响应示例：`{ "code": 0, "msg": "用户及关联数据已删除", "data": { "id": 2009, "reviews": 0, "usageRecords": 0 } }`
+- 说明：事务删除该用户的评价、使用记录与登录账号；当前登录账号、演示账号 2001 和管理员账号受保护。
+- 修改时间：2026-12-04 19:10:00
+
+---

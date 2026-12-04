@@ -11,6 +11,7 @@ const zyf_analyticsController = require('../controllers/zyf_analyticsController'
 const zyf_assistantController = require('../controllers/zyf_assistantController');
 const zyf_authController = require('../controllers/zyf_authController');
 const zyf_categoryController = require('../controllers/zyf_categoryController');
+const zyf_adminController = require('../controllers/zyf_adminController');
 const zyf_auth = require('../utils/zyf_auth');
 
 zyf_router.get('/health', zyf_healthController.zyf_getHealth);
@@ -38,5 +39,23 @@ zyf_router.get('/user/reviews', zyf_auth.zyf_authenticate, zyf_authController.zy
 
 // 用户评价提交
 zyf_router.post('/reviews', zyf_auth.zyf_authenticate, zyf_categoryController.zyf_createReview);
+
+// 后台管理（管理员鉴权）
+zyf_router.get('/admin/dashboard', zyf_auth.zyf_authenticate, zyf_auth.zyf_requireAdmin, zyf_adminController.zyf_getDashboard);
+
+zyf_router.get('/admin/categories', zyf_auth.zyf_authenticate, zyf_auth.zyf_requireAdmin, zyf_adminController.zyf_getCategories);
+zyf_router.post('/admin/categories', zyf_auth.zyf_authenticate, zyf_auth.zyf_requireAdmin, zyf_adminController.zyf_createCategory);
+zyf_router.put('/admin/categories/:id', zyf_auth.zyf_authenticate, zyf_auth.zyf_requireAdmin, zyf_adminController.zyf_updateCategory);
+zyf_router.delete('/admin/categories/:id', zyf_auth.zyf_authenticate, zyf_auth.zyf_requireAdmin, zyf_adminController.zyf_deleteCategory);
+
+zyf_router.get('/admin/reviews', zyf_auth.zyf_authenticate, zyf_auth.zyf_requireAdmin, zyf_adminController.zyf_getReviews);
+zyf_router.post('/admin/reviews', zyf_auth.zyf_authenticate, zyf_auth.zyf_requireAdmin, zyf_adminController.zyf_createReview);
+zyf_router.put('/admin/reviews/:id', zyf_auth.zyf_authenticate, zyf_auth.zyf_requireAdmin, zyf_adminController.zyf_updateReview);
+zyf_router.delete('/admin/reviews/:id', zyf_auth.zyf_authenticate, zyf_auth.zyf_requireAdmin, zyf_adminController.zyf_deleteReview);
+
+zyf_router.get('/admin/users', zyf_auth.zyf_authenticate, zyf_auth.zyf_requireAdmin, zyf_adminController.zyf_getUsers);
+zyf_router.post('/admin/users', zyf_auth.zyf_authenticate, zyf_auth.zyf_requireAdmin, zyf_adminController.zyf_createUser);
+zyf_router.put('/admin/users/:id', zyf_auth.zyf_authenticate, zyf_auth.zyf_requireAdmin, zyf_adminController.zyf_updateUser);
+zyf_router.delete('/admin/users/:id', zyf_auth.zyf_authenticate, zyf_auth.zyf_requireAdmin, zyf_adminController.zyf_deleteUser);
 
 module.exports = zyf_router;
