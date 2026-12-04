@@ -12,11 +12,15 @@
     }
 
     function zyf_safeRedirect() {
-        var zyf_target = zyfApi.queryParam('returnUrl') || 'profile.html';
-        if (/^[a-z][a-z0-9+.-]*:/i.test(zyf_target) || zyf_target.indexOf('//') === 0) {
-            return 'profile.html';
+        var zyf_target = zyfApi.queryParam('returnUrl');
+        if (zyf_target) {
+            if (/^[a-z][a-z0-9+.-]*:/i.test(zyf_target) || zyf_target.indexOf('//') === 0) {
+                return 'profile.html';
+            }
+            return zyf_target;
         }
-        return zyf_target;
+        var zyf_user = zyfApi.getUser();
+        return zyf_user && zyf_user.role === 'admin' ? 'admin.html' : 'profile.html';
     }
 
     document.addEventListener('DOMContentLoaded', function () {
@@ -24,6 +28,12 @@
             document.getElementById('zyf_login_username').value = 'demo';
             document.getElementById('zyf_login_password').value = '123456';
             zyf_showMsg('已填入演示账号，点击登录即可', true);
+        });
+
+        document.getElementById('zyf_fill_admin').addEventListener('click', function () {
+            document.getElementById('zyf_login_username').value = 'zhangyaofu';
+            document.getElementById('zyf_login_password').value = '123456';
+            zyf_showMsg('已填入管理员账号，登录后进入后台', true);
         });
 
         document.getElementById('zyf_login_form').addEventListener('submit', async function (zyf_event) {

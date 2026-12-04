@@ -922,6 +922,22 @@ select {
     background: rgba(76, 175, 80, 0.12);
 }
 
+.zyf_demo_box_admin {
+    margin-top: -8px;
+    background: rgba(255, 87, 34, 0.06);
+    border-color: rgba(255, 87, 34, 0.35);
+    color: var(--zyf_accent);
+}
+
+.zyf_demo_box_admin button {
+    color: var(--zyf_accent);
+    border-color: rgba(255, 87, 34, 0.4);
+}
+
+.zyf_demo_box_admin button:hover {
+    background: rgba(255, 87, 34, 0.12);
+}
+
 .zyf_auth_foot {
     margin-top: 18px;
     padding-top: 16px;

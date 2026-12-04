@@ -1,0 +1,162 @@
+<!-- 姓名：张耀夫 日期：2026-12-04 功能名称：后台管理页，提供仪表盘统计与品类、评价、用户三实体增删改查 -->
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="鸿蒙智能家居嵌入式介绍项目 - 后台管理，包含仪表盘、品类管理、评价管理与用户管理。">
+    <title>后台管理 · 鸿蒙智能家居嵌入式介绍</title>
+    <link rel="stylesheet" href="fonts/zyf_webfonts.css">
+    <link rel="stylesheet" href="fonts/iconfont.css">
+    <link rel="stylesheet" href="fonts/zyf_iconfont_extra.css">
+    <link rel="stylesheet" href="css/zyf_pages.css">
+    <link rel="stylesheet" href="css/zyf_admin.css">
+</head>
+
+<body>
+    <div class="zyf_page zyf_admin_page">
+        <header class="zyf_topbar">
+            <a class="zyf_logo" href="index.html">ZYF<span class="zyf_logo_cursor"></span></a>
+            <nav class="zyf_topnav" aria-label="页面导航">
+                <a href="index.html">首页</a>
+                <a href="list.html">品类列表</a>
+                <a href="analytics.html">数据查询</a>
+                <a href="database.html">数据库</a>
+                <a href="profile.html">个人中心</a>
+                <a class="zyf_active" href="admin.html" aria-current="page">后台管理</a>
+                <span class="zyf_auth_area">
+                    <a data-zyf-auth="guest" href="login.html">登录</a>
+                    <a class="zyf_auth_primary" data-zyf-auth="guest" href="register.html">注册</a>
+                    <a class="zyf_auth_user" data-zyf-auth="user" href="profile.html" data-zyf-username hidden>个人中心</a>
+                    <button type="button" data-zyf-auth="user" data-zyf-logout hidden>退出</button>
+                </span>
+            </nav>
+        </header>
+
+        <div id="zyf_admin_guard" class="zyf_admin_guard" hidden>
+            <h2>需要管理员权限</h2>
+            <p>当前账号不是管理员，请使用管理员账号登录后访问后台。</p>
+            <a class="zyf_btn" href="login.html?returnUrl=admin.html">去登录</a>
+        </div>
+
+        <div id="zyf_admin_main">
+            <header class="zyf_admin_hero">
+                <div>
+                    <span class="zyf_tag">ADMIN / CONSOLE</span>
+                    <h1>后台 <span>管理</span></h1>
+                    <p>管理智能家居品类、用户评价与用户档案，数据全部来自 <code>zyf_smart_home</code> 库。支持搜索、分页、新增、编辑与删除。</p>
+                </div>
+                <div class="zyf_admin_identity">
+                    <strong id="zyf_admin_name">--</strong>
+                    <span id="zyf_admin_username">@--</span>
+                </div>
+            </header>
+
+            <section class="zyf_admin_stats" aria-label="数据总览">
+                <div class="zyf_admin_stat">
+                    <div class="zyf_admin_stat_num" id="zyf_admin_stat_categories">--</div>
+                    <div class="zyf_admin_stat_label">Categories</div>
+                </div>
+                <div class="zyf_admin_stat">
+                    <div class="zyf_admin_stat_num" id="zyf_admin_stat_users">--</div>
+                    <div class="zyf_admin_stat_label">Users</div>
+                </div>
+                <div class="zyf_admin_stat">
+                    <div class="zyf_admin_stat_num" id="zyf_admin_stat_reviews">--</div>
+                    <div class="zyf_admin_stat_label">Reviews</div>
+                </div>
+                <div class="zyf_admin_stat">
+                    <div class="zyf_admin_stat_num" id="zyf_admin_stat_usage">--</div>
+                    <div class="zyf_admin_stat_label">Usage Logs</div>
+                </div>
+                <div class="zyf_admin_stat">
+                    <div class="zyf_admin_stat_num" id="zyf_admin_stat_accounts">--</div>
+                    <div class="zyf_admin_stat_label">Accounts</div>
+                </div>
+                <div class="zyf_admin_stat">
+                    <div class="zyf_admin_stat_num" id="zyf_admin_stat_rating">--</div>
+                    <div class="zyf_admin_stat_label">Avg Rating</div>
+                </div>
+            </section>
+
+            <section class="zyf_admin_charts" aria-label="统计图表">
+                <div class="zyf_admin_chart_card">
+                    <div class="zyf_admin_chart_head">
+                        <h2>品类使用次数</h2>
+                        <span>category-usage</span>
+                    </div>
+                    <div class="zyf_admin_chart" id="zyf_admin_category_chart"></div>
+                </div>
+                <div class="zyf_admin_chart_card">
+                    <div class="zyf_admin_chart_head">
+                        <h2>月度评价与评分</h2>
+                        <span>monthly-review</span>
+                    </div>
+                    <div class="zyf_admin_chart" id="zyf_admin_trend_chart"></div>
+                </div>
+            </section>
+
+            <section class="zyf_admin_panel" aria-label="实体管理">
+                <div class="zyf_admin_tabs" role="tablist">
+                    <button class="zyf_admin_tab zyf_active" type="button" role="tab" data-zyf-tab="categories" aria-selected="true">品类管理</button>
+                    <button class="zyf_admin_tab" type="button" role="tab" data-zyf-tab="reviews" aria-selected="false">评价管理</button>
+                    <button class="zyf_admin_tab" type="button" role="tab" data-zyf-tab="users" aria-selected="false">用户管理</button>
+                </div>
+
+                <div class="zyf_admin_toolbar">
+                    <input class="zyf_admin_search" id="zyf_admin_search" type="search" maxlength="50"
+                        placeholder="搜索品类名称、编码或说明" autocomplete="off" aria-label="搜索管理数据">
+                    <button class="zyf_btn zyf_btn_ghost" id="zyf_admin_refresh" type="button">刷新</button>
+                    <button class="zyf_btn" id="zyf_admin_add" type="button">新增品类</button>
+                </div>
+
+                <div class="zyf_admin_table_wrap" id="zyf_admin_table_wrap" aria-live="polite">
+                    <table class="zyf_admin_table">
+                        <thead id="zyf_admin_thead"></thead>
+                        <tbody id="zyf_admin_tbody">
+                            <tr><td class="zyf_admin_empty">正在加载数据…</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="zyf_admin_pager">
+                    <span id="zyf_admin_pager_info">第 1 / 1 页 · 共 0 条</span>
+                    <button id="zyf_admin_prev" type="button">上一页</button>
+                    <button id="zyf_admin_next" type="button">下一页</button>
+                </div>
+            </section>
+        </div>
+
+        <footer class="zyf_footer">
+            <span>张耀夫 · 24001010903 · 鸿蒙智能家居嵌入式介绍</span>
+            <span>后台数据：zyf_smart_home · 管理员鉴权 JWT</span>
+        </footer>
+    </div>
+
+    <div class="zyf_admin_modal" id="zyf_admin_modal" hidden>
+        <div class="zyf_admin_modal_mask" data-zyf-close="1"></div>
+        <div class="zyf_admin_modal_box" role="dialog" aria-modal="true" aria-labelledby="zyf_admin_modal_title">
+            <div class="zyf_admin_modal_head">
+                <h2 id="zyf_admin_modal_title">新增</h2>
+                <button class="zyf_admin_modal_close" type="button" data-zyf-close="1" aria-label="关闭">×</button>
+            </div>
+            <form class="zyf_form zyf_admin_form" id="zyf_admin_form">
+                <div id="zyf_admin_fields"></div>
+                <p class="zyf_msg" id="zyf_admin_form_msg" role="status" aria-live="polite"></p>
+                <div class="zyf_form_actions">
+                    <button class="zyf_btn" id="zyf_admin_form_submit" type="submit">保存</button>
+                    <button class="zyf_btn zyf_btn_ghost" type="button" data-zyf-close="1">取消</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="zyf_admin_toast" id="zyf_admin_toast" role="status" aria-live="polite"></div>
+
+    <script src="js/echarts.min.js"></script>
+    <script src="js/zyf_auth.js"></script>
+    <script src="js/zyf_admin.js"></script>
+</body>
+
+</html>
