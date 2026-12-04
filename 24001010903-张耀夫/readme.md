@@ -115,8 +115,8 @@ JWT_SECRET=
 
 本项目采用指导书“项目发布（二选一）”中的 Git 发布方式：
 
-- GitHub：<https://github.com/Zoywtt/quanduan>
-- Gitee：<https://gitee.com/Zhang_yao_fu/advanced-web-design>
+- GitHub：<https://github.com/Zoywtt/portfolio>
+- Gitee：<https://gitee.com/Zhang_yao_fu/portfolio>
 - GitHub Pages（静态前端）：<https://zoywtt.github.io/portfolio/>
 
 后端与 MySQL 按课程要求在本地 `9903` 端口运行；GitHub Pages 为静态预览，数据页面需本地启动后端后使用。
