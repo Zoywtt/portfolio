@@ -792,6 +792,11 @@ button {
     height: 22px;
 }
 
+.zyf_card_icon .zyf_icon_extra {
+    width: 22px;
+    height: 22px;
+}
+
 .zyf_icon_code {
     font-family: var(--zyf_font_mono);
     font-size: 14px;
@@ -1186,6 +1191,112 @@ button {
     .zyf_btn,
     .zyf_visual_image img {
         transition: none;
+    }
+}
+
+/* ============ 首页 AI 助手入口 ============ */
+.zyf_ai_banner {
+    position: relative;
+    z-index: 1;
+    padding: 34px 0 0;
+}
+
+.zyf_ai_banner_card {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 20px 22px;
+    border: 1px solid var(--zyf_border);
+    border-radius: var(--zyf_radius_lg);
+    background:
+        linear-gradient(120deg, var(--zyf_accent_glow), transparent 46%),
+        var(--zyf_bg_elev);
+    text-decoration: none;
+    transition: border-color 0.25s, box-shadow 0.25s, background 0.25s;
+}
+
+.zyf_ai_banner_card:hover {
+    border-color: var(--zyf_accent);
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.35);
+}
+
+.zyf_ai_banner_icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    width: 46px;
+    height: 46px;
+    border: 1px solid var(--zyf_accent);
+    border-radius: 50%;
+    background: var(--zyf_accent_glow);
+    color: var(--zyf_accent);
+}
+
+.zyf_ai_banner_icon .zyf_icon_extra {
+    width: 22px;
+    height: 22px;
+}
+
+.zyf_ai_banner_body {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    flex: 1;
+    min-width: 0;
+}
+
+.zyf_ai_banner_label {
+    color: var(--zyf_accent);
+    font-family: var(--zyf_font_mono);
+    font-size: 9.5px;
+    letter-spacing: 1.5px;
+}
+
+.zyf_ai_banner_title {
+    color: var(--zyf_text_bright);
+    font-family: var(--zyf_font_head);
+    font-size: 17px;
+    letter-spacing: 0.3px;
+}
+
+.zyf_ai_banner_desc {
+    color: var(--zyf_text_dim);
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.zyf_ai_banner_action {
+    flex: none;
+    padding: 8px 14px;
+    border: 1px solid var(--zyf_accent);
+    border-radius: var(--zyf_radius);
+    color: var(--zyf_accent);
+    font-family: var(--zyf_font_mono);
+    font-size: 11px;
+    white-space: nowrap;
+    transition: background 0.2s, color 0.2s;
+}
+
+.zyf_ai_banner_card:hover .zyf_ai_banner_action {
+    background: var(--zyf_accent);
+    color: var(--zyf_bg);
+}
+
+@media (max-width: 640px) {
+    .zyf_ai_banner {
+        padding-top: 24px;
+    }
+
+    .zyf_ai_banner_card {
+        flex-wrap: wrap;
+        gap: 14px;
+        padding: 18px;
+    }
+
+    .zyf_ai_banner_action {
+        width: 100%;
+        text-align: center;
     }
 }
 

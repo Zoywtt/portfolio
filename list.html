@@ -1,0 +1,80 @@
+<!-- 姓名：张耀夫 日期：2026-12-04 功能名称：智能家居品类列表页，展示 8 大品类与使用、评分汇总，支持关键词筛选 -->
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="鸿蒙智能家居嵌入式介绍项目 - 品类列表，展示 8 大智能家居品类的使用次数、用户数与评价评分。">
+    <title>品类列表 · 鸿蒙智能家居嵌入式介绍</title>
+    <link rel="stylesheet" href="fonts/zyf_webfonts.css">
+    <link rel="stylesheet" href="fonts/iconfont.css">
+    <link rel="stylesheet" href="fonts/zyf_iconfont_extra.css">
+    <link rel="stylesheet" href="css/zyf_pages.css">
+</head>
+
+<body>
+    <div class="zyf_page">
+        <header class="zyf_topbar">
+            <a class="zyf_logo" href="index.html">ZYF<span class="zyf_logo_cursor"></span></a>
+            <nav class="zyf_topnav" aria-label="页面导航">
+                <a href="index.html">首页</a>
+                <a class="zyf_active" href="list.html" aria-current="page">品类列表</a>
+                <a href="analytics.html">数据查询</a>
+                <a href="database.html">数据库</a>
+                <a href="portfolio.html">项目详情</a>
+                <span class="zyf_auth_area">
+                    <a data-zyf-auth="guest" href="login.html">登录</a>
+                    <a class="zyf_auth_primary" data-zyf-auth="guest" href="register.html">注册</a>
+                    <a class="zyf_auth_user" data-zyf-auth="user" href="profile.html" data-zyf-username hidden>个人中心</a>
+                    <button type="button" data-zyf-auth="user" data-zyf-logout hidden>退出</button>
+                </span>
+            </nav>
+        </header>
+
+        <header class="zyf_page_head">
+            <span class="zyf_tag">CATEGORY LIST · 8 ITEMS</span>
+            <h1>智能家居 <span>品类列表</span></h1>
+            <p>数据来自 <code>zyf_smart_home</code> 库的 8 万条使用记录与 2 万条用户评价。点击任一品类可查看全年月度趋势、评分分布并发表评价。</p>
+        </header>
+
+        <section class="zyf_stats_row" aria-label="品类汇总统计">
+            <div class="zyf_stat_box">
+                <strong id="zyf_total_categories">--</strong>
+                <span>品类总数</span>
+            </div>
+            <div class="zyf_stat_box zyf_stat_accent">
+                <strong id="zyf_total_times">--</strong>
+                <span>全年使用次数</span>
+            </div>
+            <div class="zyf_stat_box">
+                <strong id="zyf_total_reviews">--</strong>
+                <span>用户评价条数</span>
+            </div>
+            <div class="zyf_stat_box">
+                <strong id="zyf_avg_rating">--</strong>
+                <span>平均评分</span>
+            </div>
+        </section>
+
+        <div class="zyf_toolbar">
+            <span class="zyf_toolbar_label" id="zyf_list_meta">正在读取品类数据…</span>
+            <input class="zyf_search_input" id="zyf_list_search" type="search" maxlength="30"
+                placeholder="筛选品类名称或说明，例如：安防" autocomplete="off" aria-label="筛选品类">
+        </div>
+
+        <section class="zyf_cat_grid" id="zyf_category_grid" aria-live="polite">
+            <p class="zyf_loading">正在加载品类</p>
+        </section>
+
+        <footer class="zyf_footer">
+            <span>张耀夫 · 24001010903 · 鸿蒙智能家居嵌入式介绍</span>
+            <span>数据来源：zyf_smart_home / zyf_category</span>
+        </footer>
+    </div>
+
+    <script src="js/zyf_auth.js"></script>
+    <script src="js/zyf_list.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,106 @@
+<!-- 姓名：张耀夫 日期：2026-12-04 功能名称：账号注册页，创建登录账号与智能家居用户档案 -->
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="鸿蒙智能家居嵌入式介绍项目 - 账号注册，创建登录账号与智能家居用户档案。">
+    <title>账号注册 · 鸿蒙智能家居嵌入式介绍</title>
+    <link rel="stylesheet" href="fonts/zyf_webfonts.css">
+    <link rel="stylesheet" href="fonts/iconfont.css">
+    <link rel="stylesheet" href="fonts/zyf_iconfont_extra.css">
+    <link rel="stylesheet" href="css/zyf_pages.css">
+</head>
+
+<body>
+    <div class="zyf_page">
+        <header class="zyf_topbar">
+            <a class="zyf_logo" href="index.html">ZYF<span class="zyf_logo_cursor"></span></a>
+            <nav class="zyf_topnav" aria-label="页面导航">
+                <a href="index.html">首页</a>
+                <a href="list.html">品类列表</a>
+                <a href="analytics.html">数据查询</a>
+                <a href="database.html">数据库</a>
+                <a class="zyf_active" href="register.html" aria-current="page">注册</a>
+                <span class="zyf_auth_area">
+                    <a data-zyf-auth="guest" href="login.html">登录</a>
+                    <a class="zyf_auth_user" data-zyf-auth="user" href="profile.html" data-zyf-username hidden>个人中心</a>
+                    <button type="button" data-zyf-auth="user" data-zyf-logout hidden>退出</button>
+                </span>
+            </nav>
+        </header>
+
+        <main class="zyf_auth_wrap">
+            <section class="zyf_auth_card zyf_auth_card_wide">
+                <span class="zyf_tag">AUTH / REGISTER</span>
+                <h1>创建账号</h1>
+                <p>注册后会同时创建智能家居用户档案，注册成功即自动登录。</p>
+
+                <form class="zyf_form" id="zyf_register_form">
+                    <div class="zyf_form_row">
+                        <div class="zyf_field">
+                            <label for="zyf_reg_username">用户名</label>
+                            <input id="zyf_reg_username" type="text" maxlength="20"
+                                placeholder="3-20 位字母、数字或下划线" autocomplete="username" required>
+                        </div>
+                        <div class="zyf_field">
+                            <label for="zyf_reg_nickname">昵称</label>
+                            <input id="zyf_reg_nickname" type="text" maxlength="20"
+                                placeholder="展示在评价中的昵称" autocomplete="nickname" required>
+                        </div>
+                    </div>
+
+                    <div class="zyf_form_row">
+                        <div class="zyf_field">
+                            <label for="zyf_reg_password">密码</label>
+                            <input id="zyf_reg_password" type="password" maxlength="32"
+                                placeholder="6-32 位密码" autocomplete="new-password" required>
+                        </div>
+                        <div class="zyf_field">
+                            <label for="zyf_reg_confirm">确认密码</label>
+                            <input id="zyf_reg_confirm" type="password" maxlength="32"
+                                placeholder="再次输入密码" autocomplete="new-password" required>
+                        </div>
+                    </div>
+
+                    <div class="zyf_form_row">
+                        <div class="zyf_field">
+                            <label for="zyf_reg_city">所在城市</label>
+                            <input id="zyf_reg_city" type="text" maxlength="30" value="杭州"
+                                placeholder="例如：杭州" autocomplete="address-level2">
+                        </div>
+                        <div class="zyf_field">
+                            <label for="zyf_reg_house">户型</label>
+                            <select id="zyf_reg_house">
+                                <option value="小户型">小户型</option>
+                                <option value="两居室" selected>两居室</option>
+                                <option value="三居室">三居室</option>
+                                <option value="复式">复式</option>
+                                <option value="别墅">别墅</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <p class="zyf_msg" id="zyf_register_msg" role="status" aria-live="polite"></p>
+                    <div class="zyf_form_actions">
+                        <button class="zyf_btn" id="zyf_register_submit" type="submit">注册并登录</button>
+                        <a class="zyf_btn zyf_btn_ghost" href="login.html">已有账号，去登录</a>
+                    </div>
+                </form>
+
+                <p class="zyf_auth_foot">演示账号：demo / 123456，可在<a href="login.html">登录页</a>一键填充</p>
+            </section>
+        </main>
+
+        <footer class="zyf_footer">
+            <span>张耀夫 · 24001010903 · 鸿蒙智能家居嵌入式介绍</span>
+            <span>账号数据：zyf_account · 档案数据：zyf_home_user</span>
+        </footer>
+    </div>
+
+    <script src="js/zyf_auth.js"></script>
+    <script src="js/zyf_register.js"></script>
+</body>
+
+</html>

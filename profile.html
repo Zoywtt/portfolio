@@ -1,0 +1,152 @@
+<!-- 姓名：张耀夫 日期：2026-12-04 功能名称：个人中心页，展示账号资料、评价统计，支持修改资料与密码、查看我的评价 -->
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="鸿蒙智能家居嵌入式介绍项目 - 个人中心，查看和修改账号资料、管理我的品类评价。">
+    <title>个人中心 · 鸿蒙智能家居嵌入式介绍</title>
+    <link rel="stylesheet" href="fonts/zyf_webfonts.css">
+    <link rel="stylesheet" href="fonts/iconfont.css">
+    <link rel="stylesheet" href="fonts/zyf_iconfont_extra.css">
+    <link rel="stylesheet" href="css/zyf_pages.css">
+</head>
+
+<body>
+    <div class="zyf_page">
+        <header class="zyf_topbar">
+            <a class="zyf_logo" href="index.html">ZYF<span class="zyf_logo_cursor"></span></a>
+            <nav class="zyf_topnav" aria-label="页面导航">
+                <a href="index.html">首页</a>
+                <a href="list.html">品类列表</a>
+                <a href="analytics.html">数据查询</a>
+                <a href="database.html">数据库</a>
+                <a class="zyf_active" href="profile.html" aria-current="page">个人中心</a>
+                <span class="zyf_auth_area">
+                    <a data-zyf-auth="guest" href="login.html">登录</a>
+                    <a class="zyf_auth_primary" data-zyf-auth="guest" href="register.html">注册</a>
+                    <a class="zyf_auth_user" data-zyf-auth="user" href="profile.html" data-zyf-username hidden>个人中心</a>
+                    <button type="button" data-zyf-auth="user" data-zyf-logout hidden>退出</button>
+                </span>
+            </nav>
+        </header>
+
+        <header class="zyf_page_head">
+            <span class="zyf_tag">USER / PROFILE</span>
+            <h1>个人 <span>中心</span></h1>
+            <p>维护智能家居用户档案、修改登录密码，并查看你在各品类下发表的评价。</p>
+        </header>
+
+        <div class="zyf_profile_grid">
+            <section class="zyf_profile_card">
+                <div class="zyf_profile_head">
+                    <div class="zyf_avatar" id="zyf_avatar">Z</div>
+                    <div>
+                        <div class="zyf_profile_name" id="zyf_profile_name">正在读取…</div>
+                        <div class="zyf_profile_meta" id="zyf_profile_username">@--</div>
+                    </div>
+                </div>
+
+                <div class="zyf_info_rows">
+                    <div class="zyf_info_row"><span>用户 ID</span><strong id="zyf_profile_userid">--</strong></div>
+                    <div class="zyf_info_row"><span>账号角色</span><strong id="zyf_profile_role">--</strong></div>
+                    <div class="zyf_info_row"><span>所在城市</span><strong id="zyf_profile_city">--</strong></div>
+                    <div class="zyf_info_row"><span>户型</span><strong id="zyf_profile_house">--</strong></div>
+                    <div class="zyf_info_row"><span>注册日期</span><strong id="zyf_profile_date">--</strong></div>
+                </div>
+
+                <div class="zyf_profile_stats">
+                    <div><strong id="zyf_profile_reviews">--</strong><span>我的评价</span></div>
+                    <div><strong id="zyf_profile_avg">--</strong><span>平均评分</span></div>
+                    <div><strong id="zyf_profile_cats">--</strong><span>覆盖品类</span></div>
+                </div>
+
+                <div class="zyf_form_actions" style="margin-top:20px">
+                    <a class="zyf_btn zyf_btn_ghost" href="list.html">去写评价</a>
+                    <button class="zyf_btn zyf_btn_danger" type="button" data-zyf-logout>退出登录</button>
+                </div>
+            </section>
+
+            <div>
+                <section class="zyf_panel">
+                    <div class="zyf_panel_head">
+                        <h2>修改资料<i>profile-edit</i></h2>
+                        <p>昵称会展示在评价列表中</p>
+                    </div>
+                    <form class="zyf_form" id="zyf_profile_form">
+                        <div class="zyf_form_row">
+                            <div class="zyf_field">
+                                <label for="zyf_edit_nickname">昵称</label>
+                                <input id="zyf_edit_nickname" type="text" maxlength="20" required>
+                            </div>
+                            <div class="zyf_field">
+                                <label for="zyf_edit_city">所在城市</label>
+                                <input id="zyf_edit_city" type="text" maxlength="30" required>
+                            </div>
+                        </div>
+                        <div class="zyf_field">
+                            <label for="zyf_edit_house">户型</label>
+                            <select id="zyf_edit_house">
+                                <option value="小户型">小户型</option>
+                                <option value="两居室">两居室</option>
+                                <option value="三居室">三居室</option>
+                                <option value="复式">复式</option>
+                                <option value="别墅">别墅</option>
+                            </select>
+                        </div>
+                        <p class="zyf_msg" id="zyf_profile_msg" role="status" aria-live="polite"></p>
+                        <div class="zyf_form_actions">
+                            <button class="zyf_btn" id="zyf_profile_submit" type="submit">保存资料</button>
+                        </div>
+                    </form>
+                </section>
+
+                <section class="zyf_panel">
+                    <div class="zyf_panel_head">
+                        <h2>修改密码<i>password</i></h2>
+                        <p>修改后当前登录仍然有效</p>
+                    </div>
+                    <form class="zyf_form" id="zyf_password_form">
+                        <div class="zyf_form_row">
+                            <div class="zyf_field">
+                                <label for="zyf_current_password">当前密码</label>
+                                <input id="zyf_current_password" type="password" maxlength="32"
+                                    placeholder="请输入当前密码" autocomplete="current-password">
+                            </div>
+                            <div class="zyf_field">
+                                <label for="zyf_new_password">新密码</label>
+                                <input id="zyf_new_password" type="password" maxlength="32"
+                                    placeholder="6-32 位新密码" autocomplete="new-password">
+                            </div>
+                        </div>
+                        <p class="zyf_msg" id="zyf_password_msg" role="status" aria-live="polite"></p>
+                        <div class="zyf_form_actions">
+                            <button class="zyf_btn zyf_btn_ghost" id="zyf_password_submit" type="submit">更新密码</button>
+                        </div>
+                    </form>
+                </section>
+            </div>
+        </div>
+
+        <section class="zyf_panel" style="margin-top:18px">
+            <div class="zyf_panel_head">
+                <h2>我的评价<i>my-reviews</i></h2>
+                <p id="zyf_my_reviews_meta">正在加载…</p>
+            </div>
+            <div class="zyf_review_list" id="zyf_my_reviews">
+                <p class="zyf_loading">正在加载我的评价</p>
+            </div>
+        </section>
+
+        <footer class="zyf_footer">
+            <span>张耀夫 · 24001010903 · 鸿蒙智能家居嵌入式介绍</span>
+            <span>账号数据：zyf_account / zyf_home_user / zyf_review</span>
+        </footer>
+    </div>
+
+    <script src="js/zyf_auth.js"></script>
+    <script src="js/zyf_profile.js"></script>
+</body>
+
+</html>
