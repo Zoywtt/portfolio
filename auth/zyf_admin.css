@@ -1,0 +1,818 @@
+/* 姓名：张耀夫  日期：2026-11-19  功能名称：后台管理与数据仪表盘共用样式（自定义表格、分页、抽屉、弹窗、图表卡片） */
+
+:root {
+    --zyf_bg: #080c17;
+    --zyf_panel: rgba(255, 255, 255, 0.04);
+    --zyf_panel2: rgba(255, 255, 255, 0.07);
+    --zyf_line: rgba(255, 255, 255, 0.10);
+    --zyf_text: #e8ecf7;
+    --zyf_sub: #93a0bd;
+    --zyf_primary: #6366f1;
+    --zyf_primary2: #a855f7;
+    --zyf_cyan: #22d3ee;
+    --zyf_ok: #34d399;
+    --zyf_warn: #fbbf24;
+    --zyf_err: #f87171;
+    --zyf_radius: 16px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+body.zyf_body {
+    min-height: 100vh;
+    font-family: "Microsoft YaHei", "微软雅黑", Arial, sans-serif;
+    color: var(--zyf_text);
+    background: var(--zyf_bg);
+    background-image:
+        radial-gradient(circle at 12% 8%, rgba(99, 102, 241, 0.16), transparent 42%),
+        radial-gradient(circle at 88% 82%, rgba(168, 85, 247, 0.13), transparent 45%),
+        radial-gradient(circle at 50% 100%, rgba(34, 211, 238, 0.06), transparent 50%);
+    background-attachment: fixed;
+    font-size: 14px;
+}
+
+a {
+    color: #a5b4fc;
+    text-decoration: none;
+}
+
+/* ---------- 顶部栏 ---------- */
+.zyf_topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 16px 28px;
+    border-bottom: 1px solid var(--zyf_line);
+    background: rgba(8, 12, 23, 0.72);
+    backdrop-filter: blur(14px);
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    flex-wrap: wrap;
+}
+
+.zyf_brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.zyf_brand_dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--zyf_primary), var(--zyf_primary2));
+    box-shadow: 0 0 12px rgba(99, 102, 241, 0.9);
+}
+
+.zyf_brand small {
+    font-size: 12px;
+    font-weight: 400;
+    color: var(--zyf_sub);
+    letter-spacing: 0;
+}
+
+.zyf_topnav {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.zyf_topnav a,
+.zyf_btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    border: 1px solid var(--zyf_line);
+    background: rgba(255, 255, 255, 0.04);
+    color: var(--zyf_text);
+    border-radius: 999px;
+    padding: 7px 16px;
+    font-size: 13px;
+    font-family: inherit;
+    cursor: pointer;
+    transition: all 0.22s ease;
+    text-decoration: none;
+}
+
+.zyf_topnav a:hover,
+.zyf_btn:hover {
+    border-color: rgba(129, 140, 248, 0.55);
+    background: rgba(99, 102, 241, 0.16);
+    color: #e0e7ff;
+}
+
+.zyf_btn:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+.zyf_btn_primary {
+    border: none;
+    background: linear-gradient(135deg, var(--zyf_primary), var(--zyf_primary2));
+    color: #fff;
+    box-shadow: 0 8px 22px rgba(99, 102, 241, 0.35);
+}
+
+.zyf_btn_primary:hover {
+    background: linear-gradient(135deg, #7c7ff5, #b56cf9);
+    color: #fff;
+}
+
+.zyf_btn_danger {
+    border-color: rgba(248, 113, 113, 0.45);
+    color: #fca5a5;
+}
+
+.zyf_btn_danger:hover {
+    background: rgba(248, 113, 113, 0.14);
+    border-color: rgba(248, 113, 113, 0.7);
+    color: #fecaca;
+}
+
+.zyf_btn_sm {
+    padding: 4px 12px;
+    font-size: 12px;
+}
+
+.zyf_who {
+    font-size: 13px;
+    color: var(--zyf_sub);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.zyf_who b {
+    color: #c7d2fe;
+    font-weight: 600;
+}
+
+/* ---------- 页面容器 ---------- */
+.zyf_wrap {
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 26px 28px 70px;
+}
+
+.zyf_page_head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 18px;
+    flex-wrap: wrap;
+}
+
+.zyf_page_head h1 {
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    background: linear-gradient(135deg, #fff, #a5b4fc 60%, #c084fc);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.zyf_page_head p {
+    margin-top: 6px;
+    font-size: 13px;
+    color: var(--zyf_sub);
+}
+
+/* ---------- 提示条 ---------- */
+.zyf_alert {
+    border-radius: 12px;
+    padding: 11px 16px;
+    font-size: 13px;
+    line-height: 1.7;
+    margin-bottom: 16px;
+    border: 1px solid transparent;
+}
+
+.zyf_alert_error {
+    background: rgba(248, 113, 113, 0.12);
+    border-color: rgba(248, 113, 113, 0.45);
+    color: #fecaca;
+}
+
+.zyf_alert_info {
+    background: rgba(99, 102, 241, 0.12);
+    border-color: rgba(129, 140, 248, 0.4);
+    color: #c7d2fe;
+}
+
+.zyf_alert_ok {
+    background: rgba(52, 211, 153, 0.12);
+    border-color: rgba(52, 211, 153, 0.4);
+    color: #a7f3d0;
+}
+
+/* ---------- 实体切换 ---------- */
+.zyf_tabs {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+}
+
+.zyf_tab {
+    border: 1px solid var(--zyf_line);
+    background: rgba(255, 255, 255, 0.03);
+    color: var(--zyf_sub);
+    padding: 9px 20px;
+    border-radius: 12px;
+    font-size: 13px;
+    font-family: inherit;
+    cursor: pointer;
+    transition: all 0.22s ease;
+}
+
+.zyf_tab:hover {
+    color: #e0e7ff;
+    border-color: rgba(129, 140, 248, 0.4);
+}
+
+.zyf_tab.zyf_active {
+    color: #fff;
+    border-color: transparent;
+    background: linear-gradient(135deg, rgba(99, 102, 241, 0.9), rgba(168, 85, 247, 0.9));
+    box-shadow: 0 8px 20px rgba(99, 102, 241, 0.28);
+}
+
+.zyf_tab_count {
+    display: inline-block;
+    margin-left: 6px;
+    font-size: 11px;
+    opacity: 0.8;
+}
+
+/* ---------- 卡片 ---------- */
+.zyf_panel {
+    background: var(--zyf_panel);
+    border: 1px solid var(--zyf_line);
+    border-radius: var(--zyf_radius);
+    backdrop-filter: blur(12px);
+    padding: 18px 20px;
+}
+
+.zyf_toolbar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+}
+
+.zyf_search {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex: 1;
+    min-width: 240px;
+    max-width: 420px;
+    border: 1px solid var(--zyf_line);
+    border-radius: 12px;
+    background: rgba(0, 0, 0, 0.25);
+    padding: 0 6px 0 14px;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.zyf_search:focus-within {
+    border-color: rgba(129, 140, 248, 0.65);
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.18);
+}
+
+.zyf_search input {
+    flex: 1;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: var(--zyf_text);
+    font-family: inherit;
+    font-size: 13px;
+    padding: 10px 0;
+}
+
+.zyf_search input::placeholder {
+    color: #64748b;
+}
+
+.zyf_select,
+.zyf_input,
+.zyf_textarea {
+    border: 1px solid var(--zyf_line);
+    background: rgba(0, 0, 0, 0.25);
+    color: var(--zyf_text);
+    border-radius: 10px;
+    padding: 9px 12px;
+    font-size: 13px;
+    font-family: inherit;
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.zyf_select:focus,
+.zyf_input:focus,
+.zyf_textarea:focus {
+    border-color: rgba(129, 140, 248, 0.65);
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.18);
+}
+
+.zyf_input[aria-invalid="true"],
+.zyf_textarea[aria-invalid="true"],
+.zyf_select[aria-invalid="true"] {
+    border-color: rgba(248, 113, 113, 0.75);
+    box-shadow: 0 0 0 3px rgba(248, 113, 113, 0.14);
+}
+
+.zyf_textarea {
+    width: 100%;
+    min-height: 88px;
+    resize: vertical;
+    line-height: 1.7;
+}
+
+.zyf_spacer {
+    flex: 1;
+}
+
+/* ---------- 表格 ---------- */
+.zyf_table_box {
+    overflow-x: auto;
+    border: 1px solid var(--zyf_line);
+    border-radius: 12px;
+}
+
+.zyf_table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 720px;
+    font-size: 13px;
+}
+
+.zyf_table th {
+    text-align: left;
+    font-weight: 600;
+    color: var(--zyf_sub);
+    font-size: 12px;
+    letter-spacing: 0.5px;
+    padding: 12px 14px;
+    background: rgba(255, 255, 255, 0.03);
+    border-bottom: 1px solid var(--zyf_line);
+    white-space: nowrap;
+}
+
+.zyf_table td {
+    padding: 12px 14px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    color: #dbe3f4;
+    vertical-align: middle;
+}
+
+.zyf_table tbody tr {
+    transition: background 0.18s ease;
+}
+
+.zyf_table tbody tr:hover {
+    background: rgba(99, 102, 241, 0.08);
+}
+
+.zyf_table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.zyf_td_main {
+    font-weight: 600;
+    color: #eef2ff;
+}
+
+.zyf_td_sub {
+    display: block;
+    margin-top: 3px;
+    font-size: 12px;
+    color: var(--zyf_sub);
+}
+
+.zyf_clip {
+    display: inline-block;
+    max-width: 340px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    vertical-align: bottom;
+}
+
+.zyf_ops {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+.zyf_pill {
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    border: 1px solid transparent;
+    white-space: nowrap;
+}
+
+.zyf_pill_ok {
+    background: rgba(52, 211, 153, 0.14);
+    border-color: rgba(52, 211, 153, 0.4);
+    color: #6ee7b7;
+}
+
+.zyf_pill_warn {
+    background: rgba(251, 191, 36, 0.14);
+    border-color: rgba(251, 191, 36, 0.4);
+    color: #fcd34d;
+}
+
+.zyf_pill_mute {
+    background: rgba(148, 163, 184, 0.14);
+    border-color: rgba(148, 163, 184, 0.35);
+    color: #cbd5e1;
+}
+
+.zyf_pill_star {
+    background: rgba(168, 85, 247, 0.14);
+    border-color: rgba(168, 85, 247, 0.4);
+    color: #d8b4fe;
+}
+
+.zyf_empty {
+    padding: 46px 0;
+    text-align: center;
+    color: var(--zyf_sub);
+    font-size: 13px;
+}
+
+/* ---------- 分页 ---------- */
+.zyf_pager {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 16px;
+    flex-wrap: wrap;
+    font-size: 13px;
+    color: var(--zyf_sub);
+}
+
+.zyf_pager_info {
+    margin-right: auto;
+}
+
+.zyf_page_btn {
+    min-width: 34px;
+    height: 32px;
+    padding: 0 10px;
+    border-radius: 9px;
+    border: 1px solid var(--zyf_line);
+    background: rgba(255, 255, 255, 0.03);
+    color: var(--zyf_text);
+    font-family: inherit;
+    font-size: 13px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.zyf_page_btn:hover:not(:disabled) {
+    border-color: rgba(129, 140, 248, 0.5);
+    background: rgba(99, 102, 241, 0.14);
+}
+
+.zyf_page_btn.zyf_active {
+    background: linear-gradient(135deg, var(--zyf_primary), var(--zyf_primary2));
+    border-color: transparent;
+    color: #fff;
+}
+
+.zyf_page_btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+/* ---------- 详情抽屉 ---------- */
+.zyf_drawer_mask {
+    position: fixed;
+    inset: 0;
+    background: rgba(3, 6, 15, 0.6);
+    backdrop-filter: blur(3px);
+    z-index: 40;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s ease;
+}
+
+.zyf_drawer_mask.zyf_show {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.zyf_drawer {
+    position: fixed;
+    top: 0;
+    right: 0;
+    height: 100vh;
+    width: 430px;
+    max-width: 92vw;
+    background: #0d1424;
+    border-left: 1px solid var(--zyf_line);
+    z-index: 41;
+    transform: translateX(100%);
+    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    display: flex;
+    flex-direction: column;
+}
+
+.zyf_drawer.zyf_show {
+    transform: translateX(0);
+}
+
+.zyf_drawer_head {
+    padding: 18px 22px;
+    border-bottom: 1px solid var(--zyf_line);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.zyf_drawer_head h2 {
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.zyf_drawer_body {
+    padding: 18px 22px 30px;
+    overflow-y: auto;
+    flex: 1;
+}
+
+.zyf_kv {
+    display: flex;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 10px 0;
+    border-bottom: 1px dashed rgba(255, 255, 255, 0.08);
+    font-size: 13px;
+}
+
+.zyf_kv span {
+    color: var(--zyf_sub);
+    flex-shrink: 0;
+}
+
+.zyf_kv b {
+    font-weight: 500;
+    text-align: right;
+    color: #e2e8f0;
+    word-break: break-all;
+}
+
+.zyf_drawer_ops {
+    display: flex;
+    gap: 10px;
+    margin-top: 22px;
+}
+
+.zyf_sub_list {
+    margin-top: 18px;
+}
+
+.zyf_sub_list h3 {
+    font-size: 13px;
+    color: var(--zyf_sub);
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+.zyf_sub_item {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid var(--zyf_line);
+    border-radius: 10px;
+    padding: 10px 12px;
+    margin-bottom: 8px;
+    font-size: 12.5px;
+    line-height: 1.6;
+    color: #dbe3f4;
+}
+
+.zyf_sub_item time {
+    display: block;
+    margin-top: 4px;
+    color: #64748b;
+    font-size: 11.5px;
+}
+
+/* ---------- 弹窗表单 ---------- */
+.zyf_modal_mask {
+    position: fixed;
+    inset: 0;
+    background: rgba(3, 6, 15, 0.66);
+    backdrop-filter: blur(4px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    z-index: 50;
+}
+
+.zyf_modal {
+    width: 480px;
+    max-width: 100%;
+    max-height: 88vh;
+    overflow-y: auto;
+    background: #0d1424;
+    border: 1px solid var(--zyf_line);
+    border-radius: 18px;
+    box-shadow: 0 30px 70px rgba(0, 0, 0, 0.55);
+    padding: 22px 24px 24px;
+}
+
+.zyf_modal h2 {
+    font-size: 16px;
+    margin-bottom: 16px;
+    font-weight: 600;
+}
+
+.zyf_field {
+    margin-bottom: 14px;
+}
+
+.zyf_field label {
+    display: block;
+    font-size: 12.5px;
+    color: var(--zyf_sub);
+    margin-bottom: 6px;
+}
+
+.zyf_field .zyf_input,
+.zyf_field .zyf_select,
+.zyf_field .zyf_textarea {
+    width: 100%;
+}
+
+.zyf_field_err {
+    display: block;
+    min-height: 16px;
+    margin-top: 4px;
+    font-size: 12px;
+    color: #fca5a5;
+}
+
+.zyf_modal_ops {
+    display: flex;
+    gap: 10px;
+    justify-content: flex-end;
+    margin-top: 8px;
+}
+
+/* ---------- 仪表盘 ---------- */
+.zyf_kpis {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+.zyf_kpi {
+    position: relative;
+    overflow: hidden;
+    background: var(--zyf_panel);
+    border: 1px solid var(--zyf_line);
+    border-radius: var(--zyf_radius);
+    padding: 18px 20px;
+    backdrop-filter: blur(12px);
+}
+
+.zyf_kpi::after {
+    content: '';
+    position: absolute;
+    right: -30px;
+    top: -30px;
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(99, 102, 241, 0.28), transparent 70%);
+}
+
+.zyf_kpi_label {
+    font-size: 12.5px;
+    color: var(--zyf_sub);
+}
+
+.zyf_kpi_value {
+    margin-top: 10px;
+    font-size: 30px;
+    font-weight: 700;
+    background: linear-gradient(135deg, #fff, #a5b4fc);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    line-height: 1.1;
+}
+
+.zyf_kpi_hint {
+    margin-top: 8px;
+    font-size: 12px;
+    color: #64748b;
+}
+
+.zyf_charts {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 16px;
+}
+
+.zyf_chart_card {
+    background: var(--zyf_panel);
+    border: 1px solid var(--zyf_line);
+    border-radius: var(--zyf_radius);
+    padding: 18px 20px 12px;
+    backdrop-filter: blur(12px);
+}
+
+.zyf_chart_card h2 {
+    font-size: 14px;
+    font-weight: 600;
+    color: #e2e8f0;
+    margin-bottom: 4px;
+}
+
+.zyf_chart_card p {
+    font-size: 12px;
+    color: var(--zyf_sub);
+    margin-bottom: 10px;
+}
+
+.zyf_span_8 { grid-column: span 8; }
+.zyf_span_4 { grid-column: span 4; }
+.zyf_span_6 { grid-column: span 6; }
+
+.zyf_chart_svg {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.zyf_legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 8px;
+    font-size: 12px;
+    color: var(--zyf_sub);
+}
+
+.zyf_legend i {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: 3px;
+    margin-right: 6px;
+    vertical-align: middle;
+}
+
+.zyf_foot {
+    margin-top: 34px;
+    text-align: center;
+    font-size: 12px;
+    color: #55627c;
+    line-height: 1.9;
+}
+
+.zyf_foot code {
+    color: #a5b4fc;
+    background: rgba(99, 102, 241, 0.12);
+    border: 1px solid rgba(129, 140, 248, 0.25);
+    border-radius: 6px;
+    padding: 1px 6px;
+    font-size: 11.5px;
+}
+
+/* ---------- 移动端 ---------- */
+@media (max-width: 900px) {
+    .zyf_span_8,
+    .zyf_span_4,
+    .zyf_span_6 { grid-column: span 12; }
+
+    .zyf_wrap { padding: 20px 16px 60px; }
+    .zyf_topbar { padding: 14px 16px; }
+    .zyf_clip { max-width: 180px; }
+}

@@ -1,0 +1,100 @@
+<!-- 姓名：张耀夫 日期：2026-11-12 功能名称：LLM 应用首页，展示项目信息与功能入口 -->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LLM 应用 · 课程知识库问答</title>
+    <link rel="stylesheet" href="css/zyf_style.css">
+</head>
+<body>
+
+<div class="zyf_topbar">
+    <div class="zyf_brand">
+        <div class="zyf_logo">LLM</div>
+        <div>
+            <h1>LLM 应用设计实验</h1>
+            <p>903 张耀夫 · 高级网页设计</p>
+        </div>
+    </div>
+    <nav class="zyf_nav">
+        <a href="index.html" class="zyf_active">首页</a>
+        <a href="chat.html">AI 聊天</a>
+        <a href="kb.html">知识库管理</a>
+    </nav>
+</div>
+
+<div class="zyf_page">
+
+    <div class="zyf_hero">
+        <h1>课程知识库智能问答</h1>
+        <p>RAG 检索增强生成 · 前后端分离 · MySQL 持久化 · 上下文压缩</p>
+        <div>
+            <span class="zyf_pill" id="zyf_health"><i class="zyf_dot"></i><span id="zyf_health_text">正在检测服务…</span></span>
+        </div>
+    </div>
+
+    <div class="zyf_cards">
+        <a class="zyf_card" href="chat.html">
+            <span class="zyf_card_no">01</span>
+            <h3>AI 聊天</h3>
+            <p>多轮对话、Markdown 与代码块渲染、RAG 引用来源标注、发送中断、会话新建/重命名/删除、历史回放、超长上下文自动摘要压缩。</p>
+            <div class="zyf_card_link">进入聊天 →</div>
+        </a>
+        <a class="zyf_card" href="kb.html">
+            <span class="zyf_card_no">02</span>
+            <h3>知识库管理</h3>
+            <p>上传 TXT / Markdown / PDF，服务端完成解析、切分、向量化并入库；支持文档删除与检索测试，实时查看命中片段与相似度分数。</p>
+            <div class="zyf_card_link">管理知识库 →</div>
+        </a>
+        <a class="zyf_card" href="chat.html">
+            <span class="zyf_card_no">03</span>
+            <h3>调用链路</h3>
+            <p>前端 → Express 中间层（端口 8903）→ 硅基流动 Chat Completions / Embeddings → MySQL。API Key 仅存于服务端 .env，前端不含密钥。</p>
+            <div class="zyf_card_link">体验完整链路 →</div>
+        </a>
+    </div>
+
+    <section class="zyf_panel" style="margin-top:18px">
+        <h3>技术要点</h3>
+        <table class="zyf_table">
+            <thead>
+            <tr><th style="width:150px">环节</th><th>实现方式</th></tr>
+            </thead>
+            <tbody>
+            <tr><td>前端</td><td>原生 HTML / CSS / JavaScript，自研轻量 Markdown 渲染器，无框架、无 CDN</td></tr>
+            <tr><td>中间层</td><td>Node.js 24 + Express，统一响应 {code,msg,data}，请求与响应日志打印到终端</td></tr>
+            <tr><td>大模型</td><td>deepseek-ai/DeepSeek-V4-Flash，System 提示词注入角色、约束与知识片段</td></tr>
+            <tr><td>向量化</td><td>BAAI/bge-m3，输出 1024 维向量，余弦相似度 Top-4 检索，阈值 0.32</td></tr>
+            <tr><td>数据层</td><td>MySQL 8.0：zyf_session / zyf_message / zyf_kb_doc / zyf_kb_chunk</td></tr>
+            <tr><td>上下文</td><td>超过 14 条消息时把早期对话摘要写入会话表，仅保留最近 8 条原文</td></tr>
+            </tbody>
+        </table>
+    </section>
+
+    <div class="zyf_note" style="margin-top:18px">© 2026 903 张耀夫 · 高级网页设计 · LLM 应用设计实验 · RAG 方向</div>
+</div>
+
+<script>
+    (async function () {
+        const zyf_el = document.getElementById("zyf_health");
+        const zyf_text = document.getElementById("zyf_health_text");
+        try {
+            const zyf_resp = await fetch("/api/health");
+            const zyf_json = await zyf_resp.json();
+            if (zyf_json.code === 0 && zyf_json.data.db) {
+                zyf_text.textContent = "服务正常 · " + zyf_json.data.model;
+                console.log("[健康检查]", zyf_json.data);
+            } else {
+                zyf_el.querySelector(".zyf_dot").className = "zyf_dot zyf_dot_busy";
+                zyf_text.textContent = "数据库未连接";
+            }
+        } catch (zyf_e) {
+            zyf_el.querySelector(".zyf_dot").className = "zyf_dot zyf_dot_busy";
+            zyf_text.textContent = "服务未启动，请先运行 npm start";
+            console.error("[健康检查失败]", zyf_e);
+        }
+    })();
+</script>
+</body>
+</html>

@@ -1,0 +1,171 @@
+/* 姓名：【需修改：zyf】 | 学号：【需修改：903】 | 时间：2026-11-09 | 大模型：{DeepSeek-4.1-Flash} */
+/* 文件说明：科技图文列表页样式 */
+
+.zyf_gallery_toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.zyf_gallery_count {
+  font-family: var(--zyf_font_mono);
+  font-size: 11.5px;
+  letter-spacing: 0.5px;
+  color: var(--zyf_muted);
+}
+
+.zyf_gallery_count strong {
+  color: var(--zyf_accent);
+  font-size: 16px;
+  margin: 0 4px;
+}
+
+.zyf_gallery_filter {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.zyf_gallery_filter .zyf_select {
+  width: 180px;
+}
+
+.zyf_gallery_list {
+  display: grid;
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.zyf_gallery_item {
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  border: 1px solid var(--zyf_border);
+  border-radius: var(--zyf_radius_lg);
+  background: var(--zyf_card);
+  overflow: hidden;
+  transition: border-color 0.2s, background 0.2s, transform 0.2s;
+}
+
+.zyf_gallery_item:hover {
+  border-color: var(--zyf_border_bright);
+  background: var(--zyf_surface);
+  transform: translateY(-2px);
+}
+
+.zyf_gallery_figure {
+  position: relative;
+  margin: 0;
+  overflow: hidden;
+  background: #0a0a0a;
+}
+
+.zyf_gallery_figure img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 190px;
+  object-fit: cover;
+  filter: saturate(0.88) brightness(0.9);
+  transition: transform 0.4s ease, filter 0.4s ease;
+}
+
+.zyf_gallery_item:hover .zyf_gallery_figure img {
+  transform: scale(1.05);
+  filter: saturate(1) brightness(1);
+}
+
+.zyf_gallery_no {
+  position: absolute;
+  left: 10px;
+  top: 10px;
+  padding: 2px 8px;
+  border: 1px solid rgba(255, 87, 34, 0.6);
+  border-radius: var(--zyf_radius);
+  background: rgba(13, 13, 13, 0.72);
+  backdrop-filter: blur(4px);
+  font-family: var(--zyf_font_mono);
+  font-size: 10.5px;
+  letter-spacing: 1px;
+  color: var(--zyf_accent);
+}
+
+.zyf_gallery_body {
+  display: flex;
+  flex-direction: column;
+  padding: 20px 22px;
+}
+
+.zyf_gallery_meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--zyf_font_mono);
+  font-size: 10.5px;
+  letter-spacing: 0.5px;
+  color: var(--zyf_muted);
+}
+
+.zyf_gallery_category {
+  padding: 2px 9px;
+  border: 1px solid rgba(0, 212, 255, 0.4);
+  border-radius: var(--zyf_radius);
+  background: rgba(0, 212, 255, 0.07);
+  color: var(--zyf_signal);
+  font-size: 10.5px;
+}
+
+.zyf_gallery_title {
+  margin-top: 10px;
+  font-family: var(--zyf_font_head);
+  font-size: 19px;
+  font-weight: 600;
+  line-height: 1.45;
+  letter-spacing: -0.2px;
+  color: var(--zyf_bright);
+}
+
+.zyf_gallery_desc {
+  margin-top: 8px;
+  font-size: 13.5px;
+  line-height: 1.75;
+  color: var(--zyf_dim);
+}
+
+.zyf_gallery_foot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: auto;
+  padding-top: 14px;
+  font-family: var(--zyf_font_mono);
+  font-size: 10.5px;
+  letter-spacing: 0.5px;
+  color: var(--zyf_muted);
+}
+
+.zyf_gallery_foot .zyf_views {
+  color: var(--zyf_signal);
+}
+
+@media (max-width: 780px) {
+  .zyf_gallery_item {
+    grid-template-columns: 1fr;
+  }
+
+  .zyf_gallery_figure img {
+    height: 200px;
+    min-height: 0;
+  }
+
+  .zyf_gallery_body {
+    padding: 16px 18px 18px;
+  }
+
+  .zyf_gallery_filter .zyf_select {
+    width: 150px;
+  }
+}

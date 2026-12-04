@@ -1,0 +1,232 @@
+<!-- 姓名：张耀夫 日期：2026-11-19 功能名称：注册页（表单校验 + 密码强度提示 + 图形验证码 + fetch 调用后端写入本地文件 + 自研提示框成功轻提示） -->
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>注册 · 903 张耀夫</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="auth/zyf_auth.css">
+    <link rel="stylesheet" href="auth/zyf_ui.css">
+</head>
+
+<body class="zyf_body">
+    <div class="zyf_topbar">
+        <div class="zyf_brand"><span class="zyf_brand_dot"></span>903 张耀夫 · 注册</div>
+        <a href="index.html">返回首页</a>
+    </div>
+
+    <main class="zyf_card">
+        <h1 class="zyf_title">创建账号</h1>
+        <p class="zyf_sub">注册信息经服务端校验后写入 auth/data/users.json，密码只保存盐与哈希</p>
+
+        <div id="zyf_offline" class="zyf_alert zyf_alert_error" hidden></div>
+
+        <form id="zyf_registerForm" class="zyf_form" novalidate>
+            <div class="zyf_field">
+                <label class="zyf_label" for="zyf_regUsername">用户名 <em>3~16 位字母 / 数字 / 下划线</em></label>
+                <input class="zyf_input" id="zyf_regUsername" name="username" type="text" autocomplete="username"
+                    placeholder="例如 zyf_student" maxlength="16">
+                <div class="zyf_error" id="zyf_regUsername_err"></div>
+            </div>
+
+            <div class="zyf_field">
+                <label class="zyf_label" for="zyf_regPassword">密码 <em>6~32 位，需含字母和数字</em></label>
+                <input class="zyf_input" id="zyf_regPassword" name="password" type="password"
+                    autocomplete="new-password" placeholder="请输入密码" maxlength="32">
+                <div class="zyf_strength" id="zyf_strength" aria-hidden="true"><i></i><i></i><i></i></div>
+                <div class="zyf_error" id="zyf_regPassword_err"></div>
+            </div>
+
+            <div class="zyf_field">
+                <label class="zyf_label" for="zyf_regConfirm">确认密码 <em>再输入一次</em></label>
+                <input class="zyf_input" id="zyf_regConfirm" name="confirm" type="password"
+                    autocomplete="new-password" placeholder="请再次输入密码" maxlength="32">
+                <div class="zyf_error" id="zyf_regConfirm_err"></div>
+            </div>
+
+            <div class="zyf_field">
+                <label class="zyf_label" for="zyf_regCaptcha">图形验证码 <em>不区分大小写</em></label>
+                <div class="zyf_captcha_row">
+                    <input class="zyf_input" id="zyf_regCaptcha" name="captcha" type="text" autocomplete="off"
+                        placeholder="输入右侧 4 位字符" maxlength="4">
+                    <div class="zyf_captcha_box" id="zyf_regCaptchaBox" role="button" tabindex="0"
+                        title="点击刷新验证码" aria-label="点击刷新验证码"></div>
+                </div>
+                <div class="zyf_error" id="zyf_regCaptcha_err"></div>
+                <div class="zyf_hint">验证码在服务端内存生成、5 分钟过期且一次性使用，明文同时打印在终端。</div>
+            </div>
+
+            <div id="zyf_regMsg" class="zyf_alert" hidden></div>
+
+            <div class="zyf_actions">
+                <button class="zyf_btn zyf_btn_primary" id="zyf_registerBtn" type="submit">注 册</button>
+                <button class="zyf_btn zyf_btn_ghost" id="zyf_regResetBtn" type="reset">清 空</button>
+            </div>
+        </form>
+
+        <div id="zyf_regDone" class="zyf_panel" hidden>
+            <h2>注册成功</h2>
+            <div class="zyf_meta">
+                <span>用户名：<b id="zyf_regDoneName">—</b></span>
+                <span>密码已使用 <b>scrypt + 16 字节随机盐</b> 哈希后落盘，明文不保存。</span>
+            </div>
+            <div class="zyf_actions" style="margin-top:16px">
+                <button class="zyf_btn zyf_btn_primary" id="zyf_goLoginBtn" type="button">前往登录</button>
+            </div>
+        </div>
+
+        <p class="zyf_switch">已有账号？<a href="22-1.html">返回登录</a></p>
+    </main>
+
+    <p class="zyf_footer">
+        服务启动：<code>node auth/server.js</code>　访问：<code>http://localhost:8921/22-2.html</code><br>
+        注册成功后账号存入 auth/data/users.json，可直接用于登录页。
+    </p>
+
+    <script src="auth/zyf_ui.js"></script>
+    <script src="auth/zyf_auth.js"></script>
+    <script>
+        (function () {
+            "use strict";
+
+            var zyf_api = window.zyf_auth;
+            var zyf_form = document.getElementById("zyf_registerForm");
+            var zyf_username = document.getElementById("zyf_regUsername");
+            var zyf_password = document.getElementById("zyf_regPassword");
+            var zyf_confirm = document.getElementById("zyf_regConfirm");
+            var zyf_captcha = document.getElementById("zyf_regCaptcha");
+            var zyf_captchaBox = document.getElementById("zyf_regCaptchaBox");
+            var zyf_msg = document.getElementById("zyf_regMsg");
+            var zyf_offline = document.getElementById("zyf_offline");
+            var zyf_registerBtn = document.getElementById("zyf_registerBtn");
+            var zyf_done = document.getElementById("zyf_regDone");
+            var zyf_strength = document.getElementById("zyf_strength");
+
+            function zyf_refreshCaptcha() {
+                zyf_api.loadCaptcha(zyf_captchaBox).catch(function () {
+                    zyf_api.showAlert(zyf_offline, "error",
+                        "验证码加载失败，请确认本地服务已启动（node auth/server.js）。");
+                });
+            }
+
+            function zyf_paintStrength(zyf_value) {
+                var zyf_score = 0;
+                if (zyf_value.length >= 6) { zyf_score++; }
+                if (/[A-Za-z]/.test(zyf_value) && /[0-9]/.test(zyf_value)) { zyf_score++; }
+                if (zyf_value.length >= 10 || /[^A-Za-z0-9]/.test(zyf_value)) { zyf_score++; }
+                var zyf_class = zyf_score >= 3 ? "zyf_on_strong" : (zyf_score === 2 ? "zyf_on_mid" : "zyf_on_weak");
+                Array.prototype.forEach.call(zyf_strength.children, function (zyf_bar, zyf_index) {
+                    zyf_bar.className = zyf_index < zyf_score ? zyf_class : "";
+                });
+            }
+
+            zyf_captchaBox.addEventListener("click", zyf_refreshCaptcha);
+            zyf_captchaBox.addEventListener("keydown", function (zyf_ev) {
+                if (zyf_ev.key === "Enter" || zyf_ev.key === " ") {
+                    zyf_ev.preventDefault();
+                    zyf_refreshCaptcha();
+                }
+            });
+
+            zyf_password.addEventListener("input", function () {
+                zyf_paintStrength(zyf_password.value);
+                zyf_api.fieldError(zyf_password, "");
+            });
+            zyf_username.addEventListener("input", function () {
+                zyf_api.fieldError(zyf_username, "");
+            });
+            zyf_confirm.addEventListener("input", function () {
+                zyf_api.fieldError(zyf_confirm, "");
+            });
+            zyf_captcha.addEventListener("input", function () {
+                zyf_api.fieldError(zyf_captcha, "");
+            });
+
+            zyf_form.addEventListener("submit", function (zyf_ev) {
+                zyf_ev.preventDefault();
+                zyf_api.hideAlert(zyf_msg);
+
+                var zyf_userVal = zyf_username.value.trim();
+                var zyf_pwdVal = zyf_password.value;
+                var zyf_confirmVal = zyf_confirm.value;
+                var zyf_capVal = zyf_captcha.value.trim();
+                var zyf_ok = true;
+
+                zyf_ok = zyf_api.fieldError(zyf_username, zyf_api.checkUsername(zyf_userVal)) && zyf_ok;
+                zyf_ok = zyf_api.fieldError(zyf_password, zyf_api.checkPassword(zyf_pwdVal)) && zyf_ok;
+
+                var zyf_confirmErr = "";
+                if (!zyf_confirmVal) {
+                    zyf_confirmErr = "请再次输入密码";
+                } else if (zyf_confirmVal !== zyf_pwdVal) {
+                    zyf_confirmErr = "两次输入的密码不一致";
+                }
+                zyf_ok = zyf_api.fieldError(zyf_confirm, zyf_confirmErr) && zyf_ok;
+
+                var zyf_capErr = !zyf_capVal ? "请输入图形验证码" : (zyf_capVal.length !== 4 ? "验证码为 4 位字符" : "");
+                zyf_ok = zyf_api.fieldError(zyf_captcha, zyf_capErr) && zyf_ok;
+
+                if (!zyf_ok) {
+                    zyf_api.showAlert(zyf_msg, "error", "请先修正表单中标红的内容");
+                    return;
+                }
+
+                var zyf_body = {
+                    username: zyf_userVal,
+                    password: zyf_pwdVal,
+                    confirm: zyf_confirmVal,
+                    captchaId: zyf_captchaBox.dataset.zyf_captchaId || "",
+                    captchaCode: zyf_capVal
+                };
+                console.log("[发送给后端] POST /api/register", {
+                    username: zyf_body.username,
+                    password: "******",
+                    confirm: "******",
+                    captchaCode: zyf_body.captchaCode
+                });
+
+                zyf_api.setLoading(zyf_registerBtn, true, "注册中…");
+                zyf_api.request("/api/register", { method: "POST", body: zyf_body }).then(function (zyf_data) {
+                    console.log("[注册成功]", zyf_data.data);
+                    document.getElementById("zyf_regDoneName").textContent = zyf_data.data.username;
+                    zyf_done.hidden = false;
+                    zyf_form.hidden = true;
+                    document.getElementById("zyf_regMsg").hidden = true;
+                    window.zyf_ui.toast("注册成功，账号 " + zyf_data.data.username + " 已写入本地用户文件", "success");
+                }).catch(function (zyf_err) {
+                    if (zyf_err.offline) {
+                        zyf_api.showAlert(zyf_offline, "error",
+                            "无法连接本地服务（" + zyf_api.apiBase.replace(/^https?:\/\//, "") +
+                            "）。请执行 node auth/server.js 后重试。");
+                    }
+                    var zyf_map = {
+                        4101: zyf_username,
+                        4102: zyf_password,
+                        4103: zyf_confirm,
+                        4104: zyf_captcha
+                    };
+                    var zyf_target = zyf_map[zyf_err.code];
+                    if (zyf_target) {
+                        zyf_api.fieldError(zyf_target, zyf_err.msg);
+                    }
+                    zyf_api.showAlert(zyf_msg, "error", zyf_err.msg || "注册失败");
+                    zyf_refreshCaptcha();
+                    zyf_captcha.value = "";
+                }).then(function () {
+                    zyf_api.setLoading(zyf_registerBtn, false);
+                });
+            });
+
+            document.getElementById("zyf_goLoginBtn").addEventListener("click", function () {
+                location.href = "22-1.html";
+            });
+
+            zyf_api.probe(zyf_offline);
+            zyf_refreshCaptcha();
+        })();
+    </script>
+</body>
+
+</html>

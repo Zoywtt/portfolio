@@ -1,0 +1,877 @@
+<!-- 姓名：张耀夫 日期：2026-11-16 功能名称：基于大模型的图像识别（DeepSeek-OCR）与语音识别（Qwen3-ASR）演示页 -->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>21-1 图像识别与语音识别 · 903 张耀夫</title>
+<style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+        --zyf_bg: #0b1020;
+        --zyf_card: #121a2e;
+        --zyf_card2: #16203a;
+        --zyf_line: rgba(255, 255, 255, 0.08);
+        --zyf_text: #e6ebf5;
+        --zyf_sub: #94a3b8;
+        --zyf_accent: #6366f1;
+        --zyf_accent2: #a855f7;
+        --zyf_ok: #22c55e;
+        --zyf_warn: #f59e0b;
+        --zyf_err: #ef4444;
+    }
+
+    body {
+        font-family: "Microsoft YaHei", "微软雅黑", Arial, sans-serif;
+        background: var(--zyf_bg);
+        color: var(--zyf_text);
+        min-height: 100vh;
+        background-image:
+            radial-gradient(circle at 15% 10%, rgba(99, 102, 241, 0.16), transparent 45%),
+            radial-gradient(circle at 85% 75%, rgba(168, 85, 247, 0.12), transparent 45%);
+    }
+
+    [hidden] { display: none !important; }
+
+    /* 顶栏 */
+    .zyf_topbar {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        padding: 14px 28px;
+        border-bottom: 1px solid var(--zyf_line);
+        background: rgba(11, 16, 32, 0.85);
+        backdrop-filter: blur(12px);
+        position: sticky;
+        top: 0;
+        z-index: 10;
+    }
+    .zyf_back {
+        color: var(--zyf_sub);
+        text-decoration: none;
+        font-size: 14px;
+        padding: 6px 12px;
+        border: 1px solid var(--zyf_line);
+        border-radius: 8px;
+        transition: all 0.2s;
+        white-space: nowrap;
+    }
+    .zyf_back:hover { color: #fff; border-color: var(--zyf_accent); }
+    .zyf_title { font-size: 17px; font-weight: 700; letter-spacing: 1px; }
+    .zyf_title span { color: var(--zyf_accent); }
+    .zyf_badge {
+        margin-left: auto;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 12px;
+        color: var(--zyf_sub);
+        border: 1px solid var(--zyf_line);
+        border-radius: 20px;
+        padding: 5px 14px;
+        white-space: nowrap;
+    }
+    .zyf_dot {
+        width: 8px; height: 8px; border-radius: 50%;
+        background: var(--zyf_warn);
+    }
+    .zyf_dot.zyf_ok { background: var(--zyf_ok); box-shadow: 0 0 8px var(--zyf_ok); }
+    .zyf_dot.zyf_err { background: var(--zyf_err); box-shadow: 0 0 8px var(--zyf_err); }
+
+    /* 主体 */
+    .zyf_wrap { max-width: 1280px; margin: 0 auto; padding: 24px 24px 60px; }
+    .zyf_hint {
+        font-size: 13px;
+        color: var(--zyf_sub);
+        line-height: 1.9;
+        background: rgba(99, 102, 241, 0.08);
+        border: 1px solid rgba(99, 102, 241, 0.22);
+        border-radius: 12px;
+        padding: 12px 16px;
+        margin-bottom: 20px;
+    }
+    .zyf_hint b { color: #c7d2fe; }
+
+    .zyf_grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+        align-items: start;
+    }
+
+    .zyf_card {
+        background: var(--zyf_card);
+        border: 1px solid var(--zyf_line);
+        border-radius: 16px;
+        padding: 20px;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+    }
+    .zyf_cardTitle {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 16px;
+        font-weight: 700;
+    }
+    .zyf_cardTitle::before {
+        content: "";
+        width: 4px; height: 18px;
+        border-radius: 2px;
+        background: linear-gradient(180deg, var(--zyf_accent), var(--zyf_accent2));
+    }
+    .zyf_modelTag {
+        margin-left: auto;
+        font-size: 11px;
+        color: #a5b4fc;
+        border: 1px solid rgba(129, 140, 248, 0.35);
+        border-radius: 20px;
+        padding: 3px 10px;
+        font-family: Consolas, monospace;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        max-width: 60%;
+    }
+
+    /* 上传区 */
+    .zyf_drop {
+        border: 2px dashed rgba(129, 140, 248, 0.35);
+        border-radius: 12px;
+        min-height: 210px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        color: var(--zyf_sub);
+        font-size: 13px;
+        text-align: center;
+        padding: 16px;
+        cursor: pointer;
+        transition: all 0.2s;
+        position: relative;
+        overflow: hidden;
+    }
+    .zyf_drop:hover, .zyf_drop.zyf_dragover {
+        border-color: var(--zyf_accent);
+        background: rgba(99, 102, 241, 0.08);
+    }
+    .zyf_dropIcon {
+        width: 46px; height: 46px;
+        border-radius: 12px;
+        border: 1px solid rgba(129, 140, 248, 0.4);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 12px;
+        color: #a5b4fc;
+        font-family: Consolas, monospace;
+    }
+    .zyf_preview {
+        max-width: 100%;
+        max-height: 320px;
+        border-radius: 10px;
+        border: 1px solid var(--zyf_line);
+        display: block;
+        margin: 0 auto;
+    }
+
+    /* 控件 */
+    .zyf_row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+    .zyf_btn {
+        border: 1px solid var(--zyf_line);
+        background: var(--zyf_card2);
+        color: var(--zyf_text);
+        border-radius: 9px;
+        padding: 9px 16px;
+        font-size: 13px;
+        cursor: pointer;
+        font-family: inherit;
+        transition: all 0.2s;
+        white-space: nowrap;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+    }
+    .zyf_btn:hover:not(:disabled) { border-color: var(--zyf_accent); background: rgba(99, 102, 241, 0.16); }
+    .zyf_btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .zyf_btnMain {
+        background: linear-gradient(135deg, var(--zyf_accent), var(--zyf_accent2));
+        border: none;
+        font-weight: 700;
+    }
+    .zyf_btnMain:hover:not(:disabled) { filter: brightness(1.12); background: linear-gradient(135deg, var(--zyf_accent), var(--zyf_accent2)); }
+    .zyf_btnDanger { border-color: rgba(239, 68, 68, 0.5); color: #fca5a5; }
+    .zyf_btnRec { font-size: 14px; padding: 11px 22px; }
+
+    .zyf_select {
+        background: var(--zyf_card2);
+        color: var(--zyf_text);
+        border: 1px solid var(--zyf_line);
+        border-radius: 9px;
+        padding: 9px 12px;
+        font-size: 13px;
+        font-family: inherit;
+        outline: none;
+    }
+
+    .zyf_fileinfo { font-size: 12px; color: var(--zyf_sub); word-break: break-all; }
+
+    /* 状态与结果 */
+    .zyf_status {
+        font-size: 12px;
+        color: var(--zyf_sub);
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        min-height: 18px;
+    }
+    .zyf_status.zyf_busy { color: #a5b4fc; }
+    .zyf_status.zyf_okText { color: #86efac; }
+    .zyf_status.zyf_errText { color: #fca5a5; }
+
+    .zyf_spinner {
+        width: 12px; height: 12px;
+        border: 2px solid rgba(165, 180, 252, 0.25);
+        border-top-color: #a5b4fc;
+        border-radius: 50%;
+        animation: zyf_spin 0.8s linear infinite;
+        display: inline-block;
+    }
+    @keyframes zyf_spin { to { transform: rotate(360deg); } }
+
+    .zyf_resultBox {
+        background: #0d1425;
+        border: 1px solid var(--zyf_line);
+        border-radius: 12px;
+        overflow: hidden;
+    }
+    .zyf_resultHead {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 10px 14px;
+        background: rgba(255, 255, 255, 0.03);
+        border-bottom: 1px solid var(--zyf_line);
+        font-size: 13px;
+        font-weight: 600;
+    }
+    .zyf_resultMeta { font-size: 11px; color: var(--zyf_sub); font-weight: 400; }
+    .zyf_resultText {
+        margin: 0;
+        padding: 14px;
+        font-family: "Microsoft YaHei", Consolas, monospace;
+        font-size: 13.5px;
+        line-height: 1.9;
+        white-space: pre-wrap;
+        word-break: break-word;
+        min-height: 120px;
+        max-height: 380px;
+        overflow: auto;
+        color: #dbe4f5;
+    }
+    .zyf_placeholder { color: #4b5b7a; font-family: "Microsoft YaHei"; }
+
+    /* 录音 */
+    .zyf_recRow {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        padding: 14px;
+        border: 1px solid var(--zyf_line);
+        border-radius: 12px;
+        background: var(--zyf_card2);
+    }
+    .zyf_recDot {
+        width: 12px; height: 12px;
+        border-radius: 50%;
+        background: #475569;
+        flex: none;
+    }
+    .zyf_recDot.zyf_on { background: var(--zyf_err); animation: zyf_pulse 1s ease-in-out infinite; }
+    @keyframes zyf_pulse {
+        0%, 100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.5); }
+        50% { box-shadow: 0 0 0 8px rgba(239, 68, 68, 0); }
+    }
+    .zyf_recText { font-size: 13px; color: var(--zyf_sub); }
+    .zyf_recTime { font-family: Consolas, monospace; font-size: 18px; color: #e2e8f0; margin-left: auto; }
+
+    .zyf_audioPlayer { width: 100%; height: 36px; }
+
+    .zyf_footerTip {
+        margin-top: 22px;
+        font-size: 12px;
+        color: #64748b;
+        line-height: 1.9;
+        text-align: center;
+    }
+
+    @media (max-width: 900px) {
+        .zyf_grid { grid-template-columns: 1fr; }
+        .zyf_wrap { padding: 16px 14px 40px; }
+        .zyf_title { font-size: 15px; }
+        .zyf_modelTag { display: none; }
+    }
+</style>
+</head>
+<body>
+
+<header class="zyf_topbar">
+    <a class="zyf_back" href="index.html">← 返回首页</a>
+    <div class="zyf_title"><span>21-1</span> 图像识别与语音识别</div>
+    <div class="zyf_badge">
+        <span class="zyf_dot" id="zyf_statusDot"></span>
+        <span id="zyf_statusText">正在检查后端服务</span>
+    </div>
+</header>
+
+<main class="zyf_wrap">
+    <div class="zyf_hint">
+        图片交给 <b>deepseek-ai/DeepSeek-OCR</b> 识别文字，语音交给 <b>Qwen/Qwen3-ASR-1.7B</b> 转写（支持普通话与地方方言）。
+        请求与响应都会打印到 <b>浏览器控制台（F12 → Console）</b>，同时后端终端也有完整日志。无需填写密钥，密钥只保存在后端 <b>.env</b>。
+    </div>
+
+    <div class="zyf_grid">
+        <!-- 图像识别 -->
+        <section class="zyf_card">
+            <div class="zyf_cardTitle">图像识别 · OCR<span class="zyf_modelTag">deepseek-ai/DeepSeek-OCR</span></div>
+
+            <div class="zyf_drop" id="zyf_imgDrop">
+                <div class="zyf_dropIcon" id="zyf_dropIcon">IMG</div>
+                <div id="zyf_dropText">点击选择图片，或把图片拖到这里<br>支持 PNG / JPG / WEBP，建议小于 8MB</div>
+                <img class="zyf_preview" id="zyf_imgPreview" alt="待识别图片预览" hidden>
+            </div>
+            <input type="file" id="zyf_imgInput" accept="image/*" hidden>
+            <div class="zyf_fileinfo" id="zyf_imgInfo">尚未选择图片</div>
+
+            <div class="zyf_row">
+                <select class="zyf_select" id="zyf_ocrMode">
+                    <option value="text">纯文字识别（推荐）</option>
+                    <option value="layout">带坐标的版面识别</option>
+                </select>
+                <button class="zyf_btn" id="zyf_sampleBtn" type="button">使用示例图片</button>
+                <button class="zyf_btn zyf_btnMain" id="zyf_ocrBtn" type="button" disabled>开始识别</button>
+                <button class="zyf_btn" id="zyf_imgClear" type="button">清空</button>
+            </div>
+
+            <div class="zyf_status" id="zyf_ocrStatus">等待选择图片</div>
+
+            <div class="zyf_resultBox">
+                <div class="zyf_resultHead">
+                    <span>识别结果</span>
+                    <span class="zyf_resultMeta" id="zyf_ocrMeta">—</span>
+                    <button class="zyf_btn" id="zyf_ocrCopy" type="button" style="padding:4px 10px;font-size:12px;">复制</button>
+                </div>
+                <pre class="zyf_resultText zyf_placeholder" id="zyf_ocrText">识别出的文字会显示在这里</pre>
+            </div>
+        </section>
+
+        <!-- 语音识别 -->
+        <section class="zyf_card">
+            <div class="zyf_cardTitle">语音识别 · ASR<span class="zyf_modelTag">Qwen/Qwen3-ASR-1.7B</span></div>
+
+            <div class="zyf_recRow">
+                <span class="zyf_recDot" id="zyf_recDot"></span>
+                <span class="zyf_recText" id="zyf_recText">点击右侧按钮开始录音</span>
+                <span class="zyf_recTime" id="zyf_recTime">00:00</span>
+            </div>
+
+            <div class="zyf_row">
+                <button class="zyf_btn zyf_btnMain zyf_btnRec" id="zyf_recBtn" type="button">开始录音</button>
+                <button class="zyf_btn" id="zyf_audioPickBtn" type="button">选择音频文件</button>
+                <button class="zyf_btn" id="zyf_asrRetry" type="button" disabled>重新识别</button>
+            </div>
+            <input type="file" id="zyf_audioInput" accept="audio/*,.wav,.mp3,.m4a,.webm,.ogg" hidden>
+            <div class="zyf_fileinfo" id="zyf_audioInfo">支持现场录音，也可上传 wav / mp3 / m4a 音频</div>
+            <audio class="zyf_audioPlayer" id="zyf_audioPlayer" controls hidden></audio>
+
+            <div class="zyf_status" id="zyf_asrStatus">等待录音或上传音频</div>
+
+            <div class="zyf_resultBox">
+                <div class="zyf_resultHead">
+                    <span>转写结果</span>
+                    <span class="zyf_resultMeta" id="zyf_asrMeta">—</span>
+                    <button class="zyf_btn" id="zyf_asrCopy" type="button" style="padding:4px 10px;font-size:12px;">复制</button>
+                </div>
+                <pre class="zyf_resultText zyf_placeholder" id="zyf_asrText">识别出的语音文字会显示在这里</pre>
+            </div>
+        </section>
+    </div>
+
+    <div class="zyf_footerTip">
+        按 F12 打开 Console，可看到 [发送给后端] 与 [后端返回] 的完整数据；后端终端会打印发送给大模型的 messages（图片 base64 已省略）与模型完整响应。
+    </div>
+</main>
+
+<script>
+(function () {
+    "use strict";
+
+    /* 页面从 8903 打开时同源，否则指向本机后端；也可用 ?api= 覆盖 */
+    var zyf_apiParam = new URLSearchParams(location.search).get("api");
+    var zyf_api = zyf_apiParam ? zyf_apiParam.replace(/\/+$/, "") : (location.port === "8903" ? "" : "http://localhost:8903");
+
+    function zyf_q(zyf_id) { return document.getElementById(zyf_id); }
+
+    var zyf_dot = zyf_q("zyf_statusDot");
+    var zyf_statusText = zyf_q("zyf_statusText");
+
+    var zyf_imgInput = zyf_q("zyf_imgInput");
+    var zyf_imgDrop = zyf_q("zyf_imgDrop");
+    var zyf_imgPreview = zyf_q("zyf_imgPreview");
+    var zyf_imgInfo = zyf_q("zyf_imgInfo");
+    var zyf_dropIcon = zyf_q("zyf_dropIcon");
+    var zyf_dropText = zyf_q("zyf_dropText");
+    var zyf_ocrMode = zyf_q("zyf_ocrMode");
+    var zyf_ocrBtn = zyf_q("zyf_ocrBtn");
+    var zyf_imgClear = zyf_q("zyf_imgClear");
+    var zyf_sampleBtn = zyf_q("zyf_sampleBtn");
+    var zyf_ocrStatus = zyf_q("zyf_ocrStatus");
+    var zyf_ocrText = zyf_q("zyf_ocrText");
+    var zyf_ocrMeta = zyf_q("zyf_ocrMeta");
+    var zyf_ocrCopy = zyf_q("zyf_ocrCopy");
+
+    var zyf_recBtn = zyf_q("zyf_recBtn");
+    var zyf_recDot = zyf_q("zyf_recDot");
+    var zyf_recText = zyf_q("zyf_recText");
+    var zyf_recTime = zyf_q("zyf_recTime");
+    var zyf_audioInput = zyf_q("zyf_audioInput");
+    var zyf_audioPickBtn = zyf_q("zyf_audioPickBtn");
+    var zyf_audioInfo = zyf_q("zyf_audioInfo");
+    var zyf_audioPlayer = zyf_q("zyf_audioPlayer");
+    var zyf_asrStatus = zyf_q("zyf_asrStatus");
+    var zyf_asrText = zyf_q("zyf_asrText");
+    var zyf_asrMeta = zyf_q("zyf_asrMeta");
+    var zyf_asrCopy = zyf_q("zyf_asrCopy");
+    var zyf_asrRetry = zyf_q("zyf_asrRetry");
+
+    var zyf_imgDataUrl = "";
+    var zyf_imgName = "";
+    var zyf_lastAudio = null;
+    var zyf_lastAudioName = "";
+    var zyf_ocrBusy = false;
+    var zyf_asrBusy = false;
+
+    /* ---------- 通用状态 ---------- */
+    function zyf_setStatus(zyf_el, zyf_text, zyf_type) {
+        zyf_el.className = "zyf_status" + (zyf_type ? " " + zyf_type : "");
+        zyf_el.innerHTML = (zyf_type === "zyf_busy" ? '<span class="zyf_spinner"></span>' : "") + "<span>" + zyf_text + "</span>";
+    }
+
+    function zyf_sizeText(zyf_bytes) {
+        if (zyf_bytes < 1024) { return zyf_bytes + " B"; }
+        if (zyf_bytes < 1024 * 1024) { return (zyf_bytes / 1024).toFixed(1) + " KB"; }
+        return (zyf_bytes / 1024 / 1024).toFixed(2) + " MB";
+    }
+
+    function zyf_copy(zyf_text, zyf_btn) {
+        if (!zyf_text) { return; }
+        navigator.clipboard.writeText(zyf_text).then(function () {
+            var zyf_old = zyf_btn.textContent;
+            zyf_btn.textContent = "已复制";
+            setTimeout(function () { zyf_btn.textContent = zyf_old; }, 1200);
+        });
+    }
+
+    /* ---------- 后端健康检查 ---------- */
+    fetch(zyf_api + "/api/health").then(function (zyf_r) { return zyf_r.json(); }).then(function (zyf_j) {
+        if (zyf_j.code === 0) {
+            zyf_dot.className = "zyf_dot zyf_ok";
+            zyf_statusText.textContent = "后端已连接 · " + zyf_j.data.model;
+        } else {
+            zyf_dot.className = "zyf_dot zyf_err";
+            zyf_statusText.textContent = "后端异常";
+        }
+    }).catch(function () {
+        zyf_dot.className = "zyf_dot zyf_err";
+        zyf_statusText.textContent = "未连接后端（8903）";
+    });
+
+    /* ---------- 图像：选择与压缩 ---------- */
+    function zyf_applyImage(zyf_dataUrl, zyf_name, zyf_bytes, zyf_w, zyf_h) {
+        zyf_imgDataUrl = zyf_dataUrl;
+        zyf_imgName = zyf_name;
+        zyf_imgPreview.src = zyf_dataUrl;
+        zyf_imgPreview.hidden = false;
+        zyf_dropIcon.hidden = true;
+        zyf_dropText.hidden = true;
+        zyf_imgInfo.textContent = zyf_name + " · " + zyf_w + "×" + zyf_h + " · 原始 " + zyf_sizeText(zyf_bytes) + " · 上传 " + zyf_sizeText(Math.round(zyf_dataUrl.length * 0.75));
+        zyf_ocrBtn.disabled = false;
+        zyf_setStatus(zyf_ocrStatus, "图片已就绪，可以开始识别", "");
+    }
+
+    function zyf_loadImage(zyf_file) {
+        if (!zyf_file || !/^image\//.test(zyf_file.type)) {
+            zyf_setStatus(zyf_ocrStatus, "请选择 PNG / JPG / WEBP 图片", "zyf_errText");
+            return;
+        }
+        if (zyf_file.size > 8 * 1024 * 1024) {
+            zyf_setStatus(zyf_ocrStatus, "图片超过 8MB，请先压缩", "zyf_errText");
+            return;
+        }
+        zyf_setStatus(zyf_ocrStatus, "正在读取图片…", "zyf_busy");
+        var zyf_reader = new FileReader();
+        zyf_reader.onload = function () {
+            var zyf_img = new Image();
+            zyf_img.onload = function () {
+                var zyf_max = 1600;
+                var zyf_scale = Math.min(1, zyf_max / Math.max(zyf_img.width, zyf_img.height));
+                var zyf_w = Math.round(zyf_img.width * zyf_scale);
+                var zyf_h = Math.round(zyf_img.height * zyf_scale);
+                var zyf_canvas = document.createElement("canvas");
+                zyf_canvas.width = zyf_w;
+                zyf_canvas.height = zyf_h;
+                var zyf_ctx = zyf_canvas.getContext("2d");
+                zyf_ctx.fillStyle = "#ffffff";
+                zyf_ctx.fillRect(0, 0, zyf_w, zyf_h);
+                zyf_ctx.drawImage(zyf_img, 0, 0, zyf_w, zyf_h);
+                var zyf_type = zyf_file.size > 1.2 * 1024 * 1024 ? "image/jpeg" : "image/png";
+                var zyf_dataUrl = zyf_canvas.toDataURL(zyf_type, 0.92);
+                zyf_applyImage(zyf_dataUrl, zyf_file.name, zyf_file.size, zyf_w, zyf_h);
+                console.log("[图片已压缩] " + zyf_file.name + " -> " + zyf_w + "×" + zyf_h + "，" + zyf_sizeText(Math.round(zyf_dataUrl.length * 0.75)));
+            };
+            zyf_img.onerror = function () {
+                zyf_setStatus(zyf_ocrStatus, "图片解析失败，请更换文件", "zyf_errText");
+            };
+            zyf_img.src = zyf_reader.result;
+        };
+        zyf_reader.readAsDataURL(zyf_file);
+    }
+
+    zyf_imgDrop.addEventListener("click", function () { zyf_imgInput.click(); });
+    zyf_imgInput.addEventListener("change", function () {
+        if (zyf_imgInput.files && zyf_imgInput.files[0]) { zyf_loadImage(zyf_imgInput.files[0]); }
+    });
+    ["dragenter", "dragover"].forEach(function (zyf_evt) {
+        zyf_imgDrop.addEventListener(zyf_evt, function (zyf_e) {
+            zyf_e.preventDefault();
+            zyf_imgDrop.classList.add("zyf_dragover");
+        });
+    });
+    ["dragleave", "drop"].forEach(function (zyf_evt) {
+        zyf_imgDrop.addEventListener(zyf_evt, function (zyf_e) {
+            zyf_e.preventDefault();
+            zyf_imgDrop.classList.remove("zyf_dragover");
+        });
+    });
+    zyf_imgDrop.addEventListener("drop", function (zyf_e) {
+        if (zyf_e.dataTransfer && zyf_e.dataTransfer.files && zyf_e.dataTransfer.files[0]) {
+            zyf_loadImage(zyf_e.dataTransfer.files[0]);
+        }
+    });
+
+    zyf_imgClear.addEventListener("click", function () {
+        zyf_imgDataUrl = "";
+        zyf_imgName = "";
+        zyf_imgPreview.hidden = true;
+        zyf_imgPreview.removeAttribute("src");
+        zyf_dropIcon.hidden = false;
+        zyf_dropText.hidden = false;
+        zyf_imgInfo.textContent = "尚未选择图片";
+        zyf_imgInput.value = "";
+        zyf_ocrBtn.disabled = true;
+        zyf_ocrText.textContent = "识别出的文字会显示在这里";
+        zyf_ocrText.className = "zyf_resultText zyf_placeholder";
+        zyf_ocrMeta.textContent = "—";
+        zyf_setStatus(zyf_ocrStatus, "等待选择图片", "");
+    });
+
+    /* 示例图片：用 Canvas 画一张带中文的票据，方便没有图片时演示 */
+    zyf_sampleBtn.addEventListener("click", function () {
+        var zyf_canvas = document.createElement("canvas");
+        zyf_canvas.width = 860;
+        zyf_canvas.height = 540;
+        var zyf_ctx = zyf_canvas.getContext("2d");
+        zyf_ctx.fillStyle = "#ffffff";
+        zyf_ctx.fillRect(0, 0, 860, 540);
+        zyf_ctx.strokeStyle = "#222222";
+        zyf_ctx.lineWidth = 3;
+        zyf_ctx.strokeRect(30, 30, 800, 480);
+        zyf_ctx.fillStyle = "#111111";
+        zyf_ctx.font = "bold 40px 'Microsoft YaHei'";
+        zyf_ctx.fillText("大连东软信息学院 · 报销单", 70, 105);
+        zyf_ctx.font = "26px 'Microsoft YaHei'";
+        zyf_ctx.fillText("姓名：张耀夫　　学号：24001010903", 70, 175);
+        zyf_ctx.fillText("项目：基于大模型的图像识别与语音识别", 70, 225);
+        zyf_ctx.fillText("金额：¥ 1,280.50 元", 70, 275);
+        zyf_ctx.fillText("日期：2026-11-16", 70, 325);
+        zyf_ctx.font = "24px 'Microsoft YaHei'";
+        zyf_ctx.fillText("备注：本图片由页面 Canvas 生成，用于 OCR 演示。", 70, 400);
+        zyf_ctx.fillText("发票号码 20261116001，审核通过。", 70, 445);
+        var zyf_dataUrl = zyf_canvas.toDataURL("image/png");
+        zyf_applyImage(zyf_dataUrl, "示例票据（Canvas 生成）.png", Math.round(zyf_dataUrl.length * 0.75), 860, 540);
+        console.log("[示例图片] 已生成 860×540 的测试票据");
+    });
+
+    /* ---------- 图像识别请求 ---------- */
+    zyf_ocrBtn.addEventListener("click", function () {
+        if (!zyf_imgDataUrl || zyf_ocrBusy) { return; }
+        zyf_ocrBusy = true;
+        zyf_ocrBtn.disabled = true;
+        zyf_setStatus(zyf_ocrStatus, "正在识别图片，请稍候（大约 3~10 秒）…", "zyf_busy");
+
+        var zyf_body = { image: zyf_imgDataUrl, mode: zyf_ocrMode.value };
+        console.log("[发送给后端] 图像识别 · 请求体：", {
+            url: zyf_api + "/api/vision/ocr",
+            mode: zyf_body.mode,
+            image: zyf_imgDataUrl.slice(0, 32) + "…<共 " + zyf_imgDataUrl.length + " 字符>"
+        });
+
+        var zyf_start = Date.now();
+        fetch(zyf_api + "/api/vision/ocr", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(zyf_body)
+        }).then(function (zyf_r) { return zyf_r.json(); }).then(function (zyf_json) {
+            console.log("[后端返回] 图像识别：", zyf_json);
+            if (zyf_json.code !== 0) {
+                throw new Error(zyf_json.msg || "识别失败");
+            }
+            var zyf_data = zyf_json.data;
+            zyf_ocrText.textContent = zyf_data.text || "（未识别到文字）";
+            zyf_ocrText.className = "zyf_resultText";
+            zyf_ocrMeta.textContent = zyf_data.model + " · " + zyf_data.elapsed + " ms · Token " + (zyf_data.usage ? zyf_data.usage.total_tokens : "-");
+            zyf_setStatus(zyf_ocrStatus, "识别完成，共 " + (zyf_data.text || "").length + " 字", "zyf_okText");
+            console.log("[识别完成] 共 " + (zyf_data.text || "").length + " 字，总耗时 " + (Date.now() - zyf_start) + " ms");
+        }).catch(function (zyf_e) {
+            console.error("[识别失败]", zyf_e);
+            zyf_setStatus(zyf_ocrStatus, "识别失败：" + zyf_e.message + "（请确认后端 8903 已启动）", "zyf_errText");
+        }).then(function () {
+            zyf_ocrBusy = false;
+            zyf_ocrBtn.disabled = !zyf_imgDataUrl;
+        });
+    });
+
+    zyf_ocrCopy.addEventListener("click", function () {
+        var zyf_t = zyf_ocrText.classList.contains("zyf_placeholder") ? "" : zyf_ocrText.textContent;
+        zyf_copy(zyf_t, zyf_ocrCopy);
+    });
+
+    /* ---------- 录音：PCM -> WAV ---------- */
+    var zyf_rec = {
+        stream: null,
+        ctx: null,
+        source: null,
+        node: null,
+        chunks: [],
+        sampleRate: 44100,
+        timer: null,
+        startTs: 0
+    };
+
+    function zyf_fmtTime(zyf_ms) {
+        var zyf_s = Math.floor(zyf_ms / 1000);
+        var zyf_m = Math.floor(zyf_s / 60);
+        var zyf_r = zyf_s % 60;
+        return (zyf_m < 10 ? "0" : "") + zyf_m + ":" + (zyf_r < 10 ? "0" : "") + zyf_r;
+    }
+
+    function zyf_startRecord() {
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+            zyf_setStatus(zyf_asrStatus, "当前浏览器不支持录音，请改用上传音频文件", "zyf_errText");
+            return;
+        }
+        navigator.mediaDevices.getUserMedia({ audio: { channelCount: 1, echoCancellation: true, noiseSuppression: true } })
+            .then(function (zyf_stream) {
+                zyf_rec.stream = zyf_stream;
+                zyf_rec.ctx = new (window.AudioContext || window.webkitAudioContext)();
+                zyf_rec.sampleRate = zyf_rec.ctx.sampleRate;
+                zyf_rec.source = zyf_rec.ctx.createMediaStreamSource(zyf_stream);
+                zyf_rec.node = zyf_rec.ctx.createScriptProcessor(4096, 1, 1);
+                zyf_rec.chunks = [];
+                zyf_rec.node.onaudioprocess = function (zyf_e) {
+                    zyf_rec.chunks.push(new Float32Array(zyf_e.inputBuffer.getChannelData(0)));
+                };
+                zyf_rec.source.connect(zyf_rec.node);
+                zyf_rec.node.connect(zyf_rec.ctx.destination);
+
+                zyf_rec.startTs = Date.now();
+                zyf_rec.timer = setInterval(function () {
+                    zyf_recTime.textContent = zyf_fmtTime(Date.now() - zyf_rec.startTs);
+                }, 200);
+
+                zyf_recDot.className = "zyf_recDot zyf_on";
+                zyf_recText.textContent = "正在录音，请说话…（建议 3~30 秒）";
+                zyf_recBtn.textContent = "停止录音并识别";
+                zyf_recBtn.classList.remove("zyf_btnMain");
+                zyf_recBtn.classList.add("zyf_btnDanger");
+                zyf_setStatus(zyf_asrStatus, "正在录音，采样率 " + zyf_rec.sampleRate + " Hz", "zyf_busy");
+                console.log("[录音开始] 采样率 " + zyf_rec.sampleRate + " Hz，单声道 PCM");
+            })
+            .catch(function (zyf_e) {
+                console.error("[录音失败]", zyf_e);
+                zyf_setStatus(zyf_asrStatus, "无法访问麦克风：" + zyf_e.message + "（可改用上传音频）", "zyf_errText");
+            });
+    }
+
+    function zyf_encodeWav(zyf_samples, zyf_srcRate, zyf_dstRate) {
+        var zyf_data = zyf_samples;
+        if (zyf_srcRate !== zyf_dstRate) {
+            var zyf_ratio = zyf_srcRate / zyf_dstRate;
+            var zyf_len = Math.floor(zyf_samples.length / zyf_ratio);
+            var zyf_out = new Float32Array(zyf_len);
+            for (var zyf_i = 0; zyf_i < zyf_len; zyf_i++) {
+                var zyf_s = Math.floor(zyf_i * zyf_ratio);
+                var zyf_e = Math.min(Math.floor((zyf_i + 1) * zyf_ratio), zyf_samples.length);
+                var zyf_sum = 0;
+                var zyf_n = 0;
+                for (var zyf_j = zyf_s; zyf_j < zyf_e; zyf_j++) { zyf_sum += zyf_samples[zyf_j]; zyf_n++; }
+                zyf_out[zyf_i] = zyf_n ? zyf_sum / zyf_n : 0;
+            }
+            zyf_data = zyf_out;
+        }
+        var zyf_buf = new ArrayBuffer(44 + zyf_data.length * 2);
+        var zyf_view = new DataView(zyf_buf);
+        function zyf_str(zyf_off, zyf_s) {
+            for (var zyf_k = 0; zyf_k < zyf_s.length; zyf_k++) { zyf_view.setUint8(zyf_off + zyf_k, zyf_s.charCodeAt(zyf_k)); }
+        }
+        zyf_str(0, "RIFF");
+        zyf_view.setUint32(4, 36 + zyf_data.length * 2, true);
+        zyf_str(8, "WAVE");
+        zyf_str(12, "fmt ");
+        zyf_view.setUint32(16, 16, true);
+        zyf_view.setUint16(20, 1, true);
+        zyf_view.setUint16(22, 1, true);
+        zyf_view.setUint32(24, zyf_dstRate, true);
+        zyf_view.setUint32(28, zyf_dstRate * 2, true);
+        zyf_view.setUint16(32, 2, true);
+        zyf_view.setUint16(34, 16, true);
+        zyf_str(36, "data");
+        zyf_view.setUint32(40, zyf_data.length * 2, true);
+        var zyf_off = 44;
+        for (var zyf_m = 0; zyf_m < zyf_data.length; zyf_m++) {
+            var zyf_v = Math.max(-1, Math.min(1, zyf_data[zyf_m]));
+            zyf_view.setInt16(zyf_off, zyf_v < 0 ? zyf_v * 0x8000 : zyf_v * 0x7FFF, true);
+            zyf_off += 2;
+        }
+        return zyf_buf;
+    }
+
+    function zyf_stopRecord() {
+        if (!zyf_rec.stream) { return; }
+        clearInterval(zyf_rec.timer);
+        var zyf_ms = Date.now() - zyf_rec.startTs;
+
+        zyf_rec.node.disconnect();
+        zyf_rec.source.disconnect();
+        zyf_rec.stream.getTracks().forEach(function (zyf_t) { zyf_t.stop(); });
+        if (zyf_rec.ctx && zyf_rec.ctx.state !== "closed") { zyf_rec.ctx.close(); }
+
+        var zyf_total = zyf_rec.chunks.reduce(function (zyf_sum, zyf_c) { return zyf_sum + zyf_c.length; }, 0);
+        var zyf_merged = new Float32Array(zyf_total);
+        var zyf_pos = 0;
+        zyf_rec.chunks.forEach(function (zyf_c) {
+            zyf_merged.set(zyf_c, zyf_pos);
+            zyf_pos += zyf_c.length;
+        });
+
+        zyf_recDot.className = "zyf_recDot";
+        zyf_recBtn.textContent = "开始录音";
+        zyf_recBtn.classList.remove("zyf_btnDanger");
+        zyf_recBtn.classList.add("zyf_btnMain");
+        zyf_recText.textContent = "录音结束";
+
+        if (zyf_total === 0) {
+            zyf_setStatus(zyf_asrStatus, "没有录到声音，请重试", "zyf_errText");
+            zyf_rec.stream = null;
+            return;
+        }
+
+        var zyf_wav = zyf_encodeWav(zyf_merged, zyf_rec.sampleRate, 16000);
+        var zyf_blob = new Blob([zyf_wav], { type: "audio/wav" });
+        var zyf_d = new Date();
+        var zyf_name = "录音-" + zyf_d.getHours() + zyf_d.getMinutes() + zyf_d.getSeconds() + ".wav";
+
+        console.log("[录音完成]", {
+            duration: (zyf_ms / 1000).toFixed(1) + " 秒",
+            sampleRate: 16000,
+            size: zyf_sizeText(zyf_blob.size),
+            fileName: zyf_name
+        });
+
+        zyf_audioPlayer.src = URL.createObjectURL(zyf_blob);
+        zyf_audioPlayer.hidden = false;
+        zyf_asrRetry.disabled = false;
+        zyf_lastAudio = zyf_blob;
+        zyf_lastAudioName = zyf_name;
+        zyf_uploadAsr(zyf_blob, zyf_name);
+        zyf_rec.stream = null;
+    }
+
+    zyf_recBtn.addEventListener("click", function () {
+        if (zyf_rec.stream) { zyf_stopRecord(); } else { zyf_startRecord(); }
+    });
+
+    /* ---------- 语音识别请求 ---------- */
+    function zyf_uploadAsr(zyf_blob, zyf_name) {
+        if (zyf_asrBusy) { return; }
+        zyf_asrBusy = true;
+        zyf_asrRetry.disabled = true;
+        zyf_setStatus(zyf_asrStatus, "正在识别语音，请稍候…", "zyf_busy");
+        zyf_audioInfo.textContent = zyf_name + " · " + zyf_sizeText(zyf_blob.size);
+
+        var zyf_fd = new FormData();
+        zyf_fd.append("file", zyf_blob, zyf_name);
+        console.log("[发送给后端] 语音识别 · 表单：", {
+            url: zyf_api + "/api/vision/asr",
+            fileName: zyf_name,
+            mimeType: zyf_blob.type,
+            fileSize: zyf_blob.size
+        });
+
+        fetch(zyf_api + "/api/vision/asr", { method: "POST", body: zyf_fd })
+            .then(function (zyf_r) { return zyf_r.json(); })
+            .then(function (zyf_json) {
+                console.log("[后端返回] 语音识别：", zyf_json);
+                if (zyf_json.code !== 0) { throw new Error(zyf_json.msg || "识别失败"); }
+                var zyf_data = zyf_json.data;
+                zyf_asrText.textContent = zyf_data.text || "（未识别到语音内容）";
+                zyf_asrText.className = "zyf_resultText";
+                zyf_asrMeta.textContent = zyf_data.model + " · " + zyf_data.elapsed + " ms";
+                zyf_setStatus(zyf_asrStatus, "识别完成，共 " + (zyf_data.text || "").length + " 字", "zyf_okText");
+                console.log("[转写完成] " + (zyf_data.text || "").length + " 字，耗时 " + zyf_data.elapsed + " ms");
+            })
+            .catch(function (zyf_e) {
+                console.error("[语音识别失败]", zyf_e);
+                zyf_setStatus(zyf_asrStatus, "识别失败：" + zyf_e.message + "（请确认后端 8903 已启动）", "zyf_errText");
+            })
+            .then(function () {
+                zyf_asrBusy = false;
+                zyf_asrRetry.disabled = !zyf_lastAudio;
+            });
+    }
+
+    zyf_audioPickBtn.addEventListener("click", function () { zyf_audioInput.click(); });
+    zyf_audioInput.addEventListener("change", function () {
+        var zyf_file = zyf_audioInput.files && zyf_audioInput.files[0];
+        if (!zyf_file) { return; }
+        if (zyf_file.size > 25 * 1024 * 1024) {
+            zyf_setStatus(zyf_asrStatus, "音频超过 25MB，请剪短后再试", "zyf_errText");
+            return;
+        }
+        zyf_lastAudio = zyf_file;
+        zyf_lastAudioName = zyf_file.name;
+        zyf_audioPlayer.src = URL.createObjectURL(zyf_file);
+        zyf_audioPlayer.hidden = false;
+        zyf_asrRetry.disabled = false;
+        console.log("[选择音频] " + zyf_file.name + " · " + zyf_sizeText(zyf_file.size));
+        zyf_uploadAsr(zyf_file, zyf_file.name);
+    });
+
+    zyf_asrRetry.addEventListener("click", function () {
+        if (zyf_lastAudio) { zyf_uploadAsr(zyf_lastAudio, zyf_lastAudioName); }
+    });
+
+    zyf_asrCopy.addEventListener("click", function () {
+        var zyf_t = zyf_asrText.classList.contains("zyf_placeholder") ? "" : zyf_asrText.textContent;
+        zyf_copy(zyf_t, zyf_asrCopy);
+    });
+
+    console.log("[页面就绪] 图像识别与语音识别演示页已加载，后端地址：" + (zyf_api || location.origin));
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+# 依赖目录
+node_modules/
+
+# 环境变量与数据库凭据
+.env
+
+# 日志与系统临时文件
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db

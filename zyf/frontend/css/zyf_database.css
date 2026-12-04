@@ -1,0 +1,159 @@
+/* 姓名：【需修改：zyf】 | 学号：【需修改：903】 | 时间：2026-11-09 | 大模型：{DeepSeek-4.1-Flash} */
+/* 文件说明：数据库连接测试页样式 */
+
+.zyf_db_grid {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 18px;
+  align-items: start;
+}
+
+.zyf_db_form {
+  display: grid;
+  gap: 18px;
+}
+
+.zyf_db_actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 2px;
+}
+
+.zyf_target_list {
+  display: grid;
+  gap: 8px;
+  margin-top: 6px;
+  padding-top: 16px;
+  border-top: 1px dashed rgba(255, 255, 255, 0.08);
+  font-family: var(--zyf_font_mono);
+  font-size: 11.5px;
+  line-height: 1.8;
+  color: var(--zyf_muted);
+}
+
+.zyf_target_list code {
+  color: var(--zyf_signal);
+  font-family: var(--zyf_font_mono);
+}
+
+.zyf_hint {
+  font-size: 12px;
+  line-height: 1.8;
+  color: var(--zyf_muted);
+  padding: 12px 14px;
+  border-left: 2px solid var(--zyf_border_bright);
+  background: var(--zyf_bg_elev);
+}
+
+/* 结果区 */
+.zyf_result {
+  min-height: 300px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 24px;
+}
+
+.zyf_result_icon {
+  width: 42px;
+  height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--zyf_border_bright);
+  border-radius: var(--zyf_radius);
+  background: #0a0a0a;
+  font-family: var(--zyf_font_mono);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--zyf_muted);
+}
+
+.zyf_result_title {
+  font-family: var(--zyf_font_mono);
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  color: var(--zyf_dim);
+}
+
+.zyf_result_desc {
+  font-size: 13px;
+  line-height: 1.75;
+  color: var(--zyf_dim);
+  word-break: break-all;
+}
+
+.zyf_result_detail {
+  margin-top: 4px;
+  padding: 14px 16px;
+  border: 1px solid var(--zyf_border);
+  border-radius: var(--zyf_radius);
+  background: #0a0a0a;
+  font-family: var(--zyf_font_mono);
+  font-size: 11.5px;
+  line-height: 1.85;
+  color: #9fb4cc;
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+
+.zyf_result_detail[hidden] {
+  display: none;
+}
+
+/* 状态配色 */
+.zyf_state_loading .zyf_result_icon {
+  border-color: var(--zyf_warn);
+  color: var(--zyf_warn);
+}
+
+.zyf_state_loading .zyf_result_title {
+  color: var(--zyf_warn);
+}
+
+.zyf_state_loading .zyf_result_title::after {
+  content: " ...";
+  animation: zyf_blink 1s step-end infinite;
+}
+
+.zyf_state_success .zyf_result_icon {
+  border-color: var(--zyf_terminal);
+  color: var(--zyf_terminal);
+  background: rgba(76, 175, 80, 0.08);
+}
+
+.zyf_state_success .zyf_result_title {
+  color: var(--zyf_terminal);
+}
+
+.zyf_state_success .zyf_result_detail {
+  border-color: rgba(76, 175, 80, 0.35);
+  color: #9fe3a5;
+}
+
+.zyf_state_error .zyf_result_icon {
+  border-color: var(--zyf_danger);
+  color: var(--zyf_danger);
+  background: rgba(255, 68, 102, 0.08);
+}
+
+.zyf_state_error .zyf_result_title {
+  color: var(--zyf_danger);
+}
+
+.zyf_state_error .zyf_result_detail {
+  border-color: rgba(255, 68, 102, 0.35);
+  color: #ffb0bd;
+}
+
+@media (max-width: 860px) {
+  .zyf_db_grid {
+    grid-template-columns: 1fr;
+  }
+
+  .zyf_result {
+    min-height: 220px;
+  }
+}

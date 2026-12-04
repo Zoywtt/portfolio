@@ -1,0 +1,534 @@
+/* 姓名：【需修改：zyf】 | 学号：【需修改：903】 | 时间：2026-11-09 | 大模型：{DeepSeek-4.1-Flash} */
+/* 文件说明：全站公共样式，暗色工业/终端风格设计系统（无任何第三方资源） */
+
+:root {
+  --zyf_bg: #0d0d0d;
+  --zyf_bg_elev: #121212;
+  --zyf_card: #1a1a1a;
+  --zyf_surface: #1e1e1e;
+  --zyf_border: #2a2a2a;
+  --zyf_border_bright: #3a3a3a;
+  --zyf_accent: #ff5722;
+  --zyf_accent_dim: #cc4419;
+  --zyf_glow: rgba(255, 87, 34, 0.12);
+  --zyf_terminal: #4caf50;
+  --zyf_terminal_dim: #388e3c;
+  --zyf_signal: #00d4ff;
+  --zyf_warn: #ffaa00;
+  --zyf_danger: #ff4466;
+  --zyf_text: #b8b8b8;
+  --zyf_bright: #ececec;
+  --zyf_dim: #8a8a8a;
+  --zyf_muted: #606060;
+  --zyf_font_head: "Segoe UI", "Microsoft YaHei", "PingFang SC", sans-serif;
+  --zyf_font_body: "Segoe UI", "Microsoft YaHei", "PingFang SC", sans-serif;
+  --zyf_font_mono: "Cascadia Mono", "Consolas", "Courier New", monospace;
+  --zyf_radius: 4px;
+  --zyf_radius_lg: 8px;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* 保证 hidden 属性优先于按钮/链接的 display 声明 */
+[hidden] {
+  display: none !important;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--zyf_bg);
+  color: var(--zyf_text);
+  font-family: var(--zyf_font_body);
+  font-size: 16px;
+  line-height: 1.6;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* 扫描线叠加层 */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent 0,
+    transparent 2px,
+    rgba(255, 255, 255, 0.008) 2px,
+    rgba(255, 255, 255, 0.008) 4px
+  );
+  pointer-events: none;
+  z-index: 9999;
+}
+
+/* 滚动条 */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--zyf_bg);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--zyf_border_bright);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--zyf_accent_dim);
+}
+
+::selection {
+  background: var(--zyf_accent);
+  color: #0d0d0d;
+}
+
+/* 背景粒子画布 */
+.zyf_canvas_bg {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.85;
+}
+
+.zyf_container,
+.zyf_page {
+  position: relative;
+  z-index: 1;
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 0 24px;
+  width: 100%;
+}
+
+/* ============ 顶部导航 ============ */
+.zyf_nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  background: rgba(13, 13, 13, 0.86);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--zyf_border);
+}
+
+.zyf_nav_inner {
+  max-width: 1080px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.zyf_nav_logo {
+  display: flex;
+  align-items: center;
+  font-family: var(--zyf_font_mono);
+  font-weight: 700;
+  font-size: 15px;
+  color: var(--zyf_bright);
+  letter-spacing: 0.5px;
+  text-decoration: none;
+}
+
+.zyf_nav_logo span.zyf_slash {
+  color: var(--zyf_accent);
+  margin: 0 2px;
+}
+
+.zyf_cursor {
+  display: inline-block;
+  width: 8px;
+  height: 15px;
+  margin-left: 4px;
+  background: var(--zyf_accent);
+  animation: zyf_blink 1s step-end infinite;
+  vertical-align: middle;
+}
+
+.zyf_nav_links {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  list-style: none;
+}
+
+.zyf_nav_links a {
+  font-family: var(--zyf_font_mono);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: var(--zyf_dim);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.zyf_nav_links a:hover,
+.zyf_nav_links a.zyf_active {
+  color: var(--zyf_accent);
+}
+
+.zyf_nav_badge {
+  font-family: var(--zyf_font_mono);
+  font-size: 11px;
+  color: var(--zyf_terminal);
+  border: 1px solid rgba(76, 175, 80, 0.4);
+  border-radius: var(--zyf_radius);
+  padding: 3px 9px;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+}
+
+@keyframes zyf_blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+@keyframes zyf_pulse {
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+/* ============ 通用按钮 ============ */
+.zyf_btn,
+.zyf_ghost_btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 20px;
+  border-radius: var(--zyf_radius);
+  font-family: var(--zyf_font_mono);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.zyf_btn {
+  border: 1px solid var(--zyf_accent);
+  background: var(--zyf_accent);
+  color: #0d0d0d;
+}
+
+.zyf_btn:hover {
+  background: var(--zyf_accent_dim);
+  border-color: var(--zyf_accent_dim);
+  box-shadow: 0 0 0 3px var(--zyf_glow);
+}
+
+.zyf_btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.zyf_ghost_btn {
+  border: 1px solid var(--zyf_border_bright);
+  background: transparent;
+  color: var(--zyf_text);
+}
+
+.zyf_ghost_btn:hover {
+  border-color: var(--zyf_accent);
+  color: var(--zyf_accent);
+}
+
+/* ============ 表单 ============ */
+.zyf_field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.zyf_label {
+  font-family: var(--zyf_font_mono);
+  font-size: 11px;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  color: var(--zyf_dim);
+}
+
+.zyf_input,
+.zyf_select {
+  width: 100%;
+  height: 42px;
+  padding: 0 14px;
+  border: 1px solid var(--zyf_border);
+  border-radius: var(--zyf_radius);
+  background: #0a0a0a;
+  color: var(--zyf_bright);
+  font-family: var(--zyf_font_mono);
+  font-size: 13px;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.zyf_input:focus,
+.zyf_select:focus {
+  border-color: var(--zyf_accent);
+  box-shadow: 0 0 0 3px var(--zyf_glow);
+}
+
+.zyf_input::placeholder {
+  color: var(--zyf_muted);
+}
+
+.zyf_select {
+  appearance: none;
+  cursor: pointer;
+}
+
+/* ============ 面板 ============ */
+.zyf_panel {
+  position: relative;
+  border: 1px solid var(--zyf_border);
+  border-radius: var(--zyf_radius_lg);
+  background: var(--zyf_card);
+  padding: 24px;
+}
+
+.zyf_panel_bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: -24px -24px 20px;
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--zyf_border);
+  background: var(--zyf_bg_elev);
+  font-family: var(--zyf_font_mono);
+  font-size: 11px;
+  letter-spacing: 0.6px;
+  color: var(--zyf_dim);
+  text-transform: uppercase;
+}
+
+/* ============ 提示条 ============ */
+.zyf_tip {
+  padding: 14px 16px;
+  border: 1px dashed var(--zyf_border_bright);
+  border-radius: var(--zyf_radius);
+  background: var(--zyf_bg_elev);
+  font-family: var(--zyf_font_mono);
+  font-size: 12.5px;
+  line-height: 1.7;
+  color: var(--zyf_dim);
+}
+
+.zyf_tip_error {
+  border-color: rgba(255, 68, 102, 0.45);
+  background: rgba(255, 68, 102, 0.07);
+  color: #ff9aa9;
+}
+
+/* ============ 标签 ============ */
+.zyf_tag {
+  padding: 1px 8px;
+  border: 1px solid var(--zyf_border);
+  border-radius: 999px;
+  background: var(--zyf_bg_elev);
+  font-family: var(--zyf_font_mono);
+  font-size: 10px;
+  letter-spacing: 0.4px;
+  color: var(--zyf_signal);
+}
+
+/* ============ 内页头部 ============ */
+.zyf_topbar {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding: 82px 0 0;
+}
+
+.zyf_back_link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 34px;
+  padding: 0 14px;
+  border: 1px solid var(--zyf_border);
+  border-radius: var(--zyf_radius);
+  background: var(--zyf_bg_elev);
+  color: var(--zyf_text);
+  font-family: var(--zyf_font_mono);
+  font-size: 11.5px;
+  letter-spacing: 0.5px;
+  text-decoration: none;
+  transition: all 0.2s;
+}
+
+.zyf_back_link:hover {
+  color: var(--zyf_accent);
+  border-color: var(--zyf_accent);
+}
+
+.zyf_page_sign {
+  font-family: var(--zyf_font_mono);
+  font-size: 11.5px;
+  letter-spacing: 1px;
+  color: var(--zyf_muted);
+}
+
+.zyf_page_head {
+  position: relative;
+  z-index: 1;
+  padding: 34px 0 26px;
+  border-bottom: 1px solid var(--zyf_border);
+  margin-bottom: 26px;
+}
+
+.zyf_page_kicker {
+  font-family: var(--zyf_font_mono);
+  font-size: 11px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--zyf_accent);
+  margin-bottom: 10px;
+}
+
+.zyf_page_title {
+  font-family: var(--zyf_font_head);
+  font-size: clamp(26px, 4vw, 38px);
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  color: var(--zyf_bright);
+  line-height: 1.2;
+}
+
+.zyf_page_desc {
+  margin-top: 10px;
+  font-size: 14px;
+  color: var(--zyf_dim);
+  max-width: 720px;
+}
+
+/* ============ 页脚 ============ */
+.zyf_footer {
+  position: relative;
+  z-index: 1;
+  margin-top: 64px;
+  padding: 22px 0 34px;
+  border-top: 1px solid var(--zyf_border);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 10px;
+  font-family: var(--zyf_font_mono);
+  font-size: 11.5px;
+  letter-spacing: 0.6px;
+  color: var(--zyf_muted);
+}
+
+.zyf_footer span.zyf_accent {
+  color: var(--zyf_accent);
+}
+
+/* ============ 滚动字幕条 ============ */
+.zyf_marquee {
+  position: relative;
+  z-index: 1;
+  overflow: hidden;
+  white-space: nowrap;
+  background: #0a0a0a;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  padding: 10px 0;
+}
+
+.zyf_marquee_track {
+  display: inline-flex;
+  align-items: center;
+  animation: zyf_marquee_scroll 32s linear infinite;
+}
+
+.zyf_marquee:hover .zyf_marquee_track {
+  animation-play-state: paused;
+}
+
+.zyf_marquee_item {
+  font-family: var(--zyf_font_mono);
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 0 26px;
+  color: #d4d4d4;
+  white-space: nowrap;
+}
+
+.zyf_marquee_item.zyf_green {
+  color: var(--zyf_terminal);
+}
+
+.zyf_marquee_item.zyf_orange {
+  color: var(--zyf_accent);
+}
+
+.zyf_marquee_sep {
+  color: #333;
+  font-size: 8px;
+}
+
+@keyframes zyf_marquee_scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@media (max-width: 720px) {
+  .zyf_nav_links {
+    gap: 14px;
+  }
+
+  .zyf_nav_links a {
+    font-size: 10.5px;
+  }
+
+  .zyf_nav_badge {
+    display: none;
+  }
+
+  .zyf_panel {
+    padding: 18px;
+  }
+
+  .zyf_panel_bar {
+    margin: -18px -18px 16px;
+  }
+}

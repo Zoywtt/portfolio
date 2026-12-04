@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<!-- 姓名：【需修改：zyf】 | 学号：【需修改：903】 | 时间：2026-11-23 | 大模型：{DeepSeek-4.1-Flash} -->
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI 新闻列表 | zyf903</title>
+  <link rel="stylesheet" href="css/zyf_style.css">
+  <link rel="stylesheet" href="css/zyf_news.css">
+</head>
+
+<body>
+  <!-- 顶部导航 -->
+  <nav class="zyf_nav">
+    <div class="zyf_nav_inner">
+      <a class="zyf_nav_logo" href="index.html">zyf<span class="zyf_slash">/</span>903<span class="zyf_cursor"></span></a>
+      <ul class="zyf_nav_links">
+        <li><a href="index.html">HOME</a></li>
+        <li><a class="zyf_active" href="news.html">NEWS</a></li>
+        <li><a href="gallery.html">GALLERY</a></li>
+        <li><a href="ai_chat.html">CHAT</a></li>
+        <li><a href="database.html">DATABASE</a></li>
+      </ul>
+      <span class="zyf_nav_badge">● SUPABASE</span>
+    </div>
+  </nav>
+
+  <div class="zyf_page">
+    <div class="zyf_topbar">
+      <a class="zyf_back_link" href="index.html">← 返回首页</a>
+      <span class="zyf_page_sign">01 / AI NEWS　zyf903</span>
+    </div>
+
+    <header class="zyf_page_head">
+      <p class="zyf_page_kicker">// AI_NEWS.SUPABASE</p>
+      <h1 class="zyf_page_title">AI 新闻列表</h1>
+      <p class="zyf_page_desc">数据来自 Supabase 项目 iohewpciwjokgiscicvq 的 public.zyf_ai_news 表，前端使用公开 anon key 直连 REST 接口读取，写入操作由行级安全策略（RLS）拦截。</p>
+    </header>
+
+    <!-- 数据源信息 -->
+    <section class="zyf_panel zyf_api_panel">
+      <div class="zyf_panel_bar">
+        <span>// DATA_SOURCE</span>
+        <span>zyf903 · SUPABASE POSTGREST</span>
+      </div>
+      <div class="zyf_api_inner">
+        <div class="zyf_api_row">
+          <span class="zyf_method_tag">GET</span>
+          <span>数据接口：</span>
+          <a id="zyf_api_link" class="zyf_api_link" href="#" target="_blank" rel="noopener">/rest/v1/zyf_ai_news</a>
+        </div>
+        <p class="zyf_api_params">鉴权方式：apikey + Bearer（anon，仅 SELECT）　｜　筛选：zyf_category eq / zyf_title &amp; zyf_summary ilike　｜　分页：limit + offset</p>
+
+        <div class="zyf_raw_box">
+          <div class="zyf_raw_bar">
+            <span>// RAW_RESPONSE.JSON</span>
+            <button id="zyf_raw_toggle" class="zyf_raw_toggle" type="button">收起</button>
+          </div>
+          <pre id="zyf_raw_pre" class="zyf_raw_pre">加载中...</pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- 分类分布 -->
+    <section class="zyf_panel zyf_chart_panel">
+      <div class="zyf_panel_bar">
+        <span>// CATEGORY_DISTRIBUTION</span>
+        <span id="zyf_chart_meta">统计中...</span>
+      </div>
+      <div class="zyf_chart_wrap">
+        <canvas id="zyf_chart"></canvas>
+      </div>
+    </section>
+
+    <!-- 筛选 -->
+    <section class="zyf_filter_bar">
+      <input id="zyf_keyword" class="zyf_input" type="text" placeholder="输入关键词，如：推理模型、机器人、芯片" autocomplete="off">
+      <select id="zyf_category" class="zyf_select">
+        <option value="">全部分类</option>
+      </select>
+      <button id="zyf_search_btn" class="zyf_btn" type="button">搜索</button>
+      <button id="zyf_reset_btn" class="zyf_ghost_btn" type="button">重置</button>
+    </section>
+
+    <div class="zyf_state_bar">
+      <span class="zyf_state_count">共<strong id="zyf_total">0</strong>条新闻</span>
+      <span id="zyf_state_text">正在请求 Supabase 数据...</span>
+    </div>
+
+    <div id="zyf_news_list" class="zyf_news_list"></div>
+
+    <div class="zyf_more_bar">
+      <button id="zyf_more_btn" class="zyf_ghost_btn" type="button" hidden>加载更多</button>
+      <span id="zyf_more_text" class="zyf_more_text"></span>
+    </div>
+
+    <div id="zyf_tip" class="zyf_tip" hidden></div>
+
+    <footer class="zyf_footer">
+      <span>AI 新闻速览系统 · <span class="zyf_accent">zyf903</span></span>
+      <span>数据来源 // Supabase zyf_ai_news（匿名只读）</span>
+    </footer>
+  </div>
+
+  <script src="vendor/chart.umd.min.js"></script>
+  <script src="js/zyf_supabase.js"></script>
+  <script src="js/zyf_news.js"></script>
+</body>
+
+</html>

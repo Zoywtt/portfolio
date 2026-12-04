@@ -1,0 +1,20 @@
+/*
+ * 姓名：张耀夫 | 学号：24001010903 | 时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
+ * 功能：本地 Web 字体（Space Grotesk / JetBrains Mono，拉丁字符子集），替代 Google Fonts CDN
+ */
+
+@font-face {
+    font-family: "Space Grotesk";
+    font-style: normal;
+    font-weight: 400 700;
+    font-display: swap;
+    src: url("space-grotesk-latin.woff2") format("woff2");
+}
+
+@font-face {
+    font-family: "JetBrains Mono";
+    font-style: normal;
+    font-weight: 400 700;
+    font-display: swap;
+    src: url("jetbrains-mono-latin.woff2") format("woff2");
+}

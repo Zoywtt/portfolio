@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<!-- 姓名：【需修改：zyf】 | 学号：【需修改：903】 | 时间：2026-11-09 | 大模型：{DeepSeek-4.1-Flash} -->
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>科技图文列表 | zyf903</title>
+  <link rel="stylesheet" href="css/zyf_style.css">
+  <link rel="stylesheet" href="css/zyf_gallery.css">
+</head>
+
+<body>
+  <!-- 顶部导航 -->
+  <nav class="zyf_nav">
+    <div class="zyf_nav_inner">
+      <a class="zyf_nav_logo" href="index.html">zyf<span class="zyf_slash">/</span>903<span class="zyf_cursor"></span></a>
+      <ul class="zyf_nav_links">
+        <li><a href="index.html">HOME</a></li>
+        <li><a href="news.html">NEWS</a></li>
+        <li><a class="zyf_active" href="gallery.html">GALLERY</a></li>
+        <li><a href="ai_chat.html">CHAT</a></li>
+        <li><a href="database.html">DATABASE</a></li>
+      </ul>
+      <span class="zyf_nav_badge">● PORT 8903</span>
+    </div>
+  </nav>
+
+  <div class="zyf_page">
+    <div class="zyf_topbar">
+      <a class="zyf_back_link" href="index.html">← 返回首页</a>
+      <span class="zyf_page_sign">02 / GALLERY　zyf903</span>
+    </div>
+
+    <header class="zyf_page_head">
+      <p class="zyf_page_kicker">// TECH_GALLERY.LIST</p>
+      <h1 class="zyf_page_title">科技图文列表</h1>
+      <p class="zyf_page_desc">图片与说明文字均来自 MySQL 数据表 zyf_gallery，通过 /api/zyf_gallery 接口读取。</p>
+    </header>
+
+    <div class="zyf_gallery_toolbar">
+      <span class="zyf_gallery_count">共<strong id="zyf_gallery_total">0</strong>条图文</span>
+      <div class="zyf_gallery_filter">
+        <select id="zyf_gallery_category" class="zyf_select">
+          <option value="">全部分类</option>
+        </select>
+      </div>
+    </div>
+
+    <div id="zyf_gallery_list" class="zyf_gallery_list"></div>
+    <div id="zyf_gallery_tip" class="zyf_tip" hidden></div>
+
+    <footer class="zyf_footer">
+      <span>科技新闻速览系统 · <span class="zyf_accent">zyf903</span></span>
+      <span>接口结果与错误信息同时输出至控制台</span>
+    </footer>
+  </div>
+
+  <script src="js/zyf_gallery.js"></script>
+</body>
+
+</html>

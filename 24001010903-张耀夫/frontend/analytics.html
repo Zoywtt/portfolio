@@ -1,0 +1,134 @@
+<!-- 姓名：张耀夫 日期：2026-12-04 功能名称：智能家居数据查询页，含品类玫瑰图、安斯库姆四重奏与评价关键词搜索 -->
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="鸿蒙智能家居嵌入式介绍项目 - 数据查询页，展示品类使用分布、安斯库姆四重奏与用户评价搜索。">
+    <title>数据查询 · 鸿蒙智能家居嵌入式介绍</title>
+    <link rel="stylesheet" href="fonts/zyf_webfonts.css">
+    <link rel="stylesheet" href="fonts/iconfont.css">
+    <link rel="stylesheet" href="fonts/zyf_iconfont_extra.css">
+    <link rel="stylesheet" href="css/zyf_analytics.css">
+</head>
+
+<body>
+    <div class="zyf_page">
+        <header class="zyf_topbar">
+            <a class="zyf_logo" href="index.html">ZYF<span class="zyf_logo_cursor"></span></a>
+            <nav class="zyf_topnav" aria-label="页面导航">
+                <a href="index.html">首页</a>
+                <a href="database.html">数据库</a>
+                <a class="zyf_active" href="analytics.html" aria-current="page">数据查询</a>
+                <a href="portfolio.html">项目详情</a>
+                <a href="#zyf_assistant">AI 助手</a>
+                <button class="zyf_theme_toggle" id="zyf_themeToggle" type="button" aria-label="切换到浅色主题" aria-pressed="false">
+                    <span class="zyf_icon_extra zyf_icon_sun" aria-hidden="true"></span>
+                    <span class="zyf_icon_extra zyf_icon_moon" aria-hidden="true"></span>
+                </button>
+            </nav>
+        </header>
+
+        <header class="zyf_header">
+            <div class="zyf_tag">DATA QUERY · ECHARTS 5.5.1 · LOCAL</div>
+            <h1>智能家居 <span>数据查询</span></h1>
+            <p>图表与评价数据全部来自本项目 <code>zyf_smart_home</code> 库：<br>全年 8 大品类使用分布、安斯库姆四重奏，以及 2 万条用户评价的关键词检索。</p>
+        </header>
+
+        <div class="zyf_chart_grid">
+            <section class="zyf_card">
+                <div class="zyf_card_head">
+                    <h2>品类使用分布<i>nightingale-rose</i></h2>
+                    <p>扇形半径表示全年使用次数，点击任一扇区可跳转到下方对应品类明细。</p>
+                </div>
+                <div class="zyf_chart" id="zyf_rose_chart"></div>
+            </section>
+
+            <section class="zyf_card">
+                <div class="zyf_card_head">
+                    <h2>安斯库姆四重奏<i>anscombe-quartet</i></h2>
+                    <p>四组数据的均值、方差与回归直线几乎一致，但散点形态差异极大。</p>
+                </div>
+                <div class="zyf_chart" id="zyf_anscombe_chart"></div>
+            </section>
+        </div>
+
+        <section class="zyf_card zyf_search_card" id="zyf_search">
+            <div class="zyf_card_head">
+                <h2>评价关键词查询<i>review-search</i></h2>
+                <p>输入关键词检索评价内容，也可按好评（4-5 星）或差评（1-2 星）筛选。</p>
+            </div>
+
+            <form class="zyf_search_form" id="zyf_search_form">
+                <input class="zyf_search_input" id="zyf_search_keyword" type="search" maxlength="60"
+                    placeholder="输入关键词，例如：联动、掉线、智能照明" autocomplete="off" aria-label="评价关键词">
+                <div class="zyf_filters" id="zyf_filters" role="group" aria-label="评价类型筛选">
+                    <button class="zyf_filter zyf_filter_on" type="button" data-zyf-sentiment="all" aria-pressed="true">全部</button>
+                    <button class="zyf_filter" type="button" data-zyf-sentiment="good" aria-pressed="false">好评</button>
+                    <button class="zyf_filter" type="button" data-zyf-sentiment="bad" aria-pressed="false">差评</button>
+                </div>
+                <button class="zyf_search_btn" type="submit">搜索评价</button>
+            </form>
+
+            <p class="zyf_search_meta" id="zyf_search_meta" role="status" aria-live="polite">正在读取评价数据…</p>
+            <div class="zyf_review_list" id="zyf_review_list"></div>
+            <div class="zyf_pager" id="zyf_pager" hidden>
+                <button class="zyf_pager_btn" id="zyf_prev_page" type="button">上一页</button>
+                <span class="zyf_page_info" id="zyf_page_info"></span>
+                <button class="zyf_pager_btn" id="zyf_next_page" type="button">下一页</button>
+            </div>
+        </section>
+
+        <section class="zyf_section" id="zyf_category_section">
+            <div class="zyf_section_head">
+                <p class="zyf_section_label">CATEGORY DETAIL</p>
+                <h2>品类数据明细</h2>
+                <p>点击上方玫瑰图扇区可直接定位到对应品类，查看使用与评价汇总。</p>
+            </div>
+            <div class="zyf_cat_grid" id="zyf_category_grid"></div>
+        </section>
+
+        <section class="zyf_card zyf_assistant_card" id="zyf_assistant">
+            <div class="zyf_card_head">
+                <h2>AI 助手<i>project-knowledge</i></h2>
+                <p>了解本项目与 zyf_smart_home 数据库，可以询问页面、数据趋势、品类和评价。</p>
+            </div>
+
+            <div class="zyf_chat" id="zyf_chat" aria-live="polite">
+                <div class="zyf_chat_row">
+                    <div class="zyf_chat_avatar zyf_chat_avatar_ai">AI</div>
+                    <div class="zyf_chat_bubble_wrap">
+                        <div class="zyf_chat_bubble zyf_chat_bubble_ai">你好，我是项目 AI 助手。我了解这个智能家居项目的页面与技术方案，也可以查询 zyf_smart_home 库里的品类、使用记录和评价数据。你可以直接提问，或点击下方快捷问题。</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="zyf_chat_chips" id="zyf_chat_chips">
+                <button class="zyf_chat_chip" type="button" data-zyf-question="8 个品类中哪个使用次数最多？">哪个品类使用最多？</button>
+                <button class="zyf_chat_chip" type="button" data-zyf-question="全年用户评分和口碑是如何变化的？">评分趋势如何？</button>
+                <button class="zyf_chat_chip" type="button" data-zyf-question="zyf_smart_home 数据库有哪些表？">数据库有哪些表？</button>
+                <button class="zyf_chat_chip" type="button" data-zyf-question="这个项目用了哪些技术？">项目用了什么技术？</button>
+            </div>
+
+            <form class="zyf_chat_form" id="zyf_chat_form">
+                <textarea class="zyf_chat_input" id="zyf_chat_input" rows="1" maxlength="500"
+                    placeholder="输入问题，Enter 发送，Shift + Enter 换行"></textarea>
+                <button class="zyf_chat_send" id="zyf_chat_send" type="submit">发送</button>
+                <button class="zyf_chat_clear" id="zyf_chat_clear" type="button">清空</button>
+            </form>
+
+            <p class="zyf_chat_hint">回答由大模型生成，数据库内容来自本项目 zyf_smart_home 库。</p>
+        </section>
+
+        <footer class="zyf_footer">
+            <span>张耀夫 · 24001010903 · 鸿蒙智能家居嵌入式介绍</span>
+            <span>数据来源：zyf_smart_home · ECharts 本地加载</span>
+        </footer>
+    </div>
+
+    <script src="js/echarts.min.js"></script>
+    <script src="js/zyf_analytics.js"></script>
+</body>
+
+</html>
