@@ -232,3 +232,401 @@
 - 修改时间：2026-12-04 14:36:28
 
 ---
+
+## 2026-12-04 17:56:30 新增账号认证、品类与评价接口
+
+- **使用模型**：DeepSeek-V4.1-Flash
+- **认证方式**：登录 / 注册成功后返回 HS256 JWT（有效期 7 天），需要登录的接口在请求头携带 `Authorization: Bearer <token>`。
+- **统一响应**：`{ "code": 0, "msg": "提示信息", "data": {...} }`，`code=0` 成功，非 0 失败；未登录或令牌失效返回 `code=401`。
+
+### 1. 用户注册
+
+- 接口路径：`/api/auth/register`
+- HTTP 方法：`POST`
+- 请求参数：
+
+| 参数 | 类型 | 必填 | 说明 |
+| --- | --- | --- | --- |
+| username | string | 是 | 3-20 位字母、数字或下划线，唯一 |
+| password | string | 是 | 6-32 位 |
+| nickname | string | 是 | 1-20 个字符，用于评价展示 |
+| city | string | 否 | 默认「杭州」 |
+| houseType | string | 否 | 小户型 / 两居室 / 三居室 / 复式 / 别墅，默认两居室 |
+
+- 请求示例：
+
+```json
+{
+  "username": "zhangsan",
+  "password": "123456",
+  "nickname": "张三",
+  "city": "杭州",
+  "houseType": "三居室"
+}
+```
+
+- 响应示例：
+
+```json
+{
+  "code": 0,
+  "msg": "注册成功",
+  "data": {
+    "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...",
+    "user": {
+      "accountId": 10,
+      "userId": 2009,
+      "username": "zhangsan",
+      "role": "user",
+      "nickname": "张三",
+      "city": "杭州",
+      "houseType": "三居室",
+      "registerDate": "2026-12-04"
+    }
+  }
+}
+```
+
+- 说明：注册时在事务中同时写入 `zyf_home_user`（用户档案）与 `zyf_account`（登录账号），密码使用 scrypt 加盐哈希存储。
+- 修改时间：2026-12-04 17:56:30
+
+### 2. 用户登录
+
+- 接口路径：`/api/auth/login`
+- HTTP 方法：`POST`
+- 请求参数：`username`（string，必填）、`password`（string，必填）
+- 请求示例：
+
+```json
+{ "username": "demo", "password": "123456" }
+```
+
+- 响应示例：
+
+```json
+{
+  "code": 0,
+  "msg": "登录成功",
+  "data": {
+    "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...",
+    "user": {
+      "accountId": 1,
+      "userId": 2001,
+      "username": "demo",
+      "role": "user",
+      "nickname": "演示账号",
+      "city": "杭州",
+      "houseType": "三居室",
+      "registerDate": "2026-01-01",
+      "createdAt": "2026-01-01"
+    }
+  }
+}
+```
+
+- 修改时间：2026-12-04 17:56:30
+
+### 3. 获取当前登录用户
+
+- 接口路径：`/api/auth/me`
+- HTTP 方法：`GET`
+- 请求参数：无（请求头 `Authorization: Bearer <token>`）
+- 响应示例：
+
+```json
+{
+  "code": 0,
+  "msg": "获取当前用户成功",
+  "data": {
+    "user": {
+      "accountId": 1,
+      "userId": 2001,
+      "username": "demo",
+      "role": "user",
+      "nickname": "演示账号",
+      "city": "杭州",
+      "houseType": "三居室",
+      "registerDate": "2026-01-01",
+      "createdAt": "2026-01-01"
+    }
+  }
+}
+```
+
+- 修改时间：2026-12-04 17:56:30
+
+### 4. 品类列表
+
+- 接口路径：`/api/categories`
+- HTTP 方法：`GET`
+- 请求参数：无
+- 响应示例：
+
+```json
+{
+  "code": 0,
+  "msg": "获取品类列表成功",
+  "data": {
+    "total": 8,
+    "totalTimes": 160001,
+    "totalReviews": 20000,
+    "list": [
+      {
+        "id": 1,
+        "code": "lighting",
+        "name": "智能照明",
+        "launchMonth": 1,
+        "description": "智能灯泡、灯带与场景开关",
+        "records": 12445,
+        "usageTimes": 24740,
+        "users": 1859,
+        "reviewCount": 3308,
+        "avgRating": 3.24,
+        "avgReputation": 6.13
+      }
+    ]
+  }
+}
+```
+
+- 说明：`list` 返回全部 8 个品类，统计数据来自 `zyf_usage_log` 与 `zyf_review` 实时汇总。
+- 修改时间：2026-12-04 17:56:30
+
+### 5. 品类详情
+
+- 接口路径：`/api/categories/:id`
+- HTTP 方法：`GET`
+- 请求参数：路径参数 `id`（品类编号 1-8）
+- 响应示例：
+
+```json
+{
+  "code": 0,
+  "msg": "获取品类详情成功",
+  "data": {
+    "category": {
+      "id": 1,
+      "code": "lighting",
+      "name": "智能照明",
+      "launchMonth": 1,
+      "description": "智能灯泡、灯带与场景开关"
+    },
+    "stats": {
+      "usageRecords": 12445,
+      "usageTimes": 24740,
+      "users": 1859,
+      "minutes": 828953,
+      "reviewCount": 3308,
+      "avgRating": 3.24,
+      "avgReputation": 6.13
+    },
+    "monthly": [
+      { "month": 1, "times": 2000, "records": 1000, "users": 300, "minutes": 66845 }
+    ],
+    "ratingDistribution": [
+      { "rating": 5, "count": 697 },
+      { "rating": 4, "count": 844 }
+    ],
+    "latestReviews": [
+      {
+        "id": 19996,
+        "userId": 1933,
+        "user": "用户1933",
+        "rating": 5,
+        "reputation": 9.5,
+        "date": "2026-12-25",
+        "content": "智能照明联动很顺畅，回家自动开灯开空调，非常省心。"
+      }
+    ]
+  }
+}
+```
+
+- 说明：`monthly` 固定返回 12 个月（无数据的月份补 0）；`latestReviews` 返回最新 6 条。
+- 修改时间：2026-12-04 17:56:30
+
+### 6. 品类评价分页查询
+
+- 接口路径：`/api/categories/:id/reviews`
+- HTTP 方法：`GET`
+- 请求参数：
+
+| 参数 | 类型 | 必填 | 说明 |
+| --- | --- | --- | --- |
+| page | number | 否 | 页码，默认 1 |
+| pageSize | number | 否 | 每页条数，默认 5，最大 20 |
+
+- 响应示例：
+
+```json
+{
+  "code": 0,
+  "msg": "获取品类评价成功",
+  "data": {
+    "total": 3308,
+    "page": 1,
+    "pageSize": 5,
+    "list": [
+      {
+        "id": 19996,
+        "userId": 1933,
+        "user": "用户1933",
+        "rating": 5,
+        "reputation": 9.5,
+        "date": "2026-12-25",
+        "content": "智能照明联动很顺畅，回家自动开灯开空调，非常省心。"
+      }
+    ]
+  }
+}
+```
+
+- 修改时间：2026-12-04 17:56:30
+
+### 7. 获取个人资料
+
+- 接口路径：`/api/user/profile`
+- HTTP 方法：`GET`
+- 请求参数：无（请求头 `Authorization: Bearer <token>`）
+- 响应示例：
+
+```json
+{
+  "code": 0,
+  "msg": "获取个人资料成功",
+  "data": {
+    "user": {
+      "accountId": 1,
+      "userId": 2001,
+      "username": "demo",
+      "role": "user",
+      "nickname": "演示账号",
+      "city": "杭州",
+      "houseType": "三居室",
+      "registerDate": "2026-01-01",
+      "createdAt": "2026-01-01"
+    },
+    "stats": { "reviewCount": 0, "avgRating": 0, "categoryCount": 0 }
+  }
+}
+```
+
+- 修改时间：2026-12-04 17:56:30
+
+### 8. 修改个人资料 / 密码
+
+- 接口路径：`/api/user/profile`
+- HTTP 方法：`PUT`
+- 请求参数（均可选，至少传一项）：
+
+| 参数 | 类型 | 必填 | 说明 |
+| --- | --- | --- | --- |
+| nickname | string | 否 | 1-20 个字符 |
+| city | string | 否 | 1-30 个字符 |
+| houseType | string | 否 | 小户型 / 两居室 / 三居室 / 复式 / 别墅 |
+| currentPassword | string | 修改密码时必填 | 当前密码 |
+| newPassword | string | 否 | 新密码，6-32 位 |
+
+- 请求示例：
+
+```json
+{ "nickname": "新昵称", "city": "上海", "houseType": "两居室" }
+```
+
+- 响应示例：
+
+```json
+{
+  "code": 0,
+  "msg": "个人资料已更新",
+  "data": {
+    "user": {
+      "accountId": 1,
+      "userId": 2001,
+      "username": "demo",
+      "role": "user",
+      "nickname": "新昵称",
+      "city": "上海",
+      "houseType": "两居室",
+      "registerDate": "2026-01-01",
+      "createdAt": "2026-01-01"
+    }
+  }
+}
+```
+
+- 修改时间：2026-12-04 17:56:30
+
+### 9. 我的评价
+
+- 接口路径：`/api/user/reviews`
+- HTTP 方法：`GET`
+- 请求参数：无（请求头 `Authorization: Bearer <token>`）
+- 响应示例：
+
+```json
+{
+  "code": 0,
+  "msg": "获取我的评价成功",
+  "data": {
+    "total": 1,
+    "list": [
+      {
+        "id": 20001,
+        "categoryId": 1,
+        "category": "智能照明",
+        "rating": 5,
+        "reputation": 10,
+        "date": "2026-12-04",
+        "content": "联动顺畅，体验良好。"
+      }
+    ]
+  }
+}
+```
+
+- 修改时间：2026-12-04 17:56:30
+
+### 10. 提交品类评价
+
+- 接口路径：`/api/reviews`
+- HTTP 方法：`POST`
+- 请求参数：
+
+| 参数 | 类型 | 必填 | 说明 |
+| --- | --- | --- | --- |
+| categoryId | number | 是 | 品类编号 1-8 |
+| rating | number | 是 | 1-5 星 |
+| content | string | 是 | 5-200 个字符 |
+
+- 请求示例：
+
+```json
+{ "categoryId": 1, "rating": 5, "content": "联动顺畅，回家自动开灯，非常省心。" }
+```
+
+- 响应示例：
+
+```json
+{
+  "code": 0,
+  "msg": "评价提交成功",
+  "data": {
+    "review": {
+      "id": 20001,
+      "categoryId": 1,
+      "category": "智能照明",
+      "userId": 2001,
+      "rating": 5,
+      "reputation": 10,
+      "date": "2026-12-04",
+      "content": "联动顺畅，回家自动开灯，非常省心。"
+    }
+  }
+}
+```
+
+- 说明：需登录；同一用户对同一品类每天限提交一条，口碑分按 `评分 × 2` 自动换算（满分 10）。
+- 修改时间：2026-12-04 17:56:30
+
+---

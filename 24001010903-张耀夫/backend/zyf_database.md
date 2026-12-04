@@ -315,3 +315,50 @@ INSERT INTO zyf_anscombe_point (zyf_id, zyf_dataset, zyf_x, zyf_y) VALUES
 (38, 4, 8.0, 8.47), (39, 4, 8.0, 7.04), (40, 4, 8.0, 5.25), (41, 4, 19.0, 12.50),
 (42, 4, 8.0, 5.56), (43, 4, 8.0, 7.91), (44, 4, 8.0, 6.89);
 ```
+
+---
+
+## 2026-12-04 17:47:20 新增账号表与演示账号
+
+- **使用模型**：DeepSeek-V4.1-Flash
+- **执行内容**：创建 zyf_account 账号表，新增 8 个用户档案（zyf_id 2001-2008）与 8 个账号，统一初始密码 `123456`；其中 `demo / 123456` 为演示账号，其余为测试账号。
+- **密码方案**：Node.js `crypto.scryptSync` 加盐哈希，格式 `scrypt$盐$哈希`；登录令牌为 HS256 JWT，有效期 7 天。
+```sql
+-- 账号认证表（8 个测试账号，密码均为 123456）
+USE zyf_smart_home;
+
+CREATE TABLE zyf_account (
+    zyf_id INT UNSIGNED NOT NULL AUTO_INCREMENT COMMENT '账号主键',
+    zyf_user_id INT UNSIGNED NOT NULL COMMENT '关联用户档案ID',
+    zyf_username VARCHAR(50) NOT NULL COMMENT '登录用户名',
+    zyf_password_hash VARCHAR(200) NOT NULL COMMENT 'scrypt 密码哈希（scrypt$盐$哈希）',
+    zyf_role VARCHAR(20) NOT NULL DEFAULT 'user' COMMENT '角色：user/admin',
+    zyf_status TINYINT NOT NULL DEFAULT 1 COMMENT '状态：1正常 0停用',
+    zyf_created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+    zyf_updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
+    PRIMARY KEY (zyf_id),
+    UNIQUE KEY zyf_uk_account_username (zyf_username),
+    UNIQUE KEY zyf_uk_account_user (zyf_user_id),
+    CONSTRAINT zyf_fk_account_user FOREIGN KEY (zyf_user_id) REFERENCES zyf_home_user (zyf_id)
+) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4 COLLATE = utf8mb4_unicode_ci COMMENT = '项目登录账号表';
+
+INSERT INTO zyf_home_user (zyf_id, zyf_nickname, zyf_city, zyf_house_type, zyf_register_date, zyf_status, zyf_created_at) VALUES
+(2001, '演示账号', '杭州', '三居室', '2026-01-01', 1, '2026-01-01 09:00:00'),
+(2002, '张耀夫', '南京', '两居室', '2026-01-05', 1, '2026-01-05 10:00:00'),
+(2003, '刘一', '北京', '小户型', '2026-02-11', 1, '2026-02-11 11:20:00'),
+(2004, '陈曦', '上海', '三居室', '2026-03-08', 1, '2026-03-08 14:30:00'),
+(2005, '王楠', '广州', '复式', '2026-04-16', 1, '2026-04-16 16:10:00'),
+(2006, '赵磊', '深圳', '两居室', '2026-05-21', 1, '2026-05-21 08:45:00'),
+(2007, '孙琪', '成都', '三居室', '2026-06-09', 1, '2026-06-09 19:05:00'),
+(2008, '周宇', '武汉', '小户型', '2026-07-18', 1, '2026-07-18 12:40:00');
+
+INSERT INTO zyf_account (zyf_id, zyf_user_id, zyf_username, zyf_password_hash, zyf_role, zyf_status, zyf_created_at, zyf_updated_at) VALUES
+(1, 2001, 'demo', 'scrypt$zyf_demo_salt_2026$4d45e5db0c565a3782ebc4103fc39861c53ab51f2629c9359cb68ce41cf7fe013972693222f6e375ebcd0d173cadee39abfea0086bcf06fcec7fc4ca34833823', 'user', 1, '2026-01-01 09:00:00', '2026-01-01 09:00:00'),
+(2, 2002, 'zhangyaofu', 'scrypt$zyf_salt_zhangyaofu_2026$24c7504d42ba2eaa80914828142e810cb8556c5d8359f890d7c8dc31fca842b01b55a67289a67f4ef72d240cea07bab85be7c2b61c2d88df89cae53ac78d14f0', 'admin', 1, '2026-01-05 10:00:00', '2026-01-05 10:00:00'),
+(3, 2003, 'liuyi', 'scrypt$zyf_salt_liuyi_2026$29fd6ce5af3cd77502861a2488b2f8198073839062b83f07445a3f34bdaa866c94804dc01077a29e7e7af0d01f12b0e1878efd1f292ea32bf41495667ea3a50f', 'user', 1, '2026-02-11 11:20:00', '2026-02-11 11:20:00'),
+(4, 2004, 'chenxi', 'scrypt$zyf_salt_chenxi_2026$40cfd13c8e971b52911256946cb17594fd67d036418aa277da1b52078de542f743d81cff8e9039cb26df15df061d639303402a615376f8a0667f7c7d278a57de', 'user', 1, '2026-03-08 14:30:00', '2026-03-08 14:30:00'),
+(5, 2005, 'wangnan', 'scrypt$zyf_salt_wangnan_2026$d511b69a1323472f88508e949482de5c85f1ef906a02f6f7560aa6d0c19863cf09f4067b76e018c0422409538429d66df6d45da171cd6686e1e070b4b098977f', 'user', 1, '2026-04-16 16:10:00', '2026-04-16 16:10:00'),
+(6, 2006, 'zhaolei', 'scrypt$zyf_salt_zhaolei_2026$8fdf2ab45b3b88ddf01564a6540066139552aa951ca3aa5fbeca788973becf61be1e90c9cef87348387d6d3a6cd81f6657f3a9e5d3f45b8492d889c1213598ab', 'user', 1, '2026-05-21 08:45:00', '2026-05-21 08:45:00'),
+(7, 2007, 'sunqi', 'scrypt$zyf_salt_sunqi_2026$75cf812938cdf99f9dd8efc1c88ba3837952683e1865fcc1fd66b09b7a30f69633c25b4ba90d1930767365502c4a23f5d56ce52bef94072793e79cf1f7c065d2', 'user', 1, '2026-06-09 19:05:00', '2026-06-09 19:05:00'),
+(8, 2008, 'zhouyu', 'scrypt$zyf_salt_zhouyu_2026$72a9699cd24a97102df1ba2b149061ac40fc68f48525dbff201f1dd9380eb4d2b28d0a23742b104ac5a9cfe9e2f30bba5cb5a66ca56b6335629c9edfda86bd4a', 'user', 1, '2026-07-18 12:40:00', '2026-07-18 12:40:00');
+```
