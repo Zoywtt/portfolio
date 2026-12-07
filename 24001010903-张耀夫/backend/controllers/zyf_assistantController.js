@@ -64,6 +64,14 @@ async function zyf_buildDatabaseContext() {
         ') t WHERE zyf_rn = 1 ORDER BY zyf_rating'
     );
 
+    const [zyf_latestReviewRows] = await zyf_pool.query(
+        'SELECT u.zyf_nickname, r.zyf_rating, r.zyf_reputation_score, ' +
+        'DATE_FORMAT(r.zyf_review_date, "%Y-%m-%d") AS zyf_date, r.zyf_content ' +
+        'FROM zyf_review r ' +
+        'JOIN zyf_home_user u ON u.zyf_id = r.zyf_user_id ' +
+        'ORDER BY r.zyf_id DESC LIMIT 10'
+    );
+
     const [zyf_cityRows] = await zyf_pool.query(
         'SELECT zyf_city, COUNT(*) AS zyf_count FROM zyf_home_user ' +
         'GROUP BY zyf_city ORDER BY zyf_count DESC, zyf_city'
@@ -127,6 +135,9 @@ async function zyf_buildDatabaseContext() {
         zyf_lines.push('- ' + zyf_row.zyf_rating + ' 星：' + zyf_row.zyf_content);
     });
 
+    zyf_lines.push('最新评价（含用户昵称）：');
+    zyf_lines.push(zyf_formatReviewRows(zyf_latestReviewRows));
+
     zyf_lines.push('用户城市分布：' + zyf_cityRows.map(function (zyf_row) {
         return zyf_row.zyf_city + ' ' + zyf_num(zyf_row.zyf_count) + ' 人';
     }).join('，') + '。');
@@ -150,6 +161,46 @@ async function zyf_buildDatabaseContext() {
     return zyf_contextCache.zyf_text;
 }
 
+function zyf_escapeLike(zyf_text) {
+    return zyf_text.replace(/[\\%_]/g, '\\$&');
+}
+
+function zyf_extractReviewTerm(zyf_message) {
+    const zyf_quoteMatch = zyf_message.match(/[“"‘']([^”"’']{2,60})[”"’']/);
+    let zyf_term = zyf_quoteMatch ? zyf_quoteMatch[1] : zyf_message;
+    zyf_term = zyf_term
+        .replace(/^[的了吗呢\s]+/, '')
+        .replace(/都有哪些|哪些|用户|评价|是谁|谁|帮我|查一下|查询|一下|请问|的|了|吗|呢|[“”"'‘’？?！!，,。.\s]/g, '')
+        .trim();
+    return zyf_term;
+}
+
+function zyf_formatReviewRows(zyf_rows) {
+    return zyf_rows.map(function (zyf_row) {
+        return '- 用户：' + zyf_row.zyf_nickname + '；评分：' + zyf_row.zyf_rating +
+            ' 星；口碑分：' + zyf_row.zyf_reputation_score + '；日期：' + zyf_row.zyf_date +
+            '；内容：' + zyf_row.zyf_content;
+    }).join('\n');
+}
+
+async function zyf_searchReviews(zyf_message) {
+    const zyf_term = zyf_extractReviewTerm(zyf_message);
+    if (!zyf_term || zyf_term.length < 2) {
+        return [];
+    }
+    const zyf_pattern = '%' + zyf_escapeLike(zyf_term) + '%';
+    const [zyf_rows] = await zyf_pool.query(
+        'SELECT u.zyf_nickname, r.zyf_rating, r.zyf_reputation_score, ' +
+        'DATE_FORMAT(r.zyf_review_date, "%Y-%m-%d") AS zyf_date, r.zyf_content ' +
+        'FROM zyf_review r ' +
+        'JOIN zyf_home_user u ON u.zyf_id = r.zyf_user_id ' +
+        'WHERE r.zyf_content LIKE ? ' +
+        'ORDER BY r.zyf_id DESC LIMIT 10',
+        [zyf_pattern]
+    );
+    return zyf_rows;
+}
+
 function zyf_buildSystemPrompt(zyf_context) {
     return [
         '你是“鸿蒙智能家居嵌入式介绍”课程网站的 AI 数据助手，只回答与该网站、项目技术方案和 zyf_smart_home 数据库有关的问题。',
@@ -161,11 +212,11 @@ function zyf_buildSystemPrompt(zyf_context) {
         '- 技术栈：原生 HTML/CSS/JavaScript；Express 后端端口 9903，接口前缀 /api；MySQL 8.0.30；ECharts 5.5.1 本地加载。',
         '- 数据库 zyf_smart_home 的表结构：',
         '  1) zyf_category：品类维度，字段 zyf_id、zyf_code、zyf_name、zyf_launch_month、zyf_description、zyf_created_at，共 8 个品类。',
-        '  2) zyf_home_user：用户维度，字段 zyf_id、zyf_nickname、zyf_city、zyf_house_type、zyf_register_date、zyf_status、zyf_created_at，共 2000 名用户。',
+        '  2) zyf_home_user：用户维度，字段 zyf_id、zyf_nickname、zyf_city、zyf_house_type、zyf_register_date、zyf_status、zyf_created_at，约 2000 名用户。',
         '  3) zyf_usage_log：使用记录，字段 zyf_id、zyf_user_id、zyf_category_id、zyf_usage_date、zyf_month、zyf_usage_count、zyf_duration_minutes、zyf_device_count、zyf_created_at，共 80000 条。',
-        '  4) zyf_review：用户评价，字段 zyf_id、zyf_user_id、zyf_category_id、zyf_month、zyf_review_date、zyf_rating、zyf_reputation_score、zyf_content、zyf_created_at，共 20000 条，评分 1-5 星，口碑分 0-10。',
+        '  4) zyf_review：用户评价，字段 zyf_id、zyf_user_id、zyf_category_id、zyf_month、zyf_review_date、zyf_rating、zyf_reputation_score、zyf_content、zyf_created_at，约 2 万条，评分 1-5 星，口碑分 0-10。',
         '  5) zyf_anscombe_point：安斯库姆四重奏标准数据，字段 zyf_id、zyf_dataset、zyf_x、zyf_y，共 44 个点。',
-        '- 数据趋势：使用记录按月 2000 条递增到 12000 条，活跃用户从 600 人增长到 2000 人，品类从 2 类扩展到 8 类；评价月均评分从约 2.19 提升到 4.34，口碑分从 4.03 提升到 8.33。核心业务数据合计 10 万条，由确定性公式生成，没有随机噪声。',
+        '- 数据趋势：使用记录按月 2000 条递增到 12000 条，活跃用户从 600 人增长到 2000 人，品类从 2 类扩展到 8 类；评价月均评分整体上升，口碑分同步改善。核心业务数据合计 10 万条以上，由确定性公式生成，没有随机噪声。',
         '',
         '【实时数据库摘要】',
         zyf_context,
@@ -258,7 +309,13 @@ exports.zyf_chat = async (zyf_req, zyf_res) => {
 
     try {
         const zyf_context = await zyf_buildDatabaseContext();
-        const zyf_messages = [{ role: 'system', content: zyf_buildSystemPrompt(zyf_context) }]
+        const zyf_matchRows = await zyf_searchReviews(zyf_message);
+        let zyf_systemPrompt = zyf_buildSystemPrompt(zyf_context);
+        if (zyf_matchRows.length > 0) {
+            zyf_systemPrompt += '\n\n【与本次提问相关的评价】\n' + zyf_formatReviewRows(zyf_matchRows) +
+                '\n如果用户询问评价者是谁，请直接使用上面的用户昵称回答，不要编造。';
+        }
+        const zyf_messages = [{ role: 'system', content: zyf_systemPrompt }]
             .concat(zyf_history)
             .concat([{ role: 'user', content: zyf_message }]);
 

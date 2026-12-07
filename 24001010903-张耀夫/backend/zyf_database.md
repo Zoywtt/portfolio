@@ -362,3 +362,21 @@ INSERT INTO zyf_account (zyf_id, zyf_user_id, zyf_username, zyf_password_hash, z
 (7, 2007, 'sunqi', 'scrypt$zyf_salt_sunqi_2026$75cf812938cdf99f9dd8efc1c88ba3837952683e1865fcc1fd66b09b7a30f69633c25b4ba90d1930767365502c4a23f5d56ce52bef94072793e79cf1f7c065d2', 'user', 1, '2026-06-09 19:05:00', '2026-06-09 19:05:00'),
 (8, 2008, 'zhouyu', 'scrypt$zyf_salt_zhouyu_2026$72a9699cd24a97102df1ba2b149061ac40fc68f48525dbff201f1dd9380eb4d2b28d0a23742b104ac5a9cfe9e2f30bba5cb5a66ca56b6335629c9edfda86bd4a', 'user', 1, '2026-07-18 12:40:00', '2026-07-18 12:40:00');
 ```
+
+---
+
+## 2026-12-07 15:29:33 新增“张耀夫”课程评价
+
+- **使用模型**：DeepSeek-V4.1-Flash
+- **执行内容**：用户“张耀夫”已存在（zyf_id=2002），无需新增用户；新增 1 条评价（zyf_id=20003，品类 1 智能照明），评分 5，口碑分 9.9。
+- **执行 SQL**：
+
+```sql
+INSERT INTO zyf_review (zyf_id, zyf_user_id, zyf_category_id, zyf_month, zyf_review_date, zyf_rating, zyf_reputation_score, zyf_content, zyf_created_at)
+VALUES (20003, 2002, 1, 12, '2026-12-07', 5, 9.9, '高级网页设计夯爆了！！', NOW());
+
+SELECT r.zyf_id, u.zyf_nickname, r.zyf_rating, r.zyf_reputation_score, r.zyf_content
+FROM zyf_review r
+JOIN zyf_home_user u ON u.zyf_id = r.zyf_user_id
+WHERE r.zyf_id = 20003;
+```

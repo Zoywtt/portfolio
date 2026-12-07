@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- 姓名：张耀夫，日期：2026-10-23，功能：zyf_个性化编码规范重命名（CSS类名、ID、JS变量统一zyf_前缀） -->
+<!-- 姓名：张耀夫 学号：24001010903 日期：2026-12-07 大模型：DeepSeek-V4.1-Flash 功能：项目详情页增加返回首页入口，修复无法返回主界面的问题 -->
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -300,6 +300,8 @@ nav .container {
   color: var(--text-bright);
   letter-spacing: -0.5px;
   transition: font-size 0.3s;
+  text-decoration: none;
+  display: inline-block;
 }
 nav.zyf_scrolled .zyf_nav-logo { font-size: 14px; }
 .zyf_nav-logo .zyf_cursor {
@@ -390,6 +392,22 @@ nav.zyf_scrolled .zyf_nav-logo { font-size: 14px; }
   display: flex;
   align-items: center;
   gap: 12px;
+}
+
+.zyf_nav-back {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-dim);
+  text-decoration: none;
+  border: 1px solid var(--border-bright);
+  border-radius: var(--radius);
+  padding: 6px 10px;
+  white-space: nowrap;
+  transition: color 0.2s, border-color 0.2s;
+}
+.zyf_nav-back:hover {
+  color: var(--accent);
+  border-color: var(--accent);
 }
 
 .zyf_nav-toggle {
@@ -2096,8 +2114,8 @@ footer {
   .hardware-grid { grid-template-columns: 1fr 1fr; }
   .services-grid { grid-template-columns: 1fr 1fr; }
   .pwm-controls { grid-template-columns: 1fr; }
-  .nav-links { display: none; }
-  .nav-toggle { display: flex; }
+  .zyf_nav-links { display: none; }
+  .zyf_nav-toggle { display: flex; }
   body.menu-open { overflow: hidden; }
   .arch-flow { grid-template-columns: 1fr; gap: 8px; }
   .arch-arrow { transform: rotate(90deg); height: 24px; }
@@ -2160,7 +2178,7 @@ footer {
 <!-- ============ NAV ============ -->
 <nav>
   <div class="container">
-    <div class="zyf_nav-logo">Zoywtt<span class="zyf_cursor"></span></div>
+    <a class="zyf_nav-logo" href="index.html" aria-label="Zoywtt 返回首页">Zoywtt<span class="zyf_cursor"></span></a>
     <ul class="zyf_nav-links">
       <li><a href="#zyf_about" data-i18n="nav.zyf_about">ABOUT</a></li>
       <li><a href="#zyf_hardware" data-i18n="nav.zyf_hardware">HW</a></li>
@@ -2172,6 +2190,7 @@ footer {
       <li><a href="#zyf_contact" data-i18n="nav.zyf_contact">CONTACT</a></li>
     </ul>
     <div class="zyf_nav-right">
+      <a class="zyf_nav-back" href="index.html">← <span data-i18n="nav.back">返回首页</span></a>
       <button class="zyf_theme-toggle" id="zyf_themeBtn" aria-label="Toggle theme">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <circle cx="12" cy="12" r="5"/>
@@ -2209,6 +2228,7 @@ footer {
       <li><a href="#zyf_contact" data-i18n="nav.zyf_contact">CONTACT</a></li>
     </ul>
     <div class="zyf_mobile-menu-footer">
+      <a href="index.html">← <span data-i18n="nav.back">返回首页</span></a>
       <a href="https://github.com/Zoywtt/hm_smart-home" target="_blank" rel="noopener">GitHub</a>
       <a href="mailto:1827735290@qq.com">Email</a>
     </div>
@@ -4261,6 +4281,7 @@ const zyf_i18n = {
     "nav.video": "VIDEO",
     "nav.zyf_blog": "BLOG",
     "nav.zyf_contact": "CONTACT",
+    "nav.back": "BACK HOME",
     "hero.status": "IN DEVELOPMENT",
     "hero.zyf_tag": '<span class="zyf_accent">Embedded C</span> / <span class="zyf_signal">IoT Cloud</span> / <span class="zyf_terminal-c">Edge AI</span> / <span class="zyf_accent">3D Web</span><br>Hi3861 · LiteOS · MQTT · Three.js · OpenCV',
     "hero.stat1": "Projects",
@@ -4469,6 +4490,7 @@ const zyf_i18n = {
     "nav.video": "视频",
     "nav.zyf_blog": "博客",
     "nav.zyf_contact": "联系",
+    "nav.back": "返回首页",
     "hero.status": "开发中",
     "hero.zyf_tag": '<span class="zyf_accent">嵌入式 C</span> / <span class="zyf_signal">物联网云</span> / <span class="zyf_terminal-c">边缘 AI</span> / <span class="zyf_accent">3D 前端</span><br>Hi3861 · LiteOS · MQTT · Three.js · OpenCV',
     "hero.stat1": "项目",
