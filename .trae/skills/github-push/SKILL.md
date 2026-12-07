@@ -1,19 +1,19 @@
 ---
 name: github-push
-description: Commit and push the qianduan project to GitHub Zoywtt/quanduan using SSH key. Use when the user asks to push to GitHub, 提交到github, or sync with GitHub repo. Do not use for Gitee pushes.
+description: Commit and push the qianduan project to GitHub Zoywtt/portfolio using SSH key. Use when the user asks to push to GitHub, 提交到github, or sync with GitHub repo. Do not use for Gitee pushes.
 ---
 
 # GitHub 推送 Skill
 
-把本项目（`C:\Users\64020\OneDrive\Desktop\学工\qianduan`）用 SSH 公钥提交并推送到 GitHub 仓库 `git@github.com:Zoywtt/quanduan.git`。
+把本项目（`C:\Users\64020\OneDrive\Desktop\学工\qianduan`）用 SSH 公钥提交并推送到 GitHub 仓库 `git@github.com:Zoywtt/portfolio.git`。
 
 ## 固定参数
 
 | 项目 | 值 |
 |---|---|
 | 工作目录 | `C:\Users\64020\OneDrive\Desktop\学工\qianduan` |
-| GitHub 仓库（标准 SSH） | `git@github.com:Zoywtt/quanduan.git` |
-| GitHub 仓库（443 端口 fallback） | `ssh://git@ssh.github.com:443/Zoywtt/quanduan.git` |
+| GitHub 仓库（标准 SSH） | `git@github.com:Zoywtt/portfolio.git` |
+| GitHub 仓库（443 端口 fallback） | `ssh://git@ssh.github.com:443/Zoywtt/portfolio.git` |
 | SSH 私钥 | `~/.ssh/id_ed25519`（2026-10-15 创建，已加入 GitHub） |
 | 本地 git 身份 | user.name=`张耀夫`, user.email=`1827735290@qq.com` |
 
@@ -23,7 +23,7 @@ description: Commit and push the qianduan project to GitHub Zoywtt/quanduan usin
 
 ## 前置条件
 
-SSH 公钥 `id_ed25519.pub` 已加入 GitHub 账号 `Zoywtt`，仓库 `Zoywtt/quanduan` 已创建且可见。
+SSH 公钥 `id_ed25519.pub` 已加入 GitHub 账号 `Zoywtt`，仓库 `Zoywtt/portfolio` 已创建且可见。
 
 ## 执行步骤
 
@@ -32,7 +32,7 @@ SSH 公钥 `id_ed25519.pub` 已加入 GitHub 账号 `Zoywtt`，仓库 `Zoywtt/qu
 首先测试标准 22 端口：
 ```
 $env:GIT_SSH_COMMAND = "ssh -o StrictHostKeyChecking=no"
-git -C "<workdir>" ls-remote git@github.com:Zoywtt/quanduan.git
+git -C "<workdir>" ls-remote git@github.com:Zoywtt/portfolio.git
 ```
 - exit code 0 → 22 端口可用，后续用标准地址
 - exit code 255 + "Connection refused" 或超时 → 22 端口被校园网/公司网阻断，**切换到 443 fallback**
@@ -43,7 +43,7 @@ git -C "<workdir>" ls-remote git@github.com:Zoywtt/quanduan.git
 ```
 $env:GIT_SSH_COMMAND = "ssh -p 443 -o StrictHostKeyChecking=no"
 ```
-后续所有 git 命令都会自动走 `ssh.github.com:443`。推送目标地址相应改为 `ssh://git@ssh.github.com:443/Zoywtt/quanduan.git`。
+后续所有 git 命令都会自动走 `ssh.github.com:443`。推送目标地址相应改为 `ssh://git@ssh.github.com:443/Zoywtt/portfolio.git`。
 
 ### 3. 检查并添加 GitHub remote
 
