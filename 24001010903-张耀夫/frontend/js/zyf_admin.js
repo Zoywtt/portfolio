@@ -1,6 +1,6 @@
 /**
- * 姓名：张耀夫 | 学号：24001010903 | 时间：2026-12-04 | 大模型：DeepSeek-V4.1-Flash
- * 功能：后台管理脚本，负责管理员鉴权、仪表盘图表、三实体 CRUD、搜索与分页
+ * 姓名：张耀夫 | 学号：24001010903 | 时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash
+ * 功能：后台管理脚本，负责管理员鉴权、仪表盘图表、三实体 CRUD、搜索分页与自定义确认弹窗
  */
 (function () {
     'use strict';
@@ -15,6 +15,11 @@
         editing: null,
         categories: [],
         charts: {}
+    };
+
+    var zyf_admin_confirm_state = {
+        resolve: null,
+        lastFocus: null
     };
 
     var zyf_admin_labels = {
@@ -284,6 +289,40 @@
         zyf_admin_state.editing = null;
     }
 
+    function zyf_admin_confirm(zyf_options) {
+        var zyf_box = zyf_admin_el('zyf_admin_confirm');
+        if (zyf_admin_confirm_state.resolve) {
+            zyf_admin_confirm_state.resolve(false);
+        }
+        zyf_admin_confirm_state.lastFocus = document.activeElement;
+        zyf_admin_el('zyf_admin_confirm_title').textContent = zyf_options.title || '确认操作';
+        zyf_admin_el('zyf_admin_confirm_message').textContent = zyf_options.message || '';
+        zyf_admin_el('zyf_admin_confirm_ok').textContent = zyf_options.confirmText || '确定';
+        zyf_box.hidden = false;
+        zyf_admin_el('zyf_admin_confirm_cancel').focus();
+        return new Promise(function (zyf_resolve) {
+            zyf_admin_confirm_state.resolve = zyf_resolve;
+        });
+    }
+
+    function zyf_admin_closeConfirm(zyf_result) {
+        var zyf_box = zyf_admin_el('zyf_admin_confirm');
+        if (zyf_box.hidden) {
+            return;
+        }
+        zyf_box.hidden = true;
+        var zyf_resolve = zyf_admin_confirm_state.resolve;
+        zyf_admin_confirm_state.resolve = null;
+        var zyf_back = zyf_admin_confirm_state.lastFocus;
+        zyf_admin_confirm_state.lastFocus = null;
+        if (zyf_back && document.body.contains(zyf_back) && typeof zyf_back.focus === 'function') {
+            zyf_back.focus();
+        }
+        if (zyf_resolve) {
+            zyf_resolve(zyf_result);
+        }
+    }
+
     function zyf_admin_field(zyf_label, zyf_html) {
         return '<div class="zyf_field"><label>' + zyf_label + '</label>' + zyf_html + '</div>';
     }
@@ -352,6 +391,18 @@
         var zyf_data = {};
         var zyf_elements = zyf_form.querySelectorAll('[name]');
 
+        var zyf_required = zyf_form.querySelectorAll('[required]');
+        for (var zyf_i = 0; zyf_i < zyf_required.length; zyf_i++) {
+            if (!String(zyf_required[zyf_i].value).trim()) {
+                var zyf_field = zyf_required[zyf_i].closest('.zyf_field');
+                var zyf_label_el = zyf_field ? zyf_field.querySelector('label') : null;
+                zyf_msg.textContent = '请填写' + (zyf_label_el ? zyf_label_el.textContent : '必填项');
+                zyf_msg.className = 'zyf_msg zyf_msg_show zyf_msg_error';
+                zyf_required[zyf_i].focus();
+                return;
+            }
+        }
+
         zyf_elements.forEach(function (zyf_input) {
             if (zyf_admin_state.tab === 'categories' && zyf_input.name === 'launchMonth') {
                 zyf_data[zyf_input.name] = Number(zyf_input.value);
@@ -398,7 +449,12 @@
         if (zyf_admin_state.tab === 'users') {
             zyf_tip += '\n该用户的评价、使用记录与登录账号会一并删除，且不可恢复。';
         }
-        if (!window.confirm(zyf_tip)) {
+        var zyf_confirmed = await zyf_admin_confirm({
+            title: '删除' + zyf_admin_labels[zyf_admin_state.tab],
+            message: zyf_tip,
+            confirmText: '删除'
+        });
+        if (!zyf_confirmed) {
             return;
         }
         try {
@@ -487,7 +543,39 @@
         document.querySelectorAll('[data-zyf-close]').forEach(function (zyf_btn) {
             zyf_btn.addEventListener('click', zyf_admin_closeModal);
         });
+
+        zyf_admin_el('zyf_admin_confirm_cancel').addEventListener('click', function () {
+            zyf_admin_closeConfirm(false);
+        });
+        zyf_admin_el('zyf_admin_confirm_ok').addEventListener('click', function () {
+            zyf_admin_closeConfirm(true);
+        });
+        document.querySelectorAll('[data-zyf-confirm-close]').forEach(function (zyf_btn) {
+            zyf_btn.addEventListener('click', function () {
+                zyf_admin_closeConfirm(false);
+            });
+        });
+
         document.addEventListener('keydown', function (zyf_event) {
+            var zyf_confirm = zyf_admin_el('zyf_admin_confirm');
+            if (!zyf_confirm.hidden) {
+                if (zyf_event.key === 'Escape') {
+                    zyf_admin_closeConfirm(false);
+                    return;
+                }
+                if (zyf_event.key === 'Tab') {
+                    var zyf_cancel = zyf_admin_el('zyf_admin_confirm_cancel');
+                    var zyf_ok = zyf_admin_el('zyf_admin_confirm_ok');
+                    if (zyf_event.shiftKey && document.activeElement === zyf_cancel) {
+                        zyf_event.preventDefault();
+                        zyf_ok.focus();
+                    } else if (!zyf_event.shiftKey && document.activeElement === zyf_ok) {
+                        zyf_event.preventDefault();
+                        zyf_cancel.focus();
+                    }
+                }
+                return;
+            }
             if (zyf_event.key === 'Escape' && !zyf_admin_el('zyf_admin_modal').hidden) {
                 zyf_admin_closeModal();
             }

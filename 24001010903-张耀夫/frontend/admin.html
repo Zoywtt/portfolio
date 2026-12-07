@@ -1,4 +1,4 @@
-<!-- 姓名：张耀夫 日期：2026-12-04 功能名称：后台管理页，提供仪表盘统计与品类、评价、用户三实体增删改查 -->
+<!-- 姓名：张耀夫 日期：2026-12-07 功能名称：后台管理页，提供仪表盘统计、三实体增删改查与自定义确认弹窗 -->
 <!DOCTYPE html>
 <html lang="zh-CN">
 
@@ -141,7 +141,7 @@
                 <h2 id="zyf_admin_modal_title">新增</h2>
                 <button class="zyf_admin_modal_close" type="button" data-zyf-close="1" aria-label="关闭">×</button>
             </div>
-            <form class="zyf_form zyf_admin_form" id="zyf_admin_form">
+            <form class="zyf_form zyf_admin_form" id="zyf_admin_form" novalidate>
                 <div id="zyf_admin_fields"></div>
                 <p class="zyf_msg" id="zyf_admin_form_msg" role="status" aria-live="polite"></p>
                 <div class="zyf_form_actions">
@@ -149,6 +149,20 @@
                     <button class="zyf_btn zyf_btn_ghost" type="button" data-zyf-close="1">取消</button>
                 </div>
             </form>
+        </div>
+    </div>
+
+    <div class="zyf_admin_confirm" id="zyf_admin_confirm" hidden>
+        <div class="zyf_admin_confirm_mask" data-zyf-confirm-close="1"></div>
+        <div class="zyf_admin_confirm_box" role="alertdialog" aria-modal="true"
+            aria-labelledby="zyf_admin_confirm_title" aria-describedby="zyf_admin_confirm_message">
+            <div class="zyf_admin_confirm_icon" aria-hidden="true">!</div>
+            <h2 id="zyf_admin_confirm_title">确认操作</h2>
+            <p id="zyf_admin_confirm_message"></p>
+            <div class="zyf_admin_confirm_actions">
+                <button class="zyf_btn zyf_btn_ghost" id="zyf_admin_confirm_cancel" type="button">取消</button>
+                <button class="zyf_btn zyf_admin_confirm_ok" id="zyf_admin_confirm_ok" type="button">确定</button>
+            </div>
         </div>
     </div>
 

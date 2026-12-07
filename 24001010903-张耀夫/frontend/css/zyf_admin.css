@@ -1,6 +1,6 @@
 /*
- * 姓名：张耀夫 | 学号：24001010903 | 时间：2026-12-04 | 大模型：DeepSeek-V4.1-Flash
- * 功能：后台管理页样式，包含仪表盘、实体表格、搜索分页与新增编辑弹窗
+ * 姓名：张耀夫 | 学号：24001010903 | 时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash
+ * 功能：后台管理页样式，包含仪表盘、实体表格、搜索分页、新增编辑弹窗与自定义确认弹窗
  */
 
 .zyf_admin_page {
@@ -484,6 +484,108 @@
 .zyf_admin_modal_close:hover {
     color: var(--zyf_danger);
     border-color: var(--zyf_danger);
+}
+
+/* 确认弹窗 */
+.zyf_admin_confirm {
+    position: fixed;
+    inset: 0;
+    z-index: 240;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.zyf_admin_confirm[hidden] {
+    display: none;
+}
+
+.zyf_admin_confirm_mask {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.72);
+    backdrop-filter: blur(3px);
+    -webkit-backdrop-filter: blur(3px);
+}
+
+.zyf_admin_confirm_box {
+    position: relative;
+    width: min(420px, 100%);
+    padding: 24px;
+    background: var(--zyf_bg_card);
+    border: 1px solid var(--zyf_border_bright);
+    border-radius: var(--zyf_radius_lg);
+    box-shadow: 0 24px 80px rgba(0, 0, 0, 0.6);
+    animation: zyf_admin_confirm_in 0.18s ease-out;
+}
+
+.zyf_admin_confirm_icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    margin-bottom: 14px;
+    color: var(--zyf_danger);
+    background: rgba(255, 82, 82, 0.1);
+    border: 1px solid rgba(255, 82, 82, 0.4);
+    border-radius: 50%;
+    font-family: var(--zyf_font_head);
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.zyf_admin_confirm_box h2 {
+    margin: 0 0 10px;
+    font-family: var(--zyf_font_head);
+    font-size: 18px;
+    color: var(--zyf_text_bright);
+}
+
+.zyf_admin_confirm_box p {
+    margin: 0;
+    color: var(--zyf_text_muted);
+    font-size: 13px;
+    line-height: 1.7;
+    white-space: pre-line;
+}
+
+.zyf_admin_confirm_actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 22px;
+}
+
+.zyf_admin_confirm_ok {
+    color: #fff;
+    background: var(--zyf_danger);
+    border-color: var(--zyf_danger);
+}
+
+.zyf_admin_confirm_ok:hover {
+    color: #fff;
+    background: #ff6b6b;
+    border-color: #ff6b6b;
+}
+
+@keyframes zyf_admin_confirm_in {
+    from {
+        opacity: 0;
+        transform: translateY(8px) scale(0.98);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .zyf_admin_confirm_box {
+        animation: none;
+    }
 }
 
 .zyf_admin_form .zyf_field {
