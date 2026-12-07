@@ -1,0 +1,485 @@
+<!-- 姓名：张耀夫 学号：903 日期：2026-12-03 功能名称：项目首页，模仿 portfolio.html 外观，展示项目信息与全部页面导航 -->
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="张耀夫（24001010903）的鸿蒙智能家居嵌入式介绍项目首页，包含项目信息与页面导航。">
+    <title>鸿蒙智能家居嵌入式介绍 · 张耀夫</title>
+    <link rel="stylesheet" href="fonts/zyf_webfonts.css">
+    <link rel="stylesheet" href="css/zyf_style.css">
+    <link rel="stylesheet" href="fonts/iconfont.css">
+    <link rel="stylesheet" href="fonts/zyf_iconfont_extra.css">
+</head>
+
+<body>
+    <a class="zyf_skip" href="#zyf_pages">跳到页面导航</a>
+    <canvas id="zyf_canvas" class="zyf_canvas" aria-hidden="true"></canvas>
+
+    <nav class="zyf_nav" id="zyf_nav">
+        <div class="zyf_container zyf_nav_inner">
+            <a class="zyf_logo" href="#zyf_top">ZYF<span class="zyf_cursor"></span></a>
+            <div class="zyf_nav_right">
+                <ul class="zyf_nav_links">
+                    <li><a class="zyf_nav_link" href="#zyf_pages">页面导航</a></li>
+                    <li><a class="zyf_nav_link" href="#zyf_devices">设备传感器</a></li>
+                    <li><a class="zyf_nav_link" href="#zyf_about">项目说明</a></li>
+                    <li><a class="zyf_nav_link" href="list.html">品类列表</a></li>
+                    <li><a class="zyf_nav_link zyf_nav_ext" href="portfolio.html">项目详情 <span class="zyf_icon_extra zyf_icon_external" aria-hidden="true"></span></a></li>
+                    <li><a class="zyf_nav_link" href="database.html">数据库</a></li>
+                    <li><a class="zyf_nav_link" href="analytics.html">数据查询</a></li>
+                    <li><a class="zyf_nav_link" href="analytics.html#zyf_assistant">AI 助手</a></li>
+                    <li><a class="zyf_nav_link zyf_nav_ext" href="admin.html">后台管理</a></li>
+                    <li data-zyf-auth="guest"><a class="zyf_nav_link" href="login.html">登录</a></li>
+                    <li data-zyf-auth="user" hidden><a class="zyf_nav_link" href="profile.html" data-zyf-username>个人中心</a></li>
+                    <li data-zyf-auth="user" hidden><a class="zyf_nav_link" href="index.html" data-zyf-logout>退出</a></li>
+                </ul>
+                <button class="zyf_theme_toggle" id="zyf_themeToggle" type="button" aria-label="切换到浅色主题" aria-pressed="false">
+                    <span class="zyf_icon_extra zyf_icon_sun" aria-hidden="true"></span>
+                    <span class="zyf_icon_extra zyf_icon_moon" aria-hidden="true"></span>
+                </button>
+                <button class="zyf_nav_toggle" id="zyf_navToggle" type="button" aria-label="打开菜单" aria-expanded="false" aria-controls="zyf_mobileMenu">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="zyf_mobile_menu" id="zyf_mobileMenu">
+        <div class="zyf_mobile_menu_inner">
+            <ul class="zyf_mobile_links">
+                <li><a href="#zyf_pages">页面导航</a></li>
+                <li><a href="#zyf_devices">设备传感器</a></li>
+                <li><a href="#zyf_about">项目说明</a></li>
+                <li><a href="list.html">品类列表</a></li>
+                <li><a href="portfolio.html">项目详情 <span class="zyf_icon_extra zyf_icon_external" aria-hidden="true"></span></a></li>
+                <li><a href="database.html">数据库连接</a></li>
+                <li><a href="analytics.html">数据查询</a></li>
+                <li><a href="analytics.html#zyf_assistant">AI 助手</a></li>
+                <li><a href="admin.html">后台管理</a></li>
+                <li data-zyf-auth="guest"><a href="login.html">登录 / 注册</a></li>
+                <li data-zyf-auth="user" hidden><a href="profile.html" data-zyf-username>个人中心</a></li>
+                <li data-zyf-auth="user" hidden><a href="index.html" data-zyf-logout>退出登录</a></li>
+            </ul>
+            <p class="zyf_mobile_meta">张耀夫 · 24001010903</p>
+        </div>
+    </div>
+
+    <header class="zyf_hero" id="zyf_top">
+        <div class="zyf_hero_grid" aria-hidden="true"></div>
+        <div class="zyf_container zyf_hero_inner">
+            <div class="zyf_hero_left">
+                <div class="zyf_terminal">
+                    <div class="zyf_terminal_bar">
+                        <span class="zyf_dot zyf_dot_red"></span>
+                        <span class="zyf_dot zyf_dot_yellow"></span>
+                        <span class="zyf_dot zyf_dot_green"></span>
+                        <span class="zyf_terminal_title">zhangyaofu@qianduan — zsh</span>
+                    </div>
+                    <div class="zyf_terminal_body">
+                        <p><span class="zyf_prompt">$</span> whoami</p>
+                        <p class="zyf_terminal_out">张耀夫 · 24001010903</p>
+                        <p><span class="zyf_prompt">$</span> cat project.json</p>
+                        <p class="zyf_terminal_out">{ "name": "鸿蒙智能家居嵌入式介绍", "type": ["自选", "模仿"] }</p>
+                        <p><span class="zyf_prompt">$</span> systemctl status pages</p>
+                        <p class="zyf_terminal_ok">● 9 pages online · mysql ready</p>
+                        <p><span class="zyf_prompt">$</span> <span class="zyf_term_cursor"></span></p>
+                    </div>
+                </div>
+
+                <div class="zyf_version">
+                    <span class="zyf_badge">v1.0</span>
+                    <span>COURSE PROJECT / 2026</span>
+                </div>
+
+                <h1 class="zyf_brand">
+                    <span class="zyf_brand_outline">鸿蒙智能家居</span>
+                    <span class="zyf_brand_solid">嵌入式介绍<span class="zyf_brand_dot">.</span></span>
+                </h1>
+
+                <p class="zyf_tagline">
+                    <span class="zyf_tag_accent">HTML / CSS / JS</span> ·
+                    <span class="zyf_tag_signal">Node.js / Express</span> ·
+                    <span class="zyf_tag_term">MySQL</span><br>
+                    聚焦鸿蒙智能家居与嵌入式技术的课程实践项目，以原生技术构建页面与交互。
+                </p>
+
+                <div class="zyf_stats">
+                    <div class="zyf_stat">
+                        <div class="zyf_stat_num">09</div>
+                        <div class="zyf_stat_label">Pages</div>
+                    </div>
+                    <div class="zyf_stat">
+                        <div class="zyf_stat_num">08</div>
+                        <div class="zyf_stat_label">Categories</div>
+                    </div>
+                    <div class="zyf_stat">
+                        <div class="zyf_stat_num">9903</div>
+                        <div class="zyf_stat_label">API Port</div>
+                    </div>
+                </div>
+
+                <div class="zyf_actions">
+                    <a class="zyf_btn zyf_btn_primary" href="#zyf_pages">进入页面导航 <span aria-hidden="true">→</span></a>
+                    <a class="zyf_btn zyf_btn_secondary" href="portfolio.html">项目详情 <span class="zyf_icon_extra zyf_icon_external" aria-hidden="true"></span></a>
+                </div>
+            </div>
+
+            <div class="zyf_hero_right">
+                <figure class="zyf_visual_card">
+                    <div class="zyf_visual_head">// PROJECT_VISUAL.IMG</div>
+                    <div class="zyf_visual_image">
+                        <img src="images/zyf_smart_home.jpg" alt="鸿蒙智能家居客厅场景">
+                    </div>
+                    <div class="zyf_visual_badge">
+                        <span class="zyf_pulse_dot"></span>
+                        SMART HOME ONLINE
+                    </div>
+                    <figcaption class="zyf_visual_footer">
+                        <span>HI3861 // EMBEDDED</span>
+                        <span>v 1.0.0</span>
+                    </figcaption>
+                </figure>
+            </div>
+        </div>
+    </header>
+
+    <div class="zyf_marquee" aria-hidden="true">
+        <div class="zyf_marquee_track">
+            <span class="zyf_marquee_item zyf_marquee_orange">[PORTFOLIO STYLE]</span>
+            <span class="zyf_marquee_sep">◆</span>
+            <span class="zyf_marquee_item">HARMONY SMART HOME — EMBEDDED INTRO</span>
+            <span class="zyf_marquee_sep">◆</span>
+            <span class="zyf_marquee_item zyf_marquee_green">[HTML / CSS / JAVASCRIPT]</span>
+            <span class="zyf_marquee_sep">◆</span>
+            <span class="zyf_marquee_item">MYSQL + EXPRESS · PORT 9903</span>
+            <span class="zyf_marquee_sep">◆</span>
+            <span class="zyf_marquee_item zyf_marquee_orange">CANVAS PARTICLE BACKGROUND</span>
+            <span class="zyf_marquee_sep">◆</span>
+            <span class="zyf_marquee_item zyf_marquee_green">[PORTFOLIO STYLE]</span>
+            <span class="zyf_marquee_sep">◆</span>
+            <span class="zyf_marquee_item">HARMONY SMART HOME — EMBEDDED INTRO</span>
+            <span class="zyf_marquee_sep">◆</span>
+            <span class="zyf_marquee_item zyf_marquee_green">[HTML / CSS / JAVASCRIPT]</span>
+            <span class="zyf_marquee_sep">◆</span>
+            <span class="zyf_marquee_item">MYSQL + EXPRESS · PORT 9903</span>
+            <span class="zyf_marquee_sep">◆</span>
+            <span class="zyf_marquee_item zyf_marquee_orange">CANVAS PARTICLE BACKGROUND</span>
+            <span class="zyf_marquee_sep">◆</span>
+        </div>
+    </div>
+
+    <section class="zyf_ai_banner" aria-labelledby="zyf_ai_banner_title">
+        <div class="zyf_container">
+            <a class="zyf_ai_banner_card zyf_reveal" href="analytics.html#zyf_assistant">
+                <span class="zyf_ai_banner_icon" aria-hidden="true">
+                    <span class="zyf_icon_extra zyf_icon_automation"></span>
+                </span>
+                <span class="zyf_ai_banner_body">
+                    <span class="zyf_ai_banner_label">AI ASSISTANT</span>
+                    <strong class="zyf_ai_banner_title" id="zyf_ai_banner_title">向 AI 助手提问</strong>
+                    <span class="zyf_ai_banner_desc">了解本项目与 zyf_smart_home 数据库，支持品类、趋势、表结构与评价问答。</span>
+                </span>
+                <span class="zyf_ai_banner_action">开始对话 <span aria-hidden="true">→</span></span>
+            </a>
+        </div>
+    </section>
+
+    <main>
+        <section class="zyf_section" id="zyf_pages">
+            <div class="zyf_container">
+                <div class="zyf_section_head zyf_reveal">
+                    <p class="zyf_section_label">01 / PAGES</p>
+                    <h2 class="zyf_section_title">页面导航</h2>
+                    <p class="zyf_section_desc">已完成 9 个页面，点击卡片进入对应页面；品类详情页从品类列表进入。</p>
+                </div>
+
+                <div class="zyf_cards zyf_reveal">
+                    <a class="zyf_card zyf_page_card" href="index.html" aria-current="page">
+                        <span class="zyf_card_num" aria-hidden="true">01</span>
+                        <span class="zyf_card_icon" aria-hidden="true">
+                            <span class="zyf_icon_svg zyf_icon_home"></span>
+                        </span>
+                        <h3 class="zyf_card_title">项目首页</h3>
+                        <p class="zyf_card_desc">项目信息概览、作品集风格外观与全部页面入口。</p>
+                        <span class="zyf_card_tags">
+                            <span class="zyf_tag zyf_tag_done">已完成</span>
+                            <span class="zyf_tag">通用</span>
+                        </span>
+                        <span class="zyf_card_arrow" aria-hidden="true">→</span>
+                    </a>
+
+                    <a class="zyf_card zyf_page_card" href="database.html">
+                        <span class="zyf_card_num" aria-hidden="true">02</span>
+                        <span class="zyf_card_icon" aria-hidden="true">
+                            <span class="zyf_icon_svg zyf_icon_database"></span>
+                        </span>
+                        <h3 class="zyf_card_title">数据库连接</h3>
+                        <p class="zyf_card_desc">输入 MySQL 用户名与密码，测试数据库连接并给出成功或错误提示。</p>
+                        <span class="zyf_card_tags">
+                            <span class="zyf_tag zyf_tag_done">已完成</span>
+                            <span class="zyf_tag">MySQL</span>
+                        </span>
+                        <span class="zyf_card_arrow" aria-hidden="true">→</span>
+                    </a>
+
+                    <a class="zyf_card zyf_page_card" href="portfolio.html">
+                        <span class="zyf_card_num" aria-hidden="true">03</span>
+                        <span class="zyf_card_icon" aria-hidden="true">
+                            <span class="zyf_icon_code">&lt;/&gt;</span>
+                        </span>
+                        <h3 class="zyf_card_title">项目详情</h3>
+                        <p class="zyf_card_desc">嵌入式开发者作品集页面，也是本首页外观的模仿来源。</p>
+                        <span class="zyf_card_tags">
+                            <span class="zyf_tag zyf_tag_done">已完成</span>
+                            <span class="zyf_tag">模仿</span>
+                        </span>
+                        <span class="zyf_card_arrow" aria-hidden="true"><span class="zyf_icon_extra zyf_icon_external"></span></span>
+                    </a>
+
+                    <a class="zyf_card zyf_page_card" href="analytics.html">
+                        <span class="zyf_card_num" aria-hidden="true">04</span>
+                        <span class="zyf_card_icon" aria-hidden="true">
+                            <span class="zyf_icon_extra zyf_icon_search_alt"></span>
+                        </span>
+                        <h3 class="zyf_card_title">数据查询</h3>
+                        <p class="zyf_card_desc">品类玫瑰图、安斯库姆四重奏、评价搜索与 AI 助手问答。</p>
+                        <span class="zyf_card_tags">
+                            <span class="zyf_tag zyf_tag_done">已完成</span>
+                            <span class="zyf_tag">ECharts</span>
+                        </span>
+                        <span class="zyf_card_arrow" aria-hidden="true">→</span>
+                    </a>
+
+                    <a class="zyf_card zyf_page_card" href="list.html">
+                        <span class="zyf_card_num" aria-hidden="true">05</span>
+                        <span class="zyf_card_icon" aria-hidden="true">
+                            <span class="zyf_icon_extra zyf_icon_sun"></span>
+                        </span>
+                        <h3 class="zyf_card_title">品类列表</h3>
+                        <p class="zyf_card_desc">8 大智能家居品类的使用次数、用户数与评分汇总，支持关键词筛选。</p>
+                        <span class="zyf_card_tags">
+                            <span class="zyf_tag zyf_tag_done">已完成</span>
+                            <span class="zyf_tag">MySQL</span>
+                        </span>
+                        <span class="zyf_card_arrow" aria-hidden="true">→</span>
+                    </a>
+
+                    <a class="zyf_card zyf_page_card" href="login.html">
+                        <span class="zyf_card_num" aria-hidden="true">06</span>
+                        <span class="zyf_card_icon" aria-hidden="true">
+                            <span class="zyf_icon_extra zyf_icon_lock"></span>
+                        </span>
+                        <h3 class="zyf_card_title">账号登录</h3>
+                        <p class="zyf_card_desc">使用账号密码登录，支持演示账号 demo / 123456 一键填充。</p>
+                        <span class="zyf_card_tags">
+                            <span class="zyf_tag zyf_tag_done">已完成</span>
+                            <span class="zyf_tag">JWT</span>
+                        </span>
+                        <span class="zyf_card_arrow" aria-hidden="true">→</span>
+                    </a>
+
+                    <a class="zyf_card zyf_page_card" href="register.html">
+                        <span class="zyf_card_num" aria-hidden="true">07</span>
+                        <span class="zyf_card_icon" aria-hidden="true">
+                            <span class="zyf_icon_extra zyf_icon_check"></span>
+                        </span>
+                        <h3 class="zyf_card_title">账号注册</h3>
+                        <p class="zyf_card_desc">创建登录账号与智能家居用户档案，注册成功自动登录。</p>
+                        <span class="zyf_card_tags">
+                            <span class="zyf_tag zyf_tag_done">已完成</span>
+                            <span class="zyf_tag">scrypt</span>
+                        </span>
+                        <span class="zyf_card_arrow" aria-hidden="true">→</span>
+                    </a>
+
+                    <a class="zyf_card zyf_page_card" href="profile.html">
+                        <span class="zyf_card_num" aria-hidden="true">08</span>
+                        <span class="zyf_card_icon" aria-hidden="true">
+                            <span class="zyf_icon_extra zyf_icon_house"></span>
+                        </span>
+                        <h3 class="zyf_card_title">个人中心</h3>
+                        <p class="zyf_card_desc">查看与修改个人资料、更新密码，并管理自己发表的品类评价。</p>
+                        <span class="zyf_card_tags">
+                            <span class="zyf_tag zyf_tag_done">已完成</span>
+                            <span class="zyf_tag">账号</span>
+                        </span>
+                        <span class="zyf_card_arrow" aria-hidden="true">→</span>
+                    </a>
+                </div>
+                <p class="zyf_section_desc" style="margin-top:18px">第 9 个页面为品类详情页（detail.html?id=），从品类列表点击任一品类进入。</p>
+                <p class="zyf_section_desc" style="margin-top:8px">后台管理页单独计算，管理员入口：<a href="admin.html" style="color:var(--zyf_accent)">admin.html</a>（账号 zhangyaofu / 123456）。</p>
+            </div>
+        </section>
+
+        <section class="zyf_section" id="zyf_devices">
+            <div class="zyf_container">
+                <div class="zyf_section_head zyf_reveal">
+                    <p class="zyf_section_label">02 / SMART HOME</p>
+                    <h2 class="zyf_section_title">设备与传感器</h2>
+                    <p class="zyf_section_desc">智能家居终端、网关与传感器的图标已接入，覆盖设备控制、环境感知与云端联动。</p>
+                </div>
+
+                <div class="zyf_device_grid zyf_reveal">
+                    <article class="zyf_device_card">
+                        <span class="zyf_device_icon"><span class="zyf_icon_extra zyf_icon_house" aria-hidden="true"></span></span>
+                        <h3 class="zyf_device_title">智能家居</h3>
+                        <p class="zyf_device_meta">HOUSE / 场景入口</p>
+                    </article>
+                    <article class="zyf_device_card">
+                        <span class="zyf_device_icon"><span class="zyf_icon_extra zyf_icon_chip" aria-hidden="true"></span></span>
+                        <h3 class="zyf_device_title">智能芯片</h3>
+                        <p class="zyf_device_meta">EMBEDDED / Hi3861</p>
+                    </article>
+                    <article class="zyf_device_card">
+                        <span class="zyf_device_icon"><span class="zyf_icon_extra zyf_icon_wifi" aria-hidden="true"></span></span>
+                        <h3 class="zyf_device_title">Wi-Fi 网关</h3>
+                        <p class="zyf_device_meta">NETWORK / 连接</p>
+                    </article>
+                    <article class="zyf_device_card">
+                        <span class="zyf_device_icon"><span class="zyf_icon_extra zyf_icon_ac" aria-hidden="true"></span></span>
+                        <h3 class="zyf_device_title">空调控制</h3>
+                        <p class="zyf_device_meta">DEVICE / 温控</p>
+                    </article>
+                    <article class="zyf_device_card">
+                        <span class="zyf_device_icon"><span class="zyf_icon_extra zyf_icon_camera" aria-hidden="true"></span></span>
+                        <h3 class="zyf_device_title">摄像头</h3>
+                        <p class="zyf_device_meta">SECURITY / 安防</p>
+                    </article>
+                    <article class="zyf_device_card">
+                        <span class="zyf_device_icon"><span class="zyf_icon_extra zyf_icon_speaker" aria-hidden="true"></span></span>
+                        <h3 class="zyf_device_title">智能音箱</h3>
+                        <p class="zyf_device_meta">AUDIO / 语音</p>
+                    </article>
+                    <article class="zyf_device_card">
+                        <span class="zyf_device_icon"><span class="zyf_icon_extra zyf_icon_phone" aria-hidden="true"></span></span>
+                        <h3 class="zyf_device_title">手机 App</h3>
+                        <p class="zyf_device_meta">CONTROL / 远程</p>
+                    </article>
+                    <article class="zyf_device_card">
+                        <span class="zyf_device_icon"><span class="zyf_icon_extra zyf_icon_energy" aria-hidden="true"></span></span>
+                        <h3 class="zyf_device_title">电能监测</h3>
+                        <p class="zyf_device_meta">ENERGY / 能耗</p>
+                    </article>
+                    <article class="zyf_device_card">
+                        <span class="zyf_device_icon"><span class="zyf_icon_extra zyf_icon_automation" aria-hidden="true"></span></span>
+                        <h3 class="zyf_device_title">自动化场景</h3>
+                        <p class="zyf_device_meta">SCENE / 联动</p>
+                    </article>
+                    <article class="zyf_device_card">
+                        <span class="zyf_device_icon"><span class="zyf_icon_extra zyf_icon_temperature" aria-hidden="true"></span></span>
+                        <h3 class="zyf_device_title">温度传感器</h3>
+                        <p class="zyf_device_meta">SENSOR / AHT20</p>
+                    </article>
+                    <article class="zyf_device_card">
+                        <span class="zyf_device_icon"><span class="zyf_icon_extra zyf_icon_humidity" aria-hidden="true"></span></span>
+                        <h3 class="zyf_device_title">湿度传感器</h3>
+                        <p class="zyf_device_meta">SENSOR / AHT20</p>
+                    </article>
+                    <article class="zyf_device_card">
+                        <span class="zyf_device_icon"><span class="zyf_icon_extra zyf_icon_gas" aria-hidden="true"></span></span>
+                        <h3 class="zyf_device_title">燃气传感器</h3>
+                        <p class="zyf_device_meta">SENSOR / 安全</p>
+                    </article>
+                    <article class="zyf_device_card">
+                        <span class="zyf_device_icon"><span class="zyf_icon_extra zyf_icon_motion" aria-hidden="true"></span></span>
+                        <h3 class="zyf_device_title">人体感应</h3>
+                        <p class="zyf_device_meta">SENSOR / PIR</p>
+                    </article>
+                    <article class="zyf_device_card">
+                        <span class="zyf_device_icon"><span class="zyf_icon_extra zyf_icon_curtain" aria-hidden="true"></span></span>
+                        <h3 class="zyf_device_title">智能窗帘</h3>
+                        <p class="zyf_device_meta">DEVICE / 电机</p>
+                    </article>
+                    <article class="zyf_device_card">
+                        <span class="zyf_device_icon"><span class="zyf_icon_extra zyf_icon_cloud" aria-hidden="true"></span></span>
+                        <h3 class="zyf_device_title">云平台</h3>
+                        <p class="zyf_device_meta">CLOUD / IoTDA</p>
+                    </article>
+                    <article class="zyf_device_card">
+                        <span class="zyf_device_icon"><span class="zyf_icon_extra zyf_icon_router" aria-hidden="true"></span></span>
+                        <h3 class="zyf_device_title">路由器</h3>
+                        <p class="zyf_device_meta">NETWORK / 网关</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="zyf_section" id="zyf_about">
+            <div class="zyf_container">
+                <div class="zyf_section_head zyf_reveal">
+                    <p class="zyf_section_label">03 / ABOUT</p>
+                    <h2 class="zyf_section_title">项目说明</h2>
+                    <p class="zyf_section_desc">原生技术栈、Express 后端与 MySQL 连接测试。</p>
+                </div>
+
+                <div class="zyf_specs zyf_reveal">
+                    <div class="zyf_spec">
+                        <span class="zyf_spec_key">NAME</span>
+                        <span class="zyf_spec_value">张耀夫</span>
+                    </div>
+                    <div class="zyf_spec">
+                        <span class="zyf_spec_key">STUDENT_ID</span>
+                        <span class="zyf_spec_value zyf_mono">24001010903</span>
+                    </div>
+                    <div class="zyf_spec">
+                        <span class="zyf_spec_key">PROJECT</span>
+                        <span class="zyf_spec_value">鸿蒙智能家居嵌入式介绍</span>
+                    </div>
+                    <div class="zyf_spec">
+                        <span class="zyf_spec_key">CATEGORY</span>
+                        <span class="zyf_spec_value">自选 / 模仿</span>
+                    </div>
+                </div>
+
+                <div class="zyf_cards zyf_about_cards zyf_reveal">
+                    <article class="zyf_card zyf_about_card">
+                        <p class="zyf_card_label">STACK</p>
+                        <h3 class="zyf_card_title">技术栈</h3>
+                        <p class="zyf_card_desc">原生 HTML、CSS 与 JavaScript，不引入第三方库与 CDN。</p>
+                    </article>
+                    <article class="zyf_card zyf_about_card">
+                        <p class="zyf_card_label">BACKEND</p>
+                        <h3 class="zyf_card_title">后端服务</h3>
+                        <p class="zyf_card_desc">Node.js + Express，接口统一以 /api 为前缀，端口固定 9903。</p>
+                    </article>
+                    <article class="zyf_card zyf_about_card">
+                        <p class="zyf_card_label">TYPE</p>
+                        <h3 class="zyf_card_title">页面类别</h3>
+                        <p class="zyf_card_desc">作品分为「自选」与「模仿」两类，按类别持续补充。</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="zyf_footer" id="zyf_contact">
+        <div class="zyf_container zyf_footer_grid">
+            <div class="zyf_footer_brand">
+                <div class="zyf_footer_logo">ZYF<span class="zyf_cursor"></span></div>
+                <p class="zyf_footer_text">鸿蒙智能家居嵌入式介绍 · 课程实践项目</p>
+            </div>
+            <div class="zyf_footer_links">
+                <a href="index.html">首页</a>
+                <a href="list.html">品类列表</a>
+                <a href="database.html">数据库</a>
+                <a href="analytics.html">数据查询</a>
+                <a href="login.html">登录</a>
+                <a href="profile.html">个人中心</a>
+                <a href="portfolio.html">项目详情</a>
+            </div>
+            <p class="zyf_footer_meta">
+                <span>张耀夫 · 24001010903</span>
+                <span>© <span id="zyf_year">2026</span> 张耀夫</span>
+            </p>
+        </div>
+    </footer>
+
+    <button class="zyf_back_top" id="zyf_backTop" type="button" aria-label="返回顶部">↑</button>
+
+    <script src="js/zyf_auth.js"></script>
+    <script src="js/zyf_canvas.js"></script>
+</body>
+
+</html>

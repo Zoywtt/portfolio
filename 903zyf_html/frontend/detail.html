@@ -1,0 +1,156 @@
+<!-- 姓名：张耀夫 学号：903 日期：2026-12-04 功能名称：品类详情页，展示指定品类的月度使用趋势、评分分布、评价列表与评价提交 -->
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="鸿蒙智能家居嵌入式介绍项目 - 品类详情，展示品类月度使用趋势、评分分布与用户评价。">
+    <title>品类详情 · 鸿蒙智能家居嵌入式介绍</title>
+    <link rel="stylesheet" href="fonts/zyf_webfonts.css">
+    <link rel="stylesheet" href="fonts/iconfont.css">
+    <link rel="stylesheet" href="fonts/zyf_iconfont_extra.css">
+    <link rel="stylesheet" href="css/zyf_pages.css">
+</head>
+
+<body>
+    <div class="zyf_page">
+        <header class="zyf_topbar">
+            <a class="zyf_logo" href="index.html">ZYF<span class="zyf_logo_cursor"></span></a>
+            <nav class="zyf_topnav" aria-label="页面导航">
+                <a href="index.html">首页</a>
+                <a href="list.html">品类列表</a>
+                <a href="analytics.html">数据查询</a>
+                <a href="database.html">数据库</a>
+                <a href="portfolio.html">项目详情</a>
+                <span class="zyf_auth_area">
+                    <a data-zyf-auth="guest" href="login.html">登录</a>
+                    <a class="zyf_auth_primary" data-zyf-auth="guest" href="register.html">注册</a>
+                    <a class="zyf_auth_user" data-zyf-auth="user" href="profile.html" data-zyf-username hidden>个人中心</a>
+                    <button type="button" data-zyf-auth="user" data-zyf-logout hidden>退出</button>
+                </span>
+            </nav>
+        </header>
+
+        <nav class="zyf_crumb" aria-label="面包屑">
+            <a href="index.html">首页</a>
+            <span>/</span>
+            <a href="list.html">品类列表</a>
+            <span>/</span>
+            <span id="zyf_crumb_name">品类详情</span>
+        </nav>
+
+        <header class="zyf_page_head">
+            <span class="zyf_tag" id="zyf_category_tag">CATEGORY DETAIL</span>
+            <h1 id="zyf_category_name">正在读取 <span>品类详情</span></h1>
+            <p id="zyf_category_desc">正在从 zyf_smart_home 数据库加载品类信息…</p>
+        </header>
+
+        <section class="zyf_stats_row" aria-label="品类统计">
+            <div class="zyf_stat_box">
+                <strong id="zyf_stat_times">--</strong>
+                <span>全年使用次数</span>
+            </div>
+            <div class="zyf_stat_box">
+                <strong id="zyf_stat_users">--</strong>
+                <span>使用用户数</span>
+            </div>
+            <div class="zyf_stat_box">
+                <strong id="zyf_stat_reviews">--</strong>
+                <span>评价条数</span>
+            </div>
+            <div class="zyf_stat_box zyf_stat_accent">
+                <strong id="zyf_stat_rating">--</strong>
+                <span>平均评分</span>
+            </div>
+        </section>
+
+        <div class="zyf_detail_grid">
+            <div>
+                <section class="zyf_panel">
+                    <div class="zyf_panel_head">
+                        <h2>全年使用趋势<i>monthly-usage</i></h2>
+                        <p>按月汇总该品类的使用次数</p>
+                    </div>
+                    <div class="zyf_chart" id="zyf_monthly_chart" role="img" aria-label="品类月度使用趋势图"></div>
+                </section>
+
+                <section class="zyf_panel">
+                    <div class="zyf_panel_head">
+                        <h2>用户评价<i>reviews</i></h2>
+                        <p id="zyf_review_meta">正在加载评价…</p>
+                    </div>
+                    <div class="zyf_review_list" id="zyf_review_list">
+                        <p class="zyf_loading">正在加载评价</p>
+                    </div>
+                    <div class="zyf_pager">
+                        <button id="zyf_review_prev" type="button">上一页</button>
+                        <span id="zyf_review_page">1 / 1</span>
+                        <button id="zyf_review_next" type="button">下一页</button>
+                    </div>
+                </section>
+            </div>
+
+            <aside>
+                <section class="zyf_panel">
+                    <div class="zyf_panel_head">
+                        <h2>评分分布<i>rating</i></h2>
+                        <p id="zyf_rating_avg">平均 -- 分</p>
+                    </div>
+                    <div class="zyf_rating_rows" id="zyf_rating_rows">
+                        <p class="zyf_loading">正在统计</p>
+                    </div>
+                </section>
+
+                <section class="zyf_panel" id="zyf_review_panel">
+                    <div class="zyf_panel_head">
+                        <h2>发表评价<i>write-review</i></h2>
+                        <p>登录后每个品类每天可评价一次</p>
+                    </div>
+
+                    <div id="zyf_review_guest" hidden>
+                        <p class="zyf_msg zyf_msg_info zyf_msg_show">登录后即可发表评价，演示账号：demo / 123456</p>
+                        <div class="zyf_form_actions" style="margin-top:14px">
+                            <a class="zyf_btn" id="zyf_login_link" href="login.html">去登录</a>
+                            <a class="zyf_btn zyf_btn_ghost" href="register.html">注册新账号</a>
+                        </div>
+                    </div>
+
+                    <form class="zyf_form" id="zyf_review_form" hidden>
+                        <div class="zyf_field">
+                            <label>评分</label>
+                            <div class="zyf_star_picker" id="zyf_star_picker" role="group" aria-label="选择评分">
+                                <button type="button" data-zyf-star="1" aria-label="1 星">★</button>
+                                <button type="button" data-zyf-star="2" aria-label="2 星">★</button>
+                                <button type="button" data-zyf-star="3" aria-label="3 星">★</button>
+                                <button type="button" data-zyf-star="4" aria-label="4 星">★</button>
+                                <button type="button" data-zyf-star="5" aria-label="5 星">★</button>
+                                <span id="zyf_star_text">请选择</span>
+                            </div>
+                        </div>
+                        <div class="zyf_field">
+                            <label for="zyf_review_content">评价内容</label>
+                            <textarea id="zyf_review_content" maxlength="200" placeholder="说说这个品类的使用体验，5-200 字"></textarea>
+                        </div>
+                        <p class="zyf_msg" id="zyf_review_msg" role="status" aria-live="polite"></p>
+                        <div class="zyf_form_actions">
+                            <button class="zyf_btn" id="zyf_review_submit" type="submit">提交评价</button>
+                            <span class="zyf_toolbar_label">当前账号：<span data-zyf-username></span></span>
+                        </div>
+                    </form>
+                </section>
+            </aside>
+        </div>
+
+        <footer class="zyf_footer">
+            <span>张耀夫 · 24001010903 · 鸿蒙智能家居嵌入式介绍</span>
+            <span>数据来源：zyf_smart_home / zyf_usage_log · zyf_review</span>
+        </footer>
+    </div>
+
+    <script src="js/echarts.min.js"></script>
+    <script src="js/zyf_auth.js"></script>
+    <script src="js/zyf_detail.js"></script>
+</body>
+
+</html>

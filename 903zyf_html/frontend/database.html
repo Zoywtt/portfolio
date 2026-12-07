@@ -1,0 +1,96 @@
+<!-- 姓名：张耀夫 学号：903 日期：2026-12-03 功能名称：MySQL 数据库连接测试页面，作品集风格外观，支持默认凭据预填与成功/失败提示 -->
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="鸿蒙智能家居嵌入式介绍项目 - MySQL 数据库连接测试页面。">
+    <title>数据库连接 · 鸿蒙智能家居嵌入式介绍</title>
+    <link rel="stylesheet" href="fonts/zyf_webfonts.css">
+    <link rel="stylesheet" href="fonts/iconfont.css">
+    <link rel="stylesheet" href="fonts/zyf_iconfont_extra.css">
+    <link rel="stylesheet" href="css/zyf_database.css">
+</head>
+
+<body>
+    <canvas id="zyf_canvas" class="zyf_canvas" aria-hidden="true"></canvas>
+
+    <div class="zyf_db_page">
+        <div class="zyf_db_shell">
+            <header class="zyf_db_topbar">
+                <a class="zyf_db_logo" href="index.html">ZYF<span class="zyf_db_cursor"></span></a>
+                <nav class="zyf_db_nav" aria-label="页面导航">
+                    <a class="zyf_db_back" href="index.html">
+                        <span class="zyf_db_back_icon" aria-hidden="true"></span>返回首页
+                    </a>
+                    <a href="portfolio.html">项目详情 <span class="zyf_icon_extra zyf_icon_external" aria-hidden="true"></span></a>
+                    <button class="zyf_theme_toggle" id="zyf_themeToggle" type="button" aria-label="切换到浅色主题" aria-pressed="false">
+                        <span class="zyf_icon_extra zyf_icon_sun" aria-hidden="true"></span>
+                        <span class="zyf_icon_extra zyf_icon_moon" aria-hidden="true"></span>
+                    </button>
+                </nav>
+            </header>
+
+            <main class="zyf_db_panel" id="zyf_db_main">
+                <p class="zyf_db_badge">
+                    <span class="zyf_icon_svg zyf_icon_database" aria-hidden="true"></span>
+                    MYSQL / CONNECTION TEST
+                </p>
+                <h1 class="zyf_db_title">连接数据库</h1>
+                <p class="zyf_db_desc">输入 MySQL 用户名与密码，后端将使用该凭据尝试建立连接并返回结果。</p>
+
+                <form class="zyf_db_form" id="zyf_db_form" novalidate>
+                    <div class="zyf_db_field">
+                        <label class="zyf_db_label" for="zyf_db_user">
+                            <span class="zyf_iconfont zyf_icon_user" aria-hidden="true"></span>用户名
+                        </label>
+                        <input class="zyf_db_input" id="zyf_db_user" name="user" type="text" value="root"
+                            placeholder="请输入数据库用户名" autocomplete="off" required>
+                    </div>
+                    <div class="zyf_db_field">
+                        <label class="zyf_db_label" for="zyf_db_password">
+                            <span class="zyf_icon_extra zyf_icon_lock" aria-hidden="true"></span>密码
+                        </label>
+                        <div class="zyf_db_input_wrap">
+                            <input class="zyf_db_input zyf_db_input_password" id="zyf_db_password" name="password"
+                                type="password" placeholder="正在读取默认密码…" autocomplete="off" required>
+                            <button class="zyf_db_toggle" id="zyf_db_toggle" type="button" aria-label="显示密码" aria-pressed="false">
+                                <span class="zyf_icon_extra zyf_icon_eye" aria-hidden="true"></span>
+                                <span class="zyf_icon_extra zyf_icon_eye_off" aria-hidden="true"></span>
+                            </button>
+                        </div>
+                    </div>
+                    <p class="zyf_db_host">
+                        <span class="zyf_icon_extra zyf_icon_server" aria-hidden="true"></span>
+                        目标主机：<span id="zyf_db_host">localhost:3306</span>
+                    </p>
+                    <button class="zyf_db_submit" id="zyf_db_submit" type="submit">
+                        <span class="zyf_db_submit_text">连接数据库</span>
+                    </button>
+                </form>
+
+                <div class="zyf_db_result" id="zyf_db_result" role="status" aria-live="polite" hidden>
+                    <p class="zyf_db_result_title" id="zyf_db_result_title">
+                        <span class="zyf_db_result_icon" id="zyf_db_result_icon" aria-hidden="true"></span>
+                        <span id="zyf_db_result_text"></span>
+                    </p>
+                    <p class="zyf_db_result_msg" id="zyf_db_result_msg"></p>
+                    <dl class="zyf_db_result_meta" id="zyf_db_result_meta"></dl>
+                </div>
+
+                <p class="zyf_db_note">默认凭据由后端从 .env 读取，仅用于本次连接测试，不会写入页面文件。</p>
+            </main>
+
+            <footer class="zyf_db_footer">
+                <span>张耀夫 · 24001010903 · 鸿蒙智能家居嵌入式介绍</span>
+                <span>© <span id="zyf_year">2026</span> 张耀夫</span>
+            </footer>
+        </div>
+    </div>
+
+    <script src="js/zyf_canvas.js"></script>
+    <script src="js/zyf_database.js"></script>
+</body>
+
+</html>

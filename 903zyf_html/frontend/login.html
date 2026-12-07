@@ -1,0 +1,81 @@
+<!-- 姓名：张耀夫 学号：903 日期：2026-12-07 功能名称：账号登录页，支持演示账号一键填充、JWT 登录与登录后跳转 -->
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="鸿蒙智能家居嵌入式介绍项目 - 账号登录，演示账号 demo / 123456。">
+    <title>账号登录 · 鸿蒙智能家居嵌入式介绍</title>
+    <link rel="stylesheet" href="fonts/zyf_webfonts.css">
+    <link rel="stylesheet" href="fonts/iconfont.css">
+    <link rel="stylesheet" href="fonts/zyf_iconfont_extra.css">
+    <link rel="stylesheet" href="css/zyf_pages.css">
+</head>
+
+<body>
+    <div class="zyf_page">
+        <header class="zyf_topbar">
+            <a class="zyf_logo" href="index.html">ZYF<span class="zyf_logo_cursor"></span></a>
+            <nav class="zyf_topnav" aria-label="页面导航">
+                <a href="index.html">首页</a>
+                <a href="list.html">品类列表</a>
+                <a href="analytics.html">数据查询</a>
+                <a href="database.html">数据库</a>
+                <a class="zyf_active" href="login.html" aria-current="page">登录</a>
+                <span class="zyf_auth_area">
+                    <a data-zyf-auth="guest" href="register.html">注册</a>
+                    <a class="zyf_auth_user" data-zyf-auth="user" href="profile.html" data-zyf-username hidden>个人中心</a>
+                    <button type="button" data-zyf-auth="user" data-zyf-logout hidden>退出</button>
+                </span>
+            </nav>
+        </header>
+
+        <main class="zyf_auth_wrap">
+            <section class="zyf_auth_card">
+                <span class="zyf_tag">AUTH / LOGIN</span>
+                <h1>账号登录</h1>
+                <p>登录后可发表品类评价、维护个人资料。演示账号可直接体验全部功能。</p>
+
+                <div class="zyf_demo_box">
+                    <span>演示账号：demo / 123456</span>
+                    <button id="zyf_fill_demo" type="button">一键填充</button>
+                </div>
+                <div class="zyf_demo_box zyf_demo_box_admin">
+                    <span>管理员：zhangyaofu / 123456</span>
+                    <button id="zyf_fill_admin" type="button">填充管理员</button>
+                </div>
+
+                <form class="zyf_form" id="zyf_login_form" novalidate>
+                    <div class="zyf_field">
+                        <label for="zyf_login_username">用户名</label>
+                        <input id="zyf_login_username" name="username" type="text" maxlength="20"
+                            placeholder="3-20 位字母、数字或下划线" autocomplete="username" required>
+                    </div>
+                    <div class="zyf_field">
+                        <label for="zyf_login_password">密码</label>
+                        <input id="zyf_login_password" name="password" type="password" maxlength="32"
+                            placeholder="请输入登录密码" autocomplete="current-password" required>
+                    </div>
+                    <p class="zyf_msg" id="zyf_login_msg" role="status" aria-live="polite"></p>
+                    <div class="zyf_form_actions">
+                        <button class="zyf_btn" id="zyf_login_submit" type="submit">登录</button>
+                        <a class="zyf_btn zyf_btn_ghost" href="index.html">返回首页</a>
+                    </div>
+                </form>
+
+                <p class="zyf_auth_foot">还没有账号？<a href="register.html">立即注册</a></p>
+            </section>
+        </main>
+
+        <footer class="zyf_footer">
+            <span>张耀夫 · 24001010903 · 鸿蒙智能家居嵌入式介绍</span>
+            <span>认证方式：scrypt 密码哈希 + JWT</span>
+        </footer>
+    </div>
+
+    <script src="js/zyf_auth.js"></script>
+    <script src="js/zyf_login.js"></script>
+</body>
+
+</html>
