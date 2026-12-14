@@ -57,9 +57,9 @@
 │  ├─ zyf_interface.md      接口记录（开发版）
 │  └─ zyf_database.md       数据库 SQL 记录（开发版）
 ├─ screenshots/             报告截图
-├─ zyf_prompt.md            提示词记录
-├─ zyf_interface.md         接口记录（提交版，与 backend 同步）
-├─ zyf_database.md          数据库 SQL 记录（提交版，与 backend 同步）
+├─ 24001010903-张耀夫-prompt.md      提示词记录（提交版）
+├─ 24001010903-张耀夫-interface.md   接口记录（提交版，与 backend 同步）
+├─ 24001010903-张耀夫-database.md    数据库 SQL 记录（提交版，与 backend 同步）
 ├─ zyf_test.md              测试记录与问题修复记录
 ├─ start.bat                一键启动后端并打开前端首页
 ├─ AGENTS.md                项目规则
@@ -101,15 +101,19 @@ DB_NAME=zyf_smart_home
 JWT_SECRET=
 ```
 
-建表与测试数据见 `zyf_database.md`，仅凭该文件即可在新机器上重建数据库。
+建表与测试数据见 `24001010903-张耀夫-database.md`，仅凭该文件即可在新机器上重建数据库。
 
 ## 记录文件
 
-- `zyf_prompt.md`：提示词记录（追加写入）
-- `zyf_interface.md`：接口记录（提交版）
-- `zyf_database.md`：数据库 SQL 记录（提交版）
+- `24001010903-张耀夫-prompt.md`：提示词记录（提交版，追加写入）
+- `24001010903-张耀夫-interface.md`：接口记录（提交版）
+- `24001010903-张耀夫-database.md`：数据库 SQL 记录（提交版）
 - `backend/zyf_interface.md`、`backend/zyf_database.md`：开发过程中的同步副本
 - `zyf_test.md`：接口测试、页面测试、兼容性测试与问题修复记录
+
+## 提交打包
+
+压缩源码包时排除 `backend/.env`、`node_modules/` 和 `~$` 开头的 Word 临时文件；`.gitignore` 已忽略这些路径。`backend/.env` 仅保留在本地用于运行，内含数据库口令与 LLM API Key，不得打包或提交。
 
 ## 发布方式
 
